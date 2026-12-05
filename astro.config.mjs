@@ -28,7 +28,7 @@ export default defineConfig({
 				starlightLlmsTxt({
 					projectName: 'MaaMeow',
 					description:
-						'MaaMeow (MAA on Android / 安卓牛) official documentation: Shizuku wireless debugging setup, vendor ROM background keep-alive across 9 brands, Arknights auto farming, Integrated Strategies, Reclamation Algorithm, and troubleshooting.',
+						'MaaMeow (MAA 手机版 / MAA on Android / 安卓牛) official documentation: Shizuku wireless debugging setup, vendor ROM background keep-alive across 9 brands, Arknights auto farming, Integrated Strategies, Reclamation Algorithm, and troubleshooting.',
 					promote: ['index', 'faq/getting-started', 'faq/setup', 'faq/keepalive', 'faq/troubleshooting'],
 					customSets: [
 						{

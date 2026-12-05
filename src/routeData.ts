@@ -91,7 +91,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 				{
 					'@type': 'WebSite',
 					name: siteName,
-					alternateName: isEn ? ['MAA Android', 'MAA-Meow'] : ['安卓牛', 'MAA 安卓端', 'MAA-Meow'],
+					alternateName: isEn ? ['MAA Android', 'MAA-Meow'] : ['MAA 手机版', 'MAA 安卓版', '安卓牛', 'MAA 安卓端', 'MAA-Meow'],
 					url: homeUrl,
 					inLanguage: lang,
 					description: pageDescription,
@@ -100,7 +100,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 				{
 					'@type': 'SoftwareApplication',
 					name: 'MaaMeow',
-					alternateName: isEn ? ['MAA on Android', 'MAA-Meow'] : ['安卓牛', 'MAA 安卓端', 'MAA-Meow'],
+					alternateName: isEn ? ['MAA on Android', 'MAA-Meow'] : ['MAA 手机版', 'MAA 安卓版', '安卓牛', 'MAA 安卓端', 'MAA-Meow'],
 					operatingSystem: 'Android 9.0+',
 					applicationCategory: 'UtilitiesApplication',
 					url: homeUrl,

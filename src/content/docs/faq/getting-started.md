@@ -1,15 +1,15 @@
 ---
-title: 入门须知：MAA 安卓端（安卓牛）工作原理与下载更新
-description: 了解 MaaMeow（MAA 安卓手机端 / 安卓牛）虚拟屏后台挂机原理、Android 9+ 运行要求、安装包下载更新、界面认知与反馈日志收集。
+title: 入门须知：MAA 手机版 / 安卓端（安卓牛）工作原理与下载更新
+description: 了解 MaaMeow（MAA 手机版 / MAA 安卓版 / 安卓牛）虚拟屏后台挂机原理、Android 9+ 运行要求、安装包下载更新、界面认知与反馈日志收集。
 sidebar:
   label: 入门须知
   order: 1
 ---
 
-本指南以 **后台模式** 为主，帮你快速上手 MaaMeow（社区常称「安卓牛」/ MAA 安卓端）的基础操作与常见问题排查。
+本指南以 **后台模式** 为主，帮你快速上手 MaaMeow（MAA 手机版 / 安卓端，社区常称「安卓牛」）的基础操作与常见问题排查。
 
 :::note[本站定位]
-MaaMeow 是 MAA 的原生安卓端（社区常称「安卓牛」）。本站聚焦 MaaMeow 特有的配置、后台保活、定时唤醒与踩坑记录；各任务功能的完整规则请查阅 [MAA 官方文档](https://docs.maa.plus/zh-cn/manual/introduction/startup.html)。
+MaaMeow 是 MAA 的原生手机版 / 安卓端（社区常称「安卓牛」）。本站聚焦 MaaMeow 特有的配置、后台保活、定时唤醒与踩坑记录；各任务功能的完整规则请查阅 [MAA 官方文档](https://docs.maa.plus/zh-cn/manual/introduction/startup.html)。
 :::
 
 ## 工作原理

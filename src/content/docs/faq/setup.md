@@ -1,6 +1,6 @@
 ---
 title: Shizuku 安装、无线调试配对与 MaaMeow 免 Root 授权
-description: 下载 Shizuku、完成小米 HyperOS / OPPO ColorOS / vivo OriginOS 等开发者选项前置设置、无线调试配对码启动与 MaaMeow 授权完整步骤。
+description: MAA 手机版（MaaMeow）安装教程：下载 Shizuku、完成小米 HyperOS / OPPO ColorOS / vivo OriginOS 开发者选项前置设置、无线调试配对码启动与免 Root 授权完整步骤。
 sidebar:
   label: 安装与授权
   order: 2
