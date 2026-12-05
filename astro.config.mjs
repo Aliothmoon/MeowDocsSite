@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightThemeNova from 'starlight-theme-nova';
 
 // https://astro.build/config
@@ -24,8 +25,41 @@ export default defineConfig({
 						{ label: 'GitHub', href: 'https://github.com/Aliothmoon/MAA-Meow' },
 					],
 				}),
+				starlightLlmsTxt({
+					projectName: 'MaaMeow',
+					description:
+						'MaaMeow (MAA on Android / 安卓牛) official documentation: Shizuku wireless debugging setup, vendor ROM background keep-alive across 9 brands, Arknights auto farming, Integrated Strategies, Reclamation Algorithm, and troubleshooting.',
+					promote: ['index', 'faq/getting-started', 'faq/setup', 'faq/keepalive', 'faq/troubleshooting'],
+					customSets: [
+						{
+							label: 'Setup and Keep-Alive',
+							description: '入门须知、Shizuku 安装授权、9 大品牌 ROM 后台防杀保活与高频故障排查',
+							paths: ['faq/getting-started', 'faq/setup', 'faq/keepalive', 'faq/troubleshooting'],
+						},
+						{
+							label: 'Tasks and Automation',
+							description: '一键长草、定时任务、自动肉鸽、生息演算、自动战斗抄作业、小工具、通知备份与外部自动化',
+							paths: [
+								'faq/daily',
+								'faq/schedule',
+								'faq/roguelike',
+								'faq/reclamation',
+								'faq/copilot',
+								'faq/tools',
+								'faq/settings-and-notifications',
+								'faq/automation',
+							],
+						},
+					],
+					optionalLinks: [
+						{ label: 'English Complete Documentation (Markdown)', url: 'https://docs.maameow.com/en/llms-full.txt' },
+						{ label: 'English Documentation Home', url: 'https://docs.maameow.com/en/' },
+						{ label: 'MaaMeow GitHub Repository', url: 'https://github.com/Aliothmoon/MAA-Meow' },
+						{ label: 'Official MAA Documentation', url: 'https://docs.maa.plus/' },
+					],
+				}),
 			],
-			title: { 'zh-CN': 'MaaMeow 指南', en: 'MaaMeow Guide' },
+			title: { 'zh-CN': 'MaaMeow 文档', en: 'MaaMeow Docs' },
 			logo: { src: './src/assets/logo.png', alt: 'MaaMeow' },
 			favicon: '/favicon.png',
 			head: [

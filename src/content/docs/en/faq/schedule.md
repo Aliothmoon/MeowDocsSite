@@ -1,7 +1,8 @@
 ---
-title: Scheduled Tasks
-description: Updated Schedule tab icons, environment health checks, trigger logs, lock-screen wake-up testing, screen-off idle, and keep-alive.
+title: "Scheduled Tasks & Screen-Off Idle: Wake-Up & Keep-Alive"
+description: "Configure scheduled Arknights runs in MaaMeow: environment health checks, trigger logs, lock-screen wake-up tests, screen-off idle, and keep-alive."
 sidebar:
+  label: Scheduled Tasks
   order: 5
 ---
 

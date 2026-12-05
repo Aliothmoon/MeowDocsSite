@@ -1,0 +1,40 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+
+export const prerender = true;
+
+export const GET: APIRoute = async ({ site }) => {
+	const origin = site ? site.origin : 'https://docs.maameow.com';
+	const docs = await getCollection(
+		'docs',
+		(doc) => (doc.id === 'en' || doc.id.startsWith('en/')) && !doc.data.draft,
+	);
+
+	docs.sort((a, b) => {
+		const orderA = a.id === 'en' ? 0 : (a.data.sidebar?.order ?? 999);
+		const orderB = b.id === 'en' ? 0 : (b.data.sidebar?.order ?? 999);
+		return orderA - orderB || a.id.localeCompare(b.id);
+	});
+
+	const sections = [
+		'<SYSTEM>Complete English documentation for MaaMeow (MAA on Android for Arknights).</SYSTEM>',
+	];
+
+	for (const doc of docs) {
+		const slug = doc.id === 'en' ? '/en/' : `/${doc.id}/`;
+		const header = `# ${doc.data.title}\n\nSource: ${origin}${slug}`;
+		const desc = doc.data.description ? `\n\n> ${doc.data.description}` : '';
+		const body = (doc.body ?? '')
+			.replace(/^import\s+.*$/gm, '')
+			.replace(/<\/?CardGrid[^>]*>/g, '')
+			.replace(/<Card\s+title="([^"]+)"[^>]*>/g, '### $1\n')
+			.replace(/<\/Card>/g, '')
+			.replace(/\n{3,}/g, '\n\n')
+			.trim();
+		sections.push(`${header}${desc}\n\n${body}`);
+	}
+
+	return new Response(sections.join('\n\n---\n\n') + '\n', {
+		headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+	});
+};

@@ -1,7 +1,8 @@
 ---
-title: Auto Combat
-description: Built-in Search Copilots with roster matching, PRTS Plus copilot codes, the Job List, and where to start each stage type.
+title: "Auto Combat & Copilots: Built-in Search & PRTS Plus Codes"
+description: "Run Arknights auto-battle copilots in MaaMeow: built-in copilot search with roster matching, PRTS Plus codes, Job List queuing, and stage entry screens."
 sidebar:
+  label: Auto Combat
   order: 8
 ---
 

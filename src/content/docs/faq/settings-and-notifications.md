@@ -1,7 +1,8 @@
 ---
-title: 通知、备份与实用设置
-description: 12 种外部通知推送渠道、超级岛与 Android 16 实时通知样式、配置导出备份、自定义游戏包名、自选 Shizuku、画中画与遥测说明。
+title: 通知推送、超级岛样式、配置备份与自定义游戏包名
+description: MaaMeow 12 种外部推送渠道、HyperOS 超级岛与 Android 16 实时通知、配置导入导出备份、自定义游戏包名、自选 Shizuku 与画中画说明。
 sidebar:
+  label: 通知、备份与实用设置
   order: 10
 ---
 

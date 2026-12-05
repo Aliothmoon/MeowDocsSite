@@ -1,7 +1,8 @@
 ---
-title: Background Keep-Alive
-description: Vendor ROM settings to prevent Arknights on a virtual display and MaaMeow scheduled tasks from being killed in the background, plus how to read process exit logs.
+title: "Background Keep-Alive: HyperOS, ColorOS, OriginOS & One UI"
+description: "Prevent Android ROMs from killing Arknights in virtual-display background mode: Game Space exclusion, battery whitelist, lock-task settings across 9 brands, and exit log diagnosis."
 sidebar:
+  label: Background Keep-Alive
   order: 3
 ---
 

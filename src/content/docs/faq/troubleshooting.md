@@ -1,7 +1,8 @@
 ---
-title: 故障排查
-description: 服务异常、黑屏杀后台、虚拟屏窗口漂移、低帧率、前台服务被拒、画面遮挡、触控异常、Shizuku 启动失败与游戏没声音的完整解决方案。
+title: 故障排查：黑屏杀后台、截屏失败、虚拟屏异常与 Shizuku 问题
+description: MaaMeow（MAA 安卓端）高频故障一站式排查：后台模式黑屏杀后台、截屏失败与低帧率、虚拟屏漂移遮挡、触控失效、Shizuku 启动异常与游戏无声修复。
 sidebar:
+  label: 故障排查
   order: 11
 ---
 

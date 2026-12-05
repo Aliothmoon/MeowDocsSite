@@ -1,7 +1,8 @@
 ---
-title: Notifications, Backup & Settings
-description: 12 external notification channels, Live Updates / HyperOS Island notification styles, config backup & restore, custom game packages, custom Shizuku app, PiP, and telemetry.
+title: Notifications, HyperOS Island, Backup & Custom Packages
+description: Set up 12 notification channels, Live Updates & HyperOS Island styles, config backup/restore, custom game packages, custom Shizuku apps, and PiP in MaaMeow.
 sidebar:
+  label: Notifications & Settings
   order: 10
 ---
 

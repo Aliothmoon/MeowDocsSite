@@ -1,7 +1,8 @@
 ---
-title: 外部自动化集成
-description: 通过 Intent / am 命令配合 MacroDroid、Tasker 等外部自动化工具触发 MaaMeow 执行指定配置。
+title: 外部自动化：通过 MacroDroid / Tasker Intent 触发 MaaMeow
+description: 使用 MacroDroid、Tasker 等外部自动化工具通过 Android Intent 或 am 命令按条件自动触发 MaaMeow 指定配置。
 sidebar:
+  label: 外部自动化集成
   order: 12
 ---
 

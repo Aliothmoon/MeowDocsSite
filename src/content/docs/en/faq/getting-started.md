@@ -1,7 +1,8 @@
 ---
-title: Getting Started
-description: How MaaMeow works, requirements, downloads and updates, updated UI basics, and how to collect logs when asking for help.
+title: Getting Started with MaaMeow (MAA Android)
+description: How MaaMeow runs MAA natively on Android for Arknights via virtual display background mode, system requirements, APK downloads, updates, and log collection.
 sidebar:
+  label: Getting Started
   order: 1
 ---
 

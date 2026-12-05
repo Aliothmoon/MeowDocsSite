@@ -1,7 +1,8 @@
 ---
-title: 后台防杀与保活
-description: 国产 ROM 针对《明日方舟》虚拟屏后台运行与 MaaMeow 本体定时保活的完整防杀设置，以及退出日志判断方法。
+title: 后台防杀与保活：HyperOS / ColorOS / OriginOS 游戏空间移出与防杀设置
+description: 解决明日方舟手机后台挂机杀后台与黑屏中断：9 大国产及三星 ROM（HyperOS/ColorOS/OriginOS/MagicOS/HarmonyOS/One UI）移出游戏魔盒/游戏加速、电池白名单与退出日志排查。
 sidebar:
+  label: 后台防杀与保活
   order: 3
 ---
 

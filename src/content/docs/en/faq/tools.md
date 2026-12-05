@@ -1,7 +1,8 @@
 ---
-title: Tools & Advanced Tasks
-description: Stronghold Protocol fast simulation, Misc utilities, recognition tools, Depot Maintain, Operator Progress, and Weekly Schedules.
+title: Stronghold Protocol, Misc Tools & Advanced Daily Tasks
+description: How to use Stronghold Protocol fast simulation, Misc utilities, recognition/export tools, Depot Maintain, Operator Progress, and Weekly Schedules in MaaMeow.
 sidebar:
+  label: Tools & Advanced Tasks
   order: 9
 ---
 
