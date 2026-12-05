@@ -1,9 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import virtualDisplayImg from '../assets/landing/virtual-display.png';
-import copilotSearchImg from '../assets/landing/copilot-search.png';
-import scheduleDarkImg from '../assets/landing/schedule-dark.png';
-import liveUpdatesImg from '../assets/landing/live-updates.png';
+import tasksLightImg from '../assets/landing/tasks-light.jpg';
+import tasksDarkImg from '../assets/landing/tasks-dark.jpg';
+import copilotLightImg from '../assets/landing/copilot-light.jpg';
+import copilotDarkImg from '../assets/landing/copilot-dark.jpg';
+import scheduleLightImg from '../assets/landing/schedule-light.jpg';
+import scheduleDarkImg from '../assets/landing/schedule-dark.jpg';
+import islandPipImg from '../assets/landing/island-pip.jpg';
 
 const isEn = Astro.locals.starlightRoute.lang === 'en';
 const prefix = isEn ? '/en' : '';
@@ -17,9 +20,9 @@ const tabs = isEn
 				hint: 'Keep using other apps freely',
 				docLabel: 'Keep-Alive guide',
 				docHref: `${prefix}/faq/keepalive/`,
-				image: virtualDisplayImg,
-				tone: 'light',
-				alt: 'MaaMeow running Arknights Integrated Strategies automatically on Android',
+				imageLight: tasksLightImg,
+				imageDark: tasksDarkImg,
+				alt: 'MaaMeow running Arknights Integrated Strategies at 60 FPS in background on Android',
 			},
 			{
 				id: 'copilot-search',
@@ -28,8 +31,8 @@ const tabs = isEn
 				hint: 'Roster matching & queued stages',
 				docLabel: 'Auto Combat docs',
 				docHref: `${prefix}/faq/copilot/`,
-				image: copilotSearchImg,
-				tone: 'light',
+				imageLight: copilotLightImg,
+				imageDark: copilotDarkImg,
 				alt: 'MaaMeow built-in copilot search screen with Arknights stages and operator icons',
 			},
 			{
@@ -39,20 +42,20 @@ const tabs = isEn
 				hint: 'Fixed schedules & interval runs',
 				docLabel: 'Scheduling guide',
 				docHref: `${prefix}/faq/schedule/`,
-				image: scheduleDarkImg,
-				tone: 'dark',
-				alt: 'MaaMeow scheduled task strategy editor in dark theme',
+				imageLight: scheduleLightImg,
+				imageDark: scheduleDarkImg,
+				alt: 'MaaMeow scheduled task strategy editor with fixed times and silent launch',
 			},
 			{
 				id: 'live-updates',
 				title: 'Live progress and instant alerts',
-				desc: 'Track progress in Super Island or Live Updates and get alerts across 12 channels.',
-				hint: 'Custom icons & 12 push channels',
+				desc: 'Track progress in Super Island or a 60 FPS floating window, and get alerts across 12 channels.',
+				hint: 'Super Island, floating preview & 12 alerts',
 				docLabel: 'Notifications guide',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
-				image: liveUpdatesImg,
-				tone: 'light',
-				alt: 'MaaMeow notification style settings for HyperOS Super Island and Android Live Updates',
+				imageLight: islandPipImg,
+				imageDark: null,
+				alt: 'MaaMeow Super Island live progress pill and 60 FPS floating preview window on Android home screen',
 			},
 		]
 	: [
@@ -63,9 +66,9 @@ const tabs = isEn
 				hint: '边挂机边用其他 App 互不干扰',
 				docLabel: '查看后台保活',
 				docHref: `${prefix}/faq/keepalive/`,
-				image: virtualDisplayImg,
-				tone: 'light',
-				alt: 'MaaMeow 在安卓手机后台自动运行《明日方舟》集成战略的实机界面',
+				imageLight: tasksLightImg,
+				imageDark: tasksDarkImg,
+				alt: 'MaaMeow 在安卓手机后台 60 FPS 自动运行《明日方舟》一键长草与集成战略的实机界面',
 			},
 			{
 				id: 'copilot-search',
@@ -74,9 +77,9 @@ const tabs = isEn
 				hint: '自动匹配干员练度，支持连续多关',
 				docLabel: '查看自动战斗说明',
 				docHref: `${prefix}/faq/copilot/`,
-				image: copilotSearchImg,
-				tone: 'light',
-				alt: 'MaaMeow 内置作业搜索页面，展示关卡、干员头像与一键使用按钮',
+				imageLight: copilotLightImg,
+				imageDark: copilotDarkImg,
+				alt: 'MaaMeow 内置作业搜索页面，展示关卡、干员头像、实时运行缩略条与一键使用按钮',
 			},
 			{
 				id: 'scheduled-runs',
@@ -85,20 +88,20 @@ const tabs = isEn
 				hint: '支持固定时间与间隔循环执行',
 				docLabel: '查看定时任务说明',
 				docHref: `${prefix}/faq/schedule/`,
-				image: scheduleDarkImg,
-				tone: 'dark',
-				alt: 'MaaMeow 深色模式下的定时任务新建策略界面',
+				imageLight: scheduleLightImg,
+				imageDark: scheduleDarkImg,
+				alt: 'MaaMeow 定时任务新建策略界面，支持固定时间、间隔执行与强制或静默启动',
 			},
 			{
 				id: 'live-updates',
 				title: '进度一眼可见，跑完主动通知',
-				desc: '超级岛与实时通知直显进度，跑完自动推送提醒。',
-				hint: '支持自定义图标与 12 种消息推送',
+				desc: '超级岛与桌面小窗直显进度，跑完自动推送提醒。',
+				hint: '支持超级岛、60 FPS 桌面小窗与 12 种推送',
 				docLabel: '查看通知与实用设置',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
-				image: liveUpdatesImg,
-				tone: 'light',
-				alt: 'MaaMeow 运行通知样式设置界面，支持超级岛显示内容与合成玉图标',
+				imageLight: islandPipImg,
+				imageDark: null,
+				alt: 'MaaMeow 超级岛实时任务胶囊与 60 FPS 桌面悬浮小窗实机画面',
 			},
 		];
 
@@ -222,8 +225,6 @@ const copy = isEn
 		<div class="mm-wb-stage">
 			<div class="mm-phone">
 				<div class="mm-phone-screen">
-					<span class="mm-phone-camera" aria-hidden="true"></span>
-					<span class="mm-phone-homebar" aria-hidden="true"></span>
 					{
 						tabs.map((tab, idx) => (
 							<div
@@ -232,16 +233,37 @@ const copy = isEn
 								aria-labelledby={`mm-tab-${tab.id}`}
 								class="mm-phone-slide"
 								data-mm-slide={idx}
-								data-tone={tab.tone}
 								data-active={idx === 0 ? 'true' : 'false'}
 							>
-								<Image
-									src={tab.image}
-									alt={tab.alt}
-									width={640}
-									loading={idx === 0 ? 'eager' : 'lazy'}
-									decoding="async"
-								/>
+								{tab.imageDark ? (
+									<>
+										<Image
+											class="mm-shot-light"
+											src={tab.imageLight}
+											alt={tab.alt}
+											width={640}
+											loading={idx === 0 ? 'eager' : 'lazy'}
+											decoding="async"
+										/>
+										<Image
+											class="mm-shot-dark"
+											src={tab.imageDark}
+											alt={tab.alt}
+											width={640}
+											loading={idx === 0 ? 'eager' : 'lazy'}
+											decoding="async"
+										/>
+									</>
+								) : (
+									<Image
+										class="mm-shot-both"
+										src={tab.imageLight}
+										alt={tab.alt}
+										width={640}
+										loading={idx === 0 ? 'eager' : 'lazy'}
+										decoding="async"
+									/>
+								)}
 							</div>
 						))
 					}

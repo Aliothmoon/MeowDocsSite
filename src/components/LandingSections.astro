@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import homeReadyImg from '../assets/landing/home-ready.png';
+import homeLightImg from '../assets/landing/home-light.jpg';
+import homeDarkImg from '../assets/landing/home-dark.jpg';
 
 interface Props {
 	locale: 'zh' | 'en';
@@ -256,10 +257,9 @@ const copy = isEn
 			<div class="mm-ready-frame">
 				<div class="mm-phone mm-phone-compact">
 					<div class="mm-phone-screen">
-						<span class="mm-phone-camera" aria-hidden="true"></span>
-						<span class="mm-phone-homebar" aria-hidden="true"></span>
-						<div class="mm-phone-slide" data-tone="light" data-active="true">
-							<Image src={homeReadyImg} alt={copy.readyAlt} width={580} loading="lazy" decoding="async" />
+						<div class="mm-phone-slide" data-active="true">
+							<Image class="mm-shot-light" src={homeLightImg} alt={copy.readyAlt} width={600} loading="lazy" decoding="async" />
+							<Image class="mm-shot-dark" src={homeDarkImg} alt={copy.readyAlt} width={600} loading="lazy" decoding="async" />
 						</div>
 					</div>
 				</div>
