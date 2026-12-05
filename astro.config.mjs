@@ -19,7 +19,7 @@ export default defineConfig({
 							href: { 'zh-CN': '/faq/getting-started/', en: '/en/faq/getting-started/' },
 						},
 						{
-							label: { 'zh-CN': '后台防杀', en: 'Keep-Alive' },
+							label: { 'zh-CN': '后台保活', en: 'Keep-Alive' },
 							href: { 'zh-CN': '/faq/keepalive/', en: '/en/faq/keepalive/' },
 						},
 						{
@@ -37,7 +37,7 @@ export default defineConfig({
 					customSets: [
 						{
 							label: 'Setup and Keep-Alive',
-							description: '入门须知、Shizuku 安装授权、9 大品牌 ROM 后台防杀保活与高频故障排查',
+							description: '入门须知、Shizuku 安装授权、9 大品牌 ROM 后台保活与高频故障排查',
 							paths: ['faq/getting-started', 'faq/setup', 'faq/keepalive', 'faq/troubleshooting'],
 						},
 						{

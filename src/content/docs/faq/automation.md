@@ -23,7 +23,7 @@ MaaMeow 已内置[定时任务](/faq/schedule/)与锁屏自动解锁，能满足
 | 条件 | 说明 |
 | --- | --- |
 | 运行模式 | 必须切换为**后台模式**（**首页 → 运行模式**），前台模式不支持外部触发。 |
-| 应用状态 | MaaMeow 须在后台保持运行，且 Shizuku / Root 提权服务已连接（详见[后台防杀与保活](/faq/keepalive/)）。 |
+| 应用状态 | MaaMeow 须在后台保持运行，且 Shizuku / Root 提权服务已连接（详见[后台保活](/faq/keepalive/)）。 |
 | 执行权限 | `am` 命令需要 Root 权限，MacroDroid / Tasker 的 Shell 动作须勾选 Root 执行。 |
 
 ## 第一步：获取 Profile ID

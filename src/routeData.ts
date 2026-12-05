@@ -35,7 +35,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 		entry.data.description ||
 		(isEn
 			? 'Official guide for MaaMeow, the native Android port of MAA for Arknights.'
-			: 'MaaMeow 常见问题、国产 ROM 防杀保活与基础使用指南');
+			: 'MaaMeow 常见问题、国产 ROM 后台保活与基础使用指南');
 	const siteName = isEn ? 'MaaMeow Docs' : 'MaaMeow 文档';
 
 	// 首页避免重复拼接站点标题，并将 og:type 修正为 website

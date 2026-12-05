@@ -1,56 +1,438 @@
-/* 主题色，改这里即可全站换色 */
+/* 主题色与全站阅读排版系统（暗亮双色自适应） */
 :root {
 	--sl-color-accent-low: #2a1e3d;
 	--sl-color-accent: #8b5cf6;
 	--sl-color-accent-high: #d6c4ff;
 	--sl-font: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
 		'Microsoft YaHei', sans-serif;
+	--sl-nav-gap: 0.75rem;
+
+	/* 文档内页专用柔和层次变量（暗色） */
+	--doc-bg: #0b0b10;
+	--doc-surface: #12121a;
+	--doc-surface-hover: #181824;
+	--doc-table-head: #15151f;
+	--doc-hairline: rgba(255, 255, 255, 0.085);
+	--doc-hairline-strong: rgba(255, 255, 255, 0.14);
+	--doc-text: #c9c9d8;
+	--doc-heading: #f4f4f8;
+	--doc-muted: #9494a8;
+	--doc-img-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
 }
 
 :root[data-theme='light'] {
 	--sl-color-accent-low: #ede4ff;
 	--sl-color-accent: #6d3ff0;
 	--sl-color-accent-high: #2e1a6b;
+
+	/* 文档内页专用柔和层次变量（亮色） */
+	--doc-bg: #ffffff;
+	--doc-surface: #f8f8fb;
+	--doc-surface-hover: #f0f0f7;
+	--doc-table-head: #f4f4f9;
+	--doc-hairline: rgba(15, 15, 24, 0.085);
+	--doc-hairline-strong: rgba(15, 15, 24, 0.15);
+	--doc-text: #353545;
+	--doc-heading: #111118;
+	--doc-muted: #5e5e72;
+	--doc-img-shadow: 0 10px 28px -12px rgba(15, 15, 24, 0.16);
 }
 
-/* FAQ 折叠块 */
-details.faq {
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
-	padding: 0.75rem 1rem;
-	margin-block: 1rem;
-	background: var(--sl-color-bg-nav);
+/* =========================================================
+   文档内页布局与呼吸感（排除首页 data-has-hero）
+   ========================================================= */
+/* 统一全站顶部 Logo 与「MaaMeow 文档」间距及字色，切换首页与内页 0 像素跳动 */
+header .site-title {
+	gap: 0.75rem !important;
 }
-details.faq > summary {
-	cursor: pointer;
+
+header .site-title span {
+	color: var(--doc-heading);
+}
+
+html:not([data-has-hero]) {
+	--sl-color-bg: var(--doc-bg);
+	--sl-color-black: var(--doc-bg);
+	--sl-color-text: var(--doc-text);
+	--sl-content-width: 60rem;
+	--sl-content-pad-x: clamp(1.25rem, 3.2vw, 2.75rem);
+	--sl-content-pad-y: 2.15rem;
+}
+
+/* 内页主标题：克制清晰，避免过重压迫感 */
+html:not([data-has-hero]) h1[data-page-title] {
+	font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+	line-height: 1.32;
+	letter-spacing: -0.02em;
+	font-weight: 700;
+	color: var(--doc-heading);
+	text-wrap: balance;
+}
+
+/* 左侧栏与右侧 TOC 适度留白 */
+html:not([data-has-hero]) .sidebar-content a {
+	padding-block: 0.42rem;
+	line-height: 1.45;
+}
+
+html:not([data-has-hero]) .sidebar-content .top-level > li + li {
+	margin-top: 1.15rem;
+}
+
+html:not([data-has-hero]) starlight-toc a {
+	padding-block: 0.3rem;
+	line-height: 1.5;
+}
+
+/* =========================================================
+   正文排版节奏（中文长文舒适阅读）
+   ========================================================= */
+.sl-markdown-content {
+	color: var(--doc-text);
+	font-size: 0.96875rem;
+	line-height: 1.82;
+	letter-spacing: 0.01em;
+}
+
+.sl-markdown-content strong:not(:where(.not-content *)) {
+	color: var(--doc-heading);
 	font-weight: 600;
-	color: var(--sl-color-white);
-}
-details.faq[open] > summary {
-	margin-bottom: 0.5rem;
-	color: var(--sl-color-accent-high);
 }
 
-/* 手机截图：限制高度 */
-.sl-markdown-content img {
-	max-height: 70vh;
+.sl-markdown-content p:not(:where(.not-content *)) {
+	margin-block: 1.15rem;
+}
+
+/* 二级标题：明确章节分界与顶部呼吸留白 */
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	margin-top: 3.25rem;
+	margin-bottom: 1.1rem;
+	padding-top: 1.65rem;
+	border-top: 1px solid var(--doc-hairline);
+	font-size: clamp(1.28rem, 1.8vw, 1.46rem);
+	line-height: 1.38;
+	letter-spacing: -0.015em;
+	font-weight: 700;
+	color: var(--doc-heading);
+}
+
+.sl-markdown-content > h2:first-child:not(:where(.not-content *)),
+.sl-markdown-content > .sl-heading-wrapper:first-child h2 {
+	margin-top: 0.5rem;
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* Starlight 的 heading-wrapper 嵌套支持 */
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+	margin-top: 3.25rem;
+	margin-bottom: 1.1rem;
+	padding-top: 1.65rem;
+	border-top: 1px solid var(--doc-hairline);
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h2 > h2 {
+	margin: 0;
+	padding: 0;
+	border-top: 0;
+}
+
+.sl-markdown-content > .sl-heading-wrapper.level-h2:first-child {
+	margin-top: 0.5rem;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)),
+.sl-markdown-content .sl-heading-wrapper.level-h3 {
+	margin-top: 2.35rem;
+	margin-bottom: 0.75rem;
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+	font-size: 1.125rem;
+	line-height: 1.42;
+	font-weight: 650;
+	color: var(--doc-heading);
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h3 > h3 {
+	margin: 0;
+}
+
+.sl-markdown-content h4:not(:where(.not-content *)),
+.sl-markdown-content .sl-heading-wrapper.level-h4 {
+	margin-top: 1.65rem;
+	margin-bottom: 0.55rem;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h4 > h4 {
+	margin: 0;
+}
+
+/* 列表节奏：拉开项与项之间的间距 */
+.sl-markdown-content :is(ul, ol):not(:where(.not-content *)) {
+	margin-block: 1.15rem;
+}
+
+.sl-markdown-content li:not(:where(.not-content *)) {
+	line-height: 1.82;
+}
+
+.sl-markdown-content li + li:not(:where(.not-content *)) {
+	margin-top: 0.65rem;
+}
+
+.sl-markdown-content li > :is(ul, ol):not(:where(.not-content *)) {
+	margin-top: 0.55rem;
+	margin-bottom: 0.35rem;
+}
+
+/* 行内代码微调 */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+	font-size: 0.86em;
+	padding: 0.14rem 0.42rem;
+	border-radius: 0.35rem;
+	background: var(--doc-surface);
+	border-color: var(--doc-hairline-strong);
+	color: var(--doc-heading);
+}
+
+/* 正文链接下划线更轻柔 */
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+	text-underline-offset: 0.28em;
+	transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+		text-decoration-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	text-decoration-color: currentColor;
+}
+
+/* =========================================================
+   现代宽松表格（速查表与设置对照表）
+   ========================================================= */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	width: 100%;
+	margin-block: 1.75rem;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: 0.885rem;
+	line-height: 1.72;
+	border: 1px solid var(--doc-hairline);
+	border-radius: 0.75rem;
+	overflow-x: auto;
+	background: var(--doc-surface);
+}
+
+.sl-markdown-content thead:not(:where(.not-content *)) {
+	background: var(--doc-table-head);
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+	padding: 0.9rem 1.05rem;
+	font-weight: 600;
+	color: var(--doc-heading);
+	text-align: left;
+	border-bottom: 1px solid var(--doc-hairline-strong);
+	vertical-align: bottom;
+}
+
+.sl-markdown-content td:not(:where(.not-content *)) {
+	padding: 0.95rem 1.05rem;
+	border-bottom: 1px solid var(--doc-hairline);
+	vertical-align: top;
+	color: var(--doc-text);
+}
+
+.sl-markdown-content tbody tr:last-child td:not(:where(.not-content *)) {
+	border-bottom: 0;
+}
+
+.sl-markdown-content tbody tr:not(:where(.not-content *)) {
+	transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sl-markdown-content tbody tr:hover:not(:where(.not-content *)) {
+	background: var(--doc-surface-hover);
+}
+
+.sl-markdown-content td:first-child a:not(:where(.not-content *)) {
+	font-weight: 600;
+}
+
+/* =========================================================
+   提示框（starlight-aside）去厚重感、增留白
+   ========================================================= */
+.sl-markdown-content .starlight-aside {
+	margin-block: 1.75rem;
+	padding: 1.15rem 1.35rem;
+	border-radius: 0.75rem;
+	border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 55%, transparent);
+	border-inline-start: 3px solid var(--sl-color-asides-text-accent);
+	background: color-mix(in srgb, var(--sl-color-asides-text-accent) 7%, var(--doc-surface));
+}
+
+.sl-markdown-content .starlight-aside__title {
+	font-size: 0.95rem;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+}
+
+.sl-markdown-content .starlight-aside__content {
+	margin-top: 0.4rem;
+	line-height: 1.78;
+}
+
+.sl-markdown-content .starlight-aside__content p:first-child {
+	margin-top: 0;
+}
+
+.sl-markdown-content .starlight-aside__content p:last-child {
+	margin-bottom: 0;
+}
+
+/* =========================================================
+   FAQ 折叠手风琴卡片（details.faq）
+   ========================================================= */
+details.faq {
+	border: 1px solid var(--doc-hairline-strong);
+	border-radius: 0.75rem;
+	margin-block: 1.15rem;
+	background: var(--doc-surface);
+	overflow: hidden;
+	transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+details.faq:hover {
+	border-color: color-mix(in srgb, var(--sl-color-accent) 42%, var(--doc-hairline-strong));
+}
+
+details.faq[open] {
+	border-color: color-mix(in srgb, var(--sl-color-accent) 48%, var(--doc-hairline-strong));
+}
+
+details.faq > summary {
+	list-style: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	cursor: pointer;
+	padding: 1.05rem 1.3rem;
+	font-size: 0.96875rem;
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--doc-heading);
+	transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+		color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+details.faq > summary::-webkit-details-marker,
+details.faq > summary::before {
+	display: none !important;
+	content: none !important;
+}
+
+details.faq > summary::after {
+	content: '';
+	flex-shrink: 0;
+	width: 0.55rem;
+	height: 0.55rem;
+	border-right: 1.75px solid var(--doc-muted);
+	border-bottom: 1.75px solid var(--doc-muted);
+	transform: rotate(45deg) translateY(-2px);
+	transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+details.faq > summary:hover {
+	background: var(--doc-surface-hover);
+}
+
+details.faq[open] > summary {
+	color: var(--sl-color-accent-high);
+	border-bottom: 1px solid var(--doc-hairline);
+	background: var(--doc-surface-hover);
+}
+
+details.faq[open] > summary::after {
+	transform: rotate(-135deg) translateY(-2px);
+	border-color: var(--sl-color-accent-high);
+}
+
+details.faq > :not(summary) {
+	margin-inline: 1.3rem;
+}
+
+details.faq > :nth-child(2) {
+	margin-top: 1.1rem;
+}
+
+details.faq > :last-child {
+	margin-bottom: 1.25rem;
+}
+
+/* =========================================================
+   手机截图：克制高度、增加留白与柔和层次
+   ========================================================= */
+.sl-markdown-content img:not(:where(.not-content *)) {
+	max-height: 58vh;
 	width: auto;
-	border-radius: 0.5rem;
-	border: 1px solid var(--sl-color-gray-5);
+	margin-block: 1.35rem;
+	border-radius: 0.75rem;
+	border: 1px solid var(--doc-hairline-strong);
+	box-shadow: var(--doc-img-shadow);
+}
+
+/* 同一段落多张截图并排 */
+.sl-markdown-content p:has(> img + img):not(:where(.not-content *)) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.15rem;
+	align-items: flex-start;
+	margin-block: 1.5rem;
+}
+
+.sl-markdown-content p:has(> img + img):not(:where(.not-content *)) img {
+	max-height: 52vh;
+	margin-block: 0;
 }
 
 /* 固定英文锚点，防止顶部导航栏遮挡标题 */
 .rom-anchor {
 	display: block;
-	scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1rem);
+	scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1.25rem);
 }
-/* 同一段落多张截图并排 */
-.sl-markdown-content p:has(> img + img) {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	align-items: flex-start;
+
+@media (max-width: 48rem) {
+	.sl-markdown-content {
+		font-size: 0.9375rem;
+		line-height: 1.78;
+	}
+
+	.sl-markdown-content th:not(:where(.not-content *)),
+	.sl-markdown-content td:not(:where(.not-content *)) {
+		padding: 0.75rem 0.85rem;
+	}
+
+	details.faq > summary {
+		padding: 0.95rem 1.05rem;
+	}
+
+	details.faq > :not(summary) {
+		margin-inline: 1.05rem;
+	}
 }
-.sl-markdown-content p:has(> img + img) img {
-	max-height: 60vh;
+
+@media (prefers-reduced-motion: reduce) {
+	.sl-markdown-content a,
+	.sl-markdown-content tbody tr,
+	details.faq,
+	details.faq > summary,
+	details.faq > summary::after {
+		transition: none !important;
+	}
 }

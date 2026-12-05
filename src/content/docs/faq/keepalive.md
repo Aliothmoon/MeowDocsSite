@@ -1,15 +1,15 @@
 ---
-title: 后台防杀与保活：HyperOS / ColorOS / OriginOS 游戏空间移出与防杀设置
+title: 后台保活：HyperOS / ColorOS / OriginOS 游戏空间移出与保活设置
 description: 解决明日方舟手机后台挂机杀后台与黑屏中断：9 大国产及三星 ROM（HyperOS/ColorOS/OriginOS/MagicOS/HarmonyOS/One UI）移出游戏魔盒/游戏加速、电池白名单与退出日志排查。
 sidebar:
-  label: 后台防杀与保活
+  label: 后台保活
   order: 3
 ---
 
 后台挂机中途黑屏、任务莫名中止，或者定时任务到点不触发，绝大多数时候不是 MaaMeow 崩溃，而是系统把 **《明日方舟》** 或 **MaaMeow** 在后台杀掉了。
 
 :::caution[一定要同时给两个应用做设置]
-很多用户只给 **MaaMeow** 开了保活，却忘了给 **《明日方舟》** 做防杀。下面各品牌章节都明确分成了 **「一、针对《明日方舟》」** 与 **「二、针对 MaaMeow 本体」** 两部分，请按顺序都做一遍。
+很多用户只给 **MaaMeow** 开了保活，却忘了给 **《明日方舟》** 配置后台保活。下面各品牌章节都明确分成了 **「一、针对《明日方舟》」** 与 **「二、针对 MaaMeow 本体」** 两部分，请按顺序都做一遍。
 :::
 
 ## 为什么虚拟屏跑游戏更容易被杀？
@@ -30,7 +30,7 @@ sidebar:
 
 点击品牌名称可直接跳转到对应详细步骤：
 
-| 品牌 / ROM | ① 移出游戏空间 / 魔盒（最优先） | ② 核心电池与后台防杀 | ③ 兜底保活 |
+| 品牌 / ROM | ① 移出游戏空间 / 魔盒（最优先） | ② 核心电池与后台管控 | ③ 兜底保活 |
 | --- | --- | --- | --- |
 | [vivo / iQOO（OriginOS / FuntouchOS）](#vivo) | **设置 → 游戏魔盒**（拉到底部 **游戏管理 / 我的游戏**）关闭《明日方舟》开关 | **电池 → 后台耗电管理** 允许后台高耗电；关「睡眠待机优化」；开自启动 | 主屏开一次游戏并在最近任务加锁 |
 | [小米 / Redmi / POCO / 黑鲨（HyperOS / MIUI）](#xiaomi) | **安全中心 → 游戏加速** 移出《明日方舟》 | **省电策略 → 无限制** + 自启动；**锁屏后清理内存 → 从不** | 最近任务长按加锁；大内存机型可关「内存扩展」 |
@@ -50,7 +50,7 @@ sidebar:
 | --- | --- | --- |
 | **「游戏被系统的后台管控结束」 / 「游戏被强行停止」**<br />常见 tag：`com.vivo.abe`、`com.vivo.pem`、`com.vivo.sps`、`com.vivo.game*`、`com.miui.powerkeeper`、`MiuiMemoryService`、`AutoLockOffClean`、`AutoPowerKill`、`ScreenOffCpuCheckKill`、`com.oplus.athena`、`hans`、`osense`、`nirvana`、`o-kill`、`powergenie`、`iaware`、`freecess`、`mars`、`com.zui.safecenter`、`heartyservice`、`FREEZER`、`SIGNALED 9` | **系统查杀**（省电、内存清理或游戏空间强停） | 按下方对应品牌步骤完整配置，**先查游戏空间**。 |
 | **「系统内存不足，游戏被回收」**<br />常见 tag：`LOW_MEMORY` | **内存不足** | 关闭其他占内存应用；若为 12 GB / 16 GB 等大内存机型，建议在系统设置中关闭「内存扩展 / 内存融合」。 |
-| **「游戏自身崩溃或无响应」**<br />常见 tag：`CRASH`、`CRASH_NATIVE`、`ANR` | **游戏自身崩溃** | 与防杀设置无关，重启游戏或检查游戏资源完整性即可。 |
+| **「游戏自身崩溃或无响应」**<br />常见 tag：`CRASH`、`CRASH_NATIVE`、`ANR` | **游戏自身崩溃** | 与后台保活设置无关，重启游戏或检查游戏资源完整性即可。 |
 
 ---
 
@@ -131,7 +131,7 @@ sidebar:
 - 最近任务长按卡片加锁。
 
 :::danger[切勿用 ADB 卸载系统安全组件]
-**不要**为了防杀而用 ADB 卸载 `com.miui.securitycenter` 或 `com.miui.powerkeeper`，否则极易导致卡米、无法开机或屏幕刷新率异常。
+**不要**为了后台保活而用 ADB 卸载 `com.miui.securitycenter` 或 `com.miui.powerkeeper`，否则极易导致卡米、无法开机或屏幕刷新率异常。
 :::
 
 <details class="faq">

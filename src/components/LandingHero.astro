@@ -12,103 +12,119 @@ const tabs = isEn
 	? [
 			{
 				id: 'virtual-display',
-				title: 'Headless virtual display',
-				desc: 'Run Arknights in an isolated Android virtual screen while you use other apps, with direct touch preview.',
-				hint: 'Android 11+ background mode',
+				title: 'Farm while you use your phone',
+				desc: 'Arknights runs quietly in the background while you chat, browse, or lock your screen.',
+				hint: 'Keep using other apps freely',
 				docLabel: 'Keep-Alive guide',
 				docHref: `${prefix}/faq/keepalive/`,
 				image: virtualDisplayImg,
-				alt: 'MaaMeow running Arknights Integrated Strategies live inside an Android virtual display',
+				tone: 'light',
+				alt: 'MaaMeow running Arknights Integrated Strategies automatically on Android',
 			},
 			{
 				id: 'copilot-search',
-				title: 'Built-in copilot search',
-				desc: 'Browse PRTS Plus strategies by stage or operator directly inside the app and load them in one tap.',
-				hint: 'Roster matching & Job List',
+				title: 'Find and run copilots in one tap',
+				desc: 'Browse PRTS Plus strategies by stage inside the app and start clearing immediately.',
+				hint: 'Roster matching & queued stages',
 				docLabel: 'Auto Combat docs',
 				docHref: `${prefix}/faq/copilot/`,
 				image: copilotSearchImg,
+				tone: 'light',
 				alt: 'MaaMeow built-in copilot search screen with Arknights stages and operator icons',
 			},
 			{
 				id: 'scheduled-runs',
-				title: 'Unattended scheduled runs',
-				desc: 'Trigger daily farming at fixed times or intervals with wake-up unlock, screensaver, and auto screen-off.',
-				hint: 'Trigger logs & health checks',
+				title: 'Wake up to finished dailies',
+				desc: 'Schedule automatic runs at set times with screen-off farming and auto-close.',
+				hint: 'Fixed schedules & interval runs',
 				docLabel: 'Scheduling guide',
 				docHref: `${prefix}/faq/schedule/`,
 				image: scheduleDarkImg,
+				tone: 'dark',
 				alt: 'MaaMeow scheduled task strategy editor in dark theme',
 			},
 			{
 				id: 'live-updates',
-				title: 'Super Island & live updates',
-				desc: 'Track task progress in HyperOS Super Island or Android 16 Live Updates and forward alerts to 12 channels.',
-				hint: 'Custom status icons & push channels',
+				title: 'Live progress and instant alerts',
+				desc: 'Track progress in Super Island or Live Updates and get alerts across 12 channels.',
+				hint: 'Custom icons & 12 push channels',
 				docLabel: 'Notifications guide',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
 				image: liveUpdatesImg,
+				tone: 'light',
 				alt: 'MaaMeow notification style settings for HyperOS Super Island and Android Live Updates',
 			},
 		]
 	: [
 			{
 				id: 'virtual-display',
-				title: '虚拟屏后台挂机',
-				desc: '在独立虚拟显示器里运行《明日方舟》，刷图与切回日常应用互不干扰，随时点开预览直接操作。',
-				hint: '支持 Android 11+ 后台模式',
-				docLabel: '查看防杀与保活',
+				title: '后台挂机，不耽误玩手机',
+				desc: '游戏在后台默默刷图打肉鸽，你照常回消息刷视频。',
+				hint: '边挂机边用其他 App 互不干扰',
+				docLabel: '查看后台保活',
 				docHref: `${prefix}/faq/keepalive/`,
 				image: virtualDisplayImg,
-				alt: 'MaaMeow 在安卓手机虚拟屏中实时运行《明日方舟》集成战略的界面截图',
+				tone: 'light',
+				alt: 'MaaMeow 在安卓手机后台自动运行《明日方舟》集成战略的实机界面',
 			},
 			{
 				id: 'copilot-search',
-				title: '内置作业搜索与抄作业',
-				desc: '无需切去浏览器，按关卡或干员直接在软件内搜索 PRTS Plus 作业，支持练度匹配与一键载入。',
-				hint: '支持单作业与多作业列表',
+				title: '活动抄作业，软件内一键搞定',
+				desc: '不用切浏览器找攻略，按关卡直接搜热门作业，选好一键载入开打。',
+				hint: '自动匹配干员练度，支持连续多关',
 				docLabel: '查看自动战斗说明',
 				docHref: `${prefix}/faq/copilot/`,
 				image: copilotSearchImg,
+				tone: 'light',
 				alt: 'MaaMeow 内置作业搜索页面，展示关卡、干员头像与一键使用按钮',
 			},
 			{
 				id: 'scheduled-runs',
-				title: '定时任务与熄屏挂机',
-				desc: '按固定时间或间隔自动清体力，支持锁屏唤醒解锁、运行期屏保、任务结束自动熄屏并关闭游戏。',
-				hint: '内置调度健康检查与触发日志',
+				title: '定好时间，醒来体力已清完',
+				desc: '到点自动清日常、换基建，支持熄屏与自动关游戏。',
+				hint: '支持固定时间与间隔循环执行',
 				docLabel: '查看定时任务说明',
 				docHref: `${prefix}/faq/schedule/`,
 				image: scheduleDarkImg,
+				tone: 'dark',
 				alt: 'MaaMeow 深色模式下的定时任务新建策略界面',
 			},
 			{
 				id: 'live-updates',
-				title: '超级岛与实时进度通知',
-				desc: '适配小米超级岛与 Android 16 实时通知，状态栏直显合成玉图标与任务进度，并支持 12 种外部推送。',
-				hint: '支持自定义图标与外部推送渠道',
+				title: '进度一眼可见，跑完主动通知',
+				desc: '超级岛与实时通知直显进度，跑完自动推送提醒。',
+				hint: '支持自定义图标与 12 种消息推送',
 				docLabel: '查看通知与实用设置',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
 				image: liveUpdatesImg,
+				tone: 'light',
 				alt: 'MaaMeow 运行通知样式设置界面，支持超级岛显示内容与合成玉图标',
 			},
 		];
 
+const mirrorHref = isEn
+	? 'https://mirrorchyan.com/en/projects?rid=MAA&os=android&channel=stable&source=maameow'
+	: 'https://mirrorchyan.com/zh/projects?rid=MAA&os=android&channel=stable&source=maameow';
+
 const copy = isEn
 	? {
-			sub: 'No PC, no emulator, no root required. Automate Arknights inside a headless Android virtual display while you keep using your phone.',
+			sub: 'No PC left running, no cloud phone bills. Farm dailies, Auto I.S., and event copilots right on Android while you use your phone.',
 			cta: 'Download latest APK',
 			secondary: 'Quick start guide',
 			secondaryHref: '/en/faq/getting-started/',
 			joinLabel: 'Join QQ group',
-			tablistLabel: 'MaaMeow core screens',
+			mirrorQ: 'Have a MirrorChyan CDK?',
+			mirrorAction: 'High-speed download via MirrorChyan',
+			tablistLabel: 'MaaMeow core features',
 		}
 	: {
-			sub: '免电脑、免模拟器、免 Root。通过 Android 后台虚拟屏本地运行《明日方舟》，一键长草、抄作业、自动肉鸽与定时挂机全由手机完成。',
+			sub: '不用开电脑，也不用租云手机。挂在后台自动清日常、刷肉鸽、抄作业，照常聊天刷视频。',
 			cta: '下载最新版本',
 			secondary: '快速上手指南',
 			secondaryHref: '/faq/getting-started/',
 			joinLabel: '加入交流群',
+			mirrorQ: '已有 Mirror酱 CDK？',
+			mirrorAction: '前往 Mirror酱 高速下载',
 			tablistLabel: 'MaaMeow 核心功能展示',
 		};
 ---
@@ -117,7 +133,7 @@ const copy = isEn
 	<div class="mm-hero-head">
 		<h1 id="_top" data-page-title class="mm-hero-title">
 			{isEn ? (
-				'Run MAA natively on Android'
+				'Run MAA right on your phone'
 			) : (
 				<>直接在<span class="mm-nowrap">手机上</span>运行 MAA</>
 			)}
@@ -155,11 +171,21 @@ const copy = isEn
 				</a>
 			</div>
 		</div>
+		<a class="mm-mirror-bar" href={mirrorHref} target="_blank" rel="noopener">
+			<span class="mm-mirror-q">{copy.mirrorQ}</span>
+			<span class="mm-mirror-act">
+				<span>{copy.mirrorAction}</span>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M7 17 17 7" />
+					<path d="M7 7h10v10" />
+				</svg>
+			</span>
+		</a>
 	</div>
 
 	<div class="mm-workbench" data-mm-workbench>
 		<div class="mm-wb-rail">
-			<div role="tablist" aria-label={copy.tablistLabel} aria-orientation="vertical">
+			<div class="mm-wb-tabs" role="tablist" aria-label={copy.tablistLabel} aria-orientation="vertical">
 				{
 					tabs.map((tab, idx) => (
 						<button
@@ -196,6 +222,8 @@ const copy = isEn
 		<div class="mm-wb-stage">
 			<div class="mm-phone">
 				<div class="mm-phone-screen">
+					<span class="mm-phone-camera" aria-hidden="true"></span>
+					<span class="mm-phone-homebar" aria-hidden="true"></span>
 					{
 						tabs.map((tab, idx) => (
 							<div
@@ -204,12 +232,13 @@ const copy = isEn
 								aria-labelledby={`mm-tab-${tab.id}`}
 								class="mm-phone-slide"
 								data-mm-slide={idx}
+								data-tone={tab.tone}
 								data-active={idx === 0 ? 'true' : 'false'}
 							>
 								<Image
 									src={tab.image}
 									alt={tab.alt}
-									width={520}
+									width={640}
 									loading={idx === 0 ? 'eager' : 'lazy'}
 									decoding="async"
 								/>
