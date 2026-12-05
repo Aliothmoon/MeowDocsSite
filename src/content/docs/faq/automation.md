@@ -2,7 +2,7 @@
 title: 外部自动化集成
 description: 通过 Intent / am 命令配合 MacroDroid、Tasker 等外部自动化工具触发 MaaMeow 执行指定配置。
 sidebar:
-  order: 10
+  order: 12
 ---
 
 MaaMeow 已内置[定时任务](/faq/schedule/)与锁屏自动解锁，能满足大多数日常挂机场景。如果你需要更灵活的联动，可以通过 Intent / `am` 命令从 MacroDroid、Tasker 等外部工具触发 MaaMeow 执行指定配置：
@@ -78,7 +78,7 @@ am start \
    ```
 
 3. 勾选 **Root 执行**。
-4. 如需任务完成后自动锁屏或衔接下一个宏，可在 MaaMeow **「设置 → 通知设置 → 外部通知」** 中添加自定义 Webhook，由 MacroDroid 监听该回调后继续执行。
+4. 如需任务完成后自动锁屏或衔接下一个宏，可在 MaaMeow **「设置 → 通知 → 通知设置 → 外部通知」** 中添加自定义 Webhook（详见[外部通知](/faq/settings-and-notifications/#外部通知12-种推送渠道)），由 MacroDroid 监听该回调后继续执行。
 
 ## Tasker 配置示例
 

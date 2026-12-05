@@ -84,6 +84,16 @@ By returning all clues to storage, they all participate in duplicate detection, 
 
 </details>
 
+<details class="faq">
+<summary>How does Fiammetta morale recovery work?</summary>
+
+When **Enable Fiammetta morale recovery** is on, MAA pairs your chosen target with a full-morale Fiammetta in the Dormitory at the start of a shift change to swap morale, then leaves Fiammetta in the Dormitory to recover.
+
+- Select **1–3 targets** (picking a 4th replaces the earliest one); MAA automatically swaps with whichever target currently has the lowest morale.
+- Although Shamare / Tequila 007 loops are possible manually, automatic shift changes rarely keep them synced reliably, so selecting Shamare or Tequila is not recommended.
+
+</details>
+
 ### Queue Mode
 
 You need to set up preset queues in-game first. MaaMeow rotates them automatically using the same rule as the in-game queue rotation (replacing the whole shift whenever any operator's morale hits 0). To customize shift rotations, use Custom Base Mode.
@@ -116,19 +126,13 @@ If you use [Scheduled Tasks](/en/faq/schedule/), set the shift times in the sche
 <details class="faq">
 <summary>File picker screenshots by phone brand (Xiaomi / OPPO / vivo)</summary>
 
-![Check Startup and Start task, switch to Tools Operator Recognition, export JSON](../../../../assets/faq/infra-export-steps.jpg)
-
 - **Exporting operator JSON (`operbox...`)**: on Xiaomi save to the default **Downloads** folder; on OPPO / OnePlus / realme tap **All files** and choose a folder you can find; on vivo tablets tap **Save**.
 
 ![Xiaomi save interface](../../../../assets/faq/infra-export-miui.jpg)![OPPO save interface](../../../../assets/faq/infra-export-oppo.jpg)![vivo tablet save interface](../../../../assets/faq/infra-export-vivo.jpg)
 
-- **Generating the schedule on Yituliu**: after importing, the page jumps to **Layout planning** (scroll up manually if it doesn't), then export the schedule file.
+- **Selecting the exported schedule file in MaaMeow** (generated and exported on Yituliu's **Layout planning** page — scroll up manually if the page doesn't auto-jump): after tapping **Tap to select a custom file**, on Xiaomi check **Browse → Download → DLManager**; on OPPO / OnePlus / realme check **Files → Download**.
 
-![Layout planning screen](../../../../assets/faq/infra-layout.jpg)![Generated shift schedule and export button](../../../../assets/faq/infra-schedule.png)
-
-- **Selecting the exported file in MaaMeow**: after tapping **Tap to select a custom file**, on Xiaomi check **Browse → Download → DLManager**; on OPPO / OnePlus / realme check **Files → Download**.
-
-![Select custom file](../../../../assets/faq/infra-select-file.jpg)![Xiaomi select file](../../../../assets/faq/infra-select-miui.jpg)![OPPO select file](../../../../assets/faq/infra-select-oppo.jpg)
+![Xiaomi select file](../../../../assets/faq/infra-select-miui.jpg)![OPPO select file](../../../../assets/faq/infra-select-oppo.jpg)
 
 </details>
 

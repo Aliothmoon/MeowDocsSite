@@ -88,6 +88,13 @@ These configurations were fairly stable when tested on well-developed accounts. 
 These requirements apply to 黑流树海 only. Phantom, Mizuki, Sami, Sarkaz and Garden don't need this setup.
 
 <details class="faq">
+<summary>Why are Squad, Class Group, and Starting Operator locked after enabling "Quick Fly to Floor 3"?</summary>
+
+That is intentional. When **Quick Fly to Floor 3** is enabled in Advanced settings for 黑流树海, MAA fixes the start to **Special Squad + Slow and Steady Wins the Race + your own Mechanic** (recruiting only Mechanic and flying straight to Floor 3 on Floor 2 via Structural Principle before restarting). Uncheck **Quick Fly to Floor 3** to unlock those options again.
+
+</details>
+
+<details class="faq">
 <summary>Level farming fails, stuck on the second floor at the "Loss and Virtue" or "One Step Ahead" node</summary>
 
 First make sure the start matches the requirements above: Mechanic is Elite 2 and the talent is unlocked.

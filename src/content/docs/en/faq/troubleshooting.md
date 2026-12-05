@@ -2,7 +2,7 @@
 title: Troubleshooting
 description: Fixes for service errors, black screens and background kills, virtual display drift, low FPS, denied foreground-service permissions, display glitches, Shizuku failures, and muted audio.
 sidebar:
-  order: 9
+  order: 11
 ---
 
 Start by doing three things: update to the latest version, restart MaaMeow completely, and turn on **Debug Mode** under **Settings → Logs** before reproducing so you can export the log archive (see [How to ask for help](/en/faq/getting-started/#how-to-ask-for-help)).
@@ -120,6 +120,16 @@ Usually a startup-order issue — see [Startup order](/en/faq/copilot/#startup-o
 
 </details>
 
+<details class="faq">
+<summary>Pre-launch validation errors (game not installed / weekly schedule / client mismatch)</summary>
+
+- **"Game package not found for selected client type"**: double-check the server under **Startup**; for channel builds or cloned dual-apps, bind the actual package under **Settings → Task Settings → Custom game client package name** (see [Notifications, Backup & Settings](/en/faq/settings-and-notifications/#custom-game-client-package-name)).
+- **"No executable tasks (may be filtered by weekly schedule)"**: all enabled tasks are excluded for today under Weekly Schedule (resets at `04:00` server time).
+- **"Multiple conflicting client types in task chain"**: ensure every Startup / switching task in the profile targets the same server.
+- **"Eye comfort / Night Light is enabled"**: color filters reduce recognition accuracy; turn them off before running.
+
+</details>
+
 ## Virtual display & screen display glitches
 
 <details class="faq">
@@ -198,7 +208,7 @@ When the log shows `java.util.concurrent.TimeoutException: Failed to receive bin
 <details class="faq">
 <summary>After muting the game in MAA, Arknights stays silent when opened normally</summary>
 
-A leftover system mute state causes this. Two fixes:
+A leftover system mute state causes this (the built-in mute relies on a system API that may not auto-restore on every device — **the safest everyday method is simply turning media volume to 0 with your volume buttons**). If the game is already muted, use either fix:
 
 **Method 1: Reinstall and restart Shizuku.** Uninstall Shizuku, reinstall it, pair and start once.
 

@@ -2,7 +2,7 @@
 title: External Automation
 description: Trigger a specific MaaMeow profile from MacroDroid, Tasker, or other external automation tools via Intent / am commands.
 sidebar:
-  order: 10
+  order: 12
 ---
 
 MaaMeow already includes built-in [Scheduled Tasks](/en/faq/schedule/) and automatic lock-screen unlocking for most daily runs. When you need more complex workflows, you can trigger a specific MaaMeow profile externally via Intent / `am` commands from tools like MacroDroid or Tasker:
@@ -78,7 +78,7 @@ The commands above target the release package `com.aliothmoon.maameow`. If you a
    ```
 
 3. Enable **Use Root**.
-4. To lock the screen or chain another macro after completion, configure a custom Webhook under **Settings → Notifications → External notifications** and have MacroDroid listen for the callback.
+4. To lock the screen or chain another macro after completion, configure a custom Webhook under **Settings → Notifications → Notification settings → External notifications** (see [External notifications](/en/faq/settings-and-notifications/#external-notifications-12-channels)) and have MacroDroid listen for the callback.
 
 ## Tasker example
 

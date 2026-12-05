@@ -84,6 +84,16 @@ sidebar:
 
 </details>
 
+<details class="faq">
+<summary>菲亚梅塔心情恢复怎么配置？</summary>
+
+开启「启用菲亚梅塔心情恢复」后，换班开始时 MAA 会把恢复目标与满心情的菲亚梅塔放入宿舍互换心情，随后将菲亚梅塔留在宿舍恢复。
+
+- 可选 **1～3 个**恢复目标（选满后再选会顶掉最早选的），每次自动挑选其中当前心情最低的干员与菲亚梅塔互换。
+- 虽然理论上恢复巫恋和龙舌兰可以实现 007，但自动换班下较难稳定配合，**不推荐**选巫恋 / 龙舌兰作为恢复目标。
+
+</details>
+
 ### 队列模式
 
 需要先在游戏内设置好预设队列，MaaMeow 会自动轮换，逻辑和游戏内基建右下角的「队列轮换」完全相同（当前班次中任意干员心情值为 0 时整队替换）。若要自定义轮换班次，请使用自定义基建配置。
@@ -116,19 +126,13 @@ sidebar:
 <details class="faq">
 <summary>各品牌手机文件保存与选择图文参考（小米 / OPPO / vivo）</summary>
 
-![勾选开始唤醒并开始任务，切换到小工具干员识别，导出 JSON](../../../assets/faq/infra-export-steps.jpg)
-
 - **导出干员 JSON（默认文件名以 `operbox` 开头）**：小米直接保存在默认「下载内容」；OPPO / 一加 / 真我点「全部文件」选一个记得住的目录；vivo 平板直接点「保存」。
 
 ![小米保存界面](../../../assets/faq/infra-export-miui.jpg)![OPPO 保存界面](../../../assets/faq/infra-export-oppo.jpg)![vivo 平板保存界面](../../../assets/faq/infra-export-vivo.jpg)
 
-- **在一图流导入并生成排班**：导入完成后会自动跳到「布局规划」（未跳转请手动往上滑）；生成后导出排班文件。
+- **在 MaaMeow 选择导出的排班文件**（在一图流「布局规划」生成并导出，若导入后未自动跳转可手动上滑）：点「点击选择自定义文件」后，小米切到「浏览 → Download → DLManager」；OPPO / 一加 / 真我切到「文件 → 下载」。
 
-![布局规划界面](../../../assets/faq/infra-layout.jpg)![生成好的排班表与导出按钮](../../../assets/faq/infra-schedule.png)
-
-- **在 MaaMeow 选择导出的排班文件**：点击「点击选择自定义文件」后，小米切到「浏览 → Download → DLManager」；OPPO / 一加 / 真我切到「文件 → 下载」。
-
-![选择自定义文件](../../../assets/faq/infra-select-file.jpg)![小米选择文件](../../../assets/faq/infra-select-miui.jpg)![OPPO 选择文件](../../../assets/faq/infra-select-oppo.jpg)
+![小米选择文件](../../../assets/faq/infra-select-miui.jpg)![OPPO 选择文件](../../../assets/faq/infra-select-oppo.jpg)
 
 </details>
 
