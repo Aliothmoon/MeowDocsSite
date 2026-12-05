@@ -17,6 +17,10 @@ export default defineConfig({
 							label: { 'zh-CN': '常见问题', en: 'FAQ' },
 							href: { 'zh-CN': '/faq/getting-started/', en: '/en/faq/getting-started/' },
 						},
+						{
+							label: { 'zh-CN': '后台防杀', en: 'Keep-Alive' },
+							href: { 'zh-CN': '/faq/keepalive/', en: '/en/faq/keepalive/' },
+						},
 						{ label: 'GitHub', href: 'https://github.com/Aliothmoon/MAA-Meow' },
 					],
 				}),

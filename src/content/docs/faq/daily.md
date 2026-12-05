@@ -2,7 +2,7 @@
 title: 一键长草
 description: 开始唤醒、自动公招、基建换班、理智作战、信用收支、领取奖励的设置说明。
 sidebar:
-  order: 3
+  order: 4
 ---
 
 「一键长草」是日常挂机的核心。左侧任务模块的所有文字都可以点击打开任务设置，**勾选才是选中任务**。
@@ -86,117 +86,49 @@ sidebar:
 
 ### 队列模式
 
-需要先在游戏内设置好预设队列，MaaMeow 会自动轮换，逻辑和游戏内队列轮换相同。若要自定义轮换班次，请使用自定义基建换班。
+需要先在游戏内设置好预设队列，MaaMeow 会自动轮换，逻辑和游戏内基建右下角的「队列轮换」完全相同（当前班次中任意干员心情值为 0 时整队替换）。若要自定义轮换班次，请使用自定义基建配置。
 
 ### 自定义基建换班
 
-自定义基建换班分三步：先用 MAA 导出干员数据，再到「明日方舟一图流」生成排班表，最后把排班表导入 MAA。整个流程都在手机上完成。
+自定义基建配置支持直接使用内置预设（如 `153 / 243 / 252`），也可以通过 [明日方舟一图流排班生成器](https://ark.yituliu.cn/tools/scheduleV3) 按自己的干员练度生成专属排班表，再导入 MaaMeow。
 
 一图流支持两种导入干员数据的方式：
 
-- **森空岛 Token**，一图流站内有完整指引，本文不展开。
-- **MAA JSON**，使用 MAA 小工具中的「干员识别」功能导出，下面按这种方式讲。
+- **森空岛 Token**：一图流站内有完整指引，本文不展开。
+- **MAA JSON**：在 **「小工具 → 干员识别」** 中导出 JSON 文件保存本地，再导入一图流网站即可。
 
-:::tip[系统不同，界面不同]
-文件保存和选择的界面因手机品牌而异，下文分别给出小米、OPPO / 一加 / 真我、vivo 平板的截图，选你对应的看即可。
+:::tip[一图流 OpenAPI Token]
+如果你同时使用一图流同步干员数据（用于[自动战斗的内置作业搜索](/faq/copilot/#内置作业搜索推荐)干员练度匹配）或掉落上报，可以在 **「设置 → 第三方服务 → 一图流」** 中填写 OpenAPI Token，并支持「按配置分别设置 Token」。
 :::
 
-#### 第一步：用 MAA 导出干员数据
+#### 快速流程
 
-1. 勾选「开始唤醒」，点击「开始任务」，等任务结束。
-2. 切换到「小工具」页，选择「干员识别」，再点一次「开始任务」。
-3. 识别结束后点击「导出文件」，选择 **JSON**。
+1. **导出干员数据（可选，若走 MAA JSON）**：勾选「开始唤醒」启动游戏 → 切到 **「小工具 → 干员识别」** 点「开始任务」→ 识别完成后点「导出文件」选 **JSON**（保留 `.json` 后缀）。
+2. **在一图流生成并导出排班表**：在「基建换班」中将基建模式切换为 **「自定义基建配置」**，点击下方的「自定义基建排班制作器」或直接打开 [一图流排班生成器](https://ark.yituliu.cn/tools/scheduleV3) → 导入干员数据 → 在「布局规划」中按自己的基建设置生产方式 → 点击右下角 **「导出 MAA 排班文件」**。
+3. **导入 MaaMeow**：切回「基建换班 → 自定义基建配置」→ 点击 **「点击选择自定义文件」** → 选中刚导出的排班 JSON 文件（未改名时通常以 `一图流` 开头）即可完成导入。
+
+![小工具 → 干员识别导出 JSON](../../../assets/faq/toolbox-operbox.jpg)![基建换班 → 自定义基建配置与导入入口](../../../assets/faq/infra-custom-config.jpg)
+
+:::caution[时间要和定时任务一致]
+如果你设置了[定时任务](/faq/schedule/)，排班表里的换班时间最好改成和定时任务一模一样（例如定时任务在 4:05 和 16:05，就把排班表也设为这两个时间）。
+:::
+
+<details class="faq">
+<summary>各品牌手机文件保存与选择图文参考（小米 / OPPO / vivo）</summary>
 
 ![勾选开始唤醒并开始任务，切换到小工具干员识别，导出 JSON](../../../assets/faq/infra-export-steps.jpg)
 
-导出时会弹出系统的保存界面，直接保存在默认位置即可。文件名可以改，但 **不要把 `.json` 后缀删掉**。
+- **导出干员 JSON（默认文件名以 `operbox` 开头）**：小米直接保存在默认「下载内容」；OPPO / 一加 / 真我点「全部文件」选一个记得住的目录；vivo 平板直接点「保存」。
 
-<details class="faq">
-<summary>小米显示的界面</summary>
+![小米保存界面](../../../assets/faq/infra-export-miui.jpg)![OPPO 保存界面](../../../assets/faq/infra-export-oppo.jpg)![vivo 平板保存界面](../../../assets/faq/infra-export-vivo.jpg)
 
-保存在默认的「下载内容」里就行，看不懂路径是什么的不要改。
+- **在一图流导入并生成排班**：导入完成后会自动跳到「布局规划」（未跳转请手动往上滑）；生成后导出排班文件。
 
-![小米保存界面](../../../assets/faq/infra-export-miui.jpg)
+![布局规划界面](../../../assets/faq/infra-layout.jpg)![生成好的排班表与导出按钮](../../../assets/faq/infra-schedule.png)
 
-</details>
+- **在 MaaMeow 选择导出的排班文件**：点击「点击选择自定义文件」后，小米切到「浏览 → Download → DLManager」；OPPO / 一加 / 真我切到「文件 → 下载」。
 
-<details class="faq">
-<summary>OPPO / 一加 / 真我显示的界面</summary>
-
-点「全部文件」，随便选一个能找得到的位置保存。
-
-![OPPO 保存界面](../../../assets/faq/infra-export-oppo.jpg)
-
-</details>
-
-<details class="faq">
-<summary>vivo 平板显示的界面</summary>
-
-直接点下面的「保存」。
-
-![vivo 平板保存界面](../../../assets/faq/infra-export-vivo.jpg)
-
-</details>
-
-#### 第二步：在一图流生成排班表
-
-1. 切换到「一键长草」，点击左侧任务栏的「基建换班」。
-2. 基建模式选「自定义基建配置」，点击下方蓝色的「自定义基建排班制作器」链接，会跳到 MAA 文档站。
-3. 文档页里第一个链接「可视化排班生成工具」就是 [明日方舟一图流排班生成器](https://ark.yituliu.cn/tools/scheduleV3)。
-
-![从基建换班进入自定义基建排班制作器](../../../assets/faq/infra-tool-link.jpg)
-
-在一图流页面点击「添加数据源」，选择「导入 MAA JSON」，从文件管理里找到刚才导出的文件并添加。文件名没改过的话以 `operbox` 开头。「一天两换」等设置是默认的，不用动。
-
-<details class="faq">
-<summary>小米显示的界面</summary>
-
-![小米导入 MAA JSON](../../../assets/faq/infra-import-miui.jpg)
-
-</details>
-
-<details class="faq">
-<summary>OPPO / 一加 / 真我显示的界面</summary>
-
-![OPPO 导入 MAA JSON](../../../assets/faq/infra-import-oppo.jpg)
-
-</details>
-
-导入完成后会跳到「布局规划」界面。没跳转就自己往上划，不要在群里问为什么没跳转。按照自己的基建布局选择想要的生产方式，「显示后台排班」的时候可以直接更改。可能会卡一下，点一次之后等待就行。
-
-![布局规划界面](../../../assets/faq/infra-layout.jpg)
-
-等排班生成好后，点击右下角的「导出 MAA 排班文件」。
-
-![生成好的排班表与导出按钮](../../../assets/faq/infra-schedule.png)
-
-:::caution[时间要和定时任务一致]
-如果你设置了定时任务，排班表里的换班时间最好改成和定时任务一模一样。比如定时任务在 4:05 和 16:05，就把排班表也改成这两个时间。改了时间的请一定要配合自己的定时任务。
-:::
-
-#### 第三步：把排班表导入 MAA
-
-切回 MaaMeow：点击「基建换班」，选择「自定义基建配置」，再点「点击选择自定义文件」。
-
-![选择自定义文件](../../../assets/faq/infra-select-file.jpg)
-
-在系统文件选择器里找到刚才导出的文件。没改过文件名的话，以「一图流」开头的就是。勾选后点确定即导入完成。
-
-<details class="faq">
-<summary>小米显示的界面</summary>
-
-切换到「浏览」，找到 Download 里的 DLManager 文件夹，勾选文件后点确定。
-
-![小米选择文件](../../../assets/faq/infra-select-miui.jpg)
-
-</details>
-
-<details class="faq">
-<summary>OPPO / 一加 / 真我显示的界面</summary>
-
-切换到「文件」，点「下载」，点击文件即可导入。
-
-![OPPO 选择文件](../../../assets/faq/infra-select-oppo.jpg)
+![选择自定义文件](../../../assets/faq/infra-select-file.jpg)![小米选择文件](../../../assets/faq/infra-select-miui.jpg)![OPPO 选择文件](../../../assets/faq/infra-select-oppo.jpg)
 
 </details>
 

@@ -1,202 +1,220 @@
 ---
 title: Troubleshooting
-description: Fixes for service errors, screenshot failures, black screens and interrupted tasks, display glitches, touch problems, Shizuku startup failures, and a silent game.
+description: Fixes for service errors, black screens and background kills, virtual display drift, low FPS, denied foreground-service permissions, display glitches, Shizuku failures, and muted audio.
 sidebar:
-  order: 8
+  order: 9
 ---
 
-When something goes wrong, do three things first: update to the latest version, fully restart MaaMeow, and collect logs as described in [How to ask for help](/en/faq/getting-started/#how-to-ask-for-help). Below are the problems that come up most often in the QQ group.
+Start by doing three things: update to the latest version, restart MaaMeow completely, and turn on **Debug Mode** under **Settings → Logs** before reproducing so you can export the log archive (see [How to ask for help](/en/faq/getting-started/#how-to-ask-for-help)).
 
 ## Service status errors
 
-Check the service status on the home page after opening MaaMeow.
+Check **Home → Service status** after opening MaaMeow.
 
 <details class="faq" open>
-<summary>Service status shows "Service error"</summary>
+<summary>Service status shows "Service error" or elevated service disconnected</summary>
 
-Service errors are usually a Shizuku issue; only rarely is it a problem with MaaMeow itself.
+In most cases Shizuku authorization was lost (normal after a phone reboot). **Open Shizuku and re-authorize MaaMeow first.**
 
-**Go to Shizuku and re-authorize once.** About 60% of the time the authorization was simply lost. If the phone has just been restarted, having to re-authorize is normal.
+If it still fails:
 
-If it still doesn't work after re-authorizing, continue checking:
-
-- **Shizuku was started with root**: this has problems on Android 12, 13 and 14. Switch to Wireless debugging, or use MaaMeow's built-in root mode directly.
-- **Root mode on Android 10**: has compatibility problems that won't be fixed soon. Use Shizuku with Wireless debugging instead.
-- **Stuck on "Connecting to service"**: install the Shizuku package from the QQ group's shared files. Sometimes the Shizuku version is the cause.
-- **Still not working**: tap **Stop all services** on the home page and try again. The last resort is to switch Shizuku versions and restart the phone.
+- **Shizuku started with Root**: unstable on Android 12–14. Switch Shizuku to Wireless debugging, or switch **Settings → Runtime Environment → Launch mode** directly to MaaMeow's built-in **Root** mode.
+- **Root mode on Android 10**: known compatibility issues; use Wireless-debugging Shizuku instead (note Android 10 and below support foreground mode only).
+- **Stuck on "Connecting to service"**: try another Shizuku build from the QQ group files.
+- **Still failing**: tap **Stop all services** on the Home tab and retry; as a last resort, reinstall Shizuku and reboot.
 
 </details>
 
 <details class="faq">
-<summary>Service status shows "Resource loading failed"</summary>
+<summary>"Resource loading failed" or "MAA core inference process terminated"</summary>
 
-On the home page, tap **Stop all services**, then load the services again.
+1. Tap **Stop all services** on the Home tab and reload.
+2. If resource loading still fails, run **Settings → Updates → Reinitialize resources**.
+3. If the log repeatedly reports core worker termination or `binder died`, reproduce with **Debug Mode** enabled and tap **Settings → Logs → Export Log Archive** (automatically includes `crash.log`) when asking for help.
 
 </details>
 
 <details class="faq">
 <summary>Service status shows "Task error"</summary>
 
-This is an occasional display glitch. Background tasks still work normally, so you can ignore it.
+Usually a stale display status. If tasks start normally, you can ignore it or restart the app.
 
 </details>
 
-## Screenshot failures
+## Black screen, game killed, or tasks stop mid-run
 
 <details class="faq" open>
-<summary>"Screenshot failed" is shown and the task won't run</summary>
+<summary>Screen goes black mid-run, task stops, or exits right after entering battle</summary>
 
-Most of the time the game simply hasn't been woken up. Check **Startup** and tap **Start task**. The game is only launched once you tap Start task.
+Usually MaaMeow did not crash — **Arknights was killed in the background by your phone's ROM**.
 
-You can also switch **Client type** on this screen. Options are Official (CN), Bilibili, Global (YoStarEN), JP (YoStarJP), KR (YoStarKR), and Traditional Chinese (txwy). Make sure you select the server you're actually playing on.
+**Step 1: Open Tasks → Log and read the `Exit cause (...): ... [...]` line**
+
+- **"the system's background management killed the game" / "force-stopped"**: killed by vendor Game Space or power management (a brief brand tip appears right below it). Complete **[Background Keep-Alive](/en/faq/keepalive/)** for your device (**removing Arknights from Game Space / Game Turbo is step 1!**).
+- **"the system ran low on memory" (`LOW_MEMORY`)**: close other heavy apps; on 12 GB / 16 GB phones, try disabling RAM expansion / memory extension.
+- **"the game itself crashed or stopped responding" (`CRASH` / `ANR`)**: game crash unrelated to keep-alive; restart the game.
+
+**Direct brand links**: [vivo / iQOO](/en/faq/keepalive/#vivo) · [Xiaomi / Redmi](/en/faq/keepalive/#xiaomi) · [OPPO / OnePlus / realme](/en/faq/keepalive/#oppo) · [Honor](/en/faq/keepalive/#honor) · [Huawei](/en/faq/keepalive/#huawei) · [Samsung](/en/faq/keepalive/#samsung) · [Meizu](/en/faq/keepalive/#meizu) · [Lenovo](/en/faq/keepalive/#lenovo) · [RedMagic / nubia](/en/faq/keepalive/#nubia)
+
+</details>
+
+<details class="faq">
+<summary>"Game window left the virtual display and could not be moved back"</summary>
+
+Some ROMs (especially Samsung One UI) pull virtual-display game windows back to the main screen. MaaMeow automatically tries to move the game back; if it still drifts, try switching **Virtual Display Mode** under **Settings → Background Mode**, or use foreground mode.
+
+![Settings → Background Mode: Background Resolution and Virtual Display Mode](../../../../assets/faq/settings-background-run.jpg)
+
+</details>
+
+<details class="faq">
+<summary>System denied FOREGROUND_SERVICE_SPECIAL_USE permission</summary>
+
+If the log warns that `FOREGROUND_SERVICE_SPECIAL_USE` was denied (no progress notification and prone to background kills), a system or app-control tool is blocking foreground services. Grant it via ADB or Root shell and retry:
+
+```bash
+adb shell appops set --uid com.aliothmoon.maameow FOREGROUND_SERVICE_SPECIAL_USE allow
+```
+
+</details>
+
+<details class="faq">
+<summary>ColorOS warns that "Disable permission monitoring / Disable system optimization" is off</summary>
+
+Follow the ColorOS steps in [Installation and Authorization](/en/faq/setup/#by-brand-developer-options--permissions) (on ColorOS 16.0.7+, switch the OS language to English temporarily to reveal **Disable system optimization** in Developer options).
+
+</details>
+
+## Screenshot failures, low FPS, and stuck navigation
+
+<details class="faq">
+<summary>"Screenshot failed" or game must be launched via Startup</summary>
+
+In background mode, Arknights must be launched inside MaaMeow's virtual display — do not open it manually from your launcher first. Clear Arknights from Recents, check **Startup** and tap **Start task** (or use **Quick options → Launch game**), and verify **Client type** matches your server.
 
 ![Check Startup and tap Start task](../../../../assets/faq/ts-wake.jpg)
 
 </details>
 
-## Black screen, tasks stop mid-run
+<details class="faq">
+<summary>Log warns that game frame rate is below 30 / 50 FPS</summary>
 
-<details class="faq" open>
-<summary>The screen goes black mid-run, the task goes back to "Pending", or it pauses or exits right after entering a battle</summary>
-
-Most of the time MaaMeow hasn't crashed; Arknights was killed in the background by the system. When the screen goes black, listen for the game's sound. If the sound is gone too, the game itself was killed.
-
-The most effective method is to **lock Arknights in the recent apps list**: find Arknights in your recent apps, pull down its card or tap the lock icon. The exact place differs between phones, but almost all of them have it.
-
-Also recommended:
-
-1. Go to Shizuku and re-authorize once.
-2. Close MaaMeow and open it again. Some phones occasionally get stuck, and reopening fixes it.
-
-If the log contains errors such as `binder died`, this is no longer a simple configuration problem. Export the logs as described in [How to ask for help](/en/faq/getting-started/#how-to-ask-for-help) and ask for help.
+Low FPS throws off Auto Combat deployment timing. Enable **High frame rate** inside Arknights settings and turn off phone battery saver / Game Space frame caps.
 
 </details>
 
 <details class="faq">
-<summary>Nothing happens after entering a stage, or "Failed to open the client" is shown</summary>
+<summary>Reaches Base Management or Sanity Farming page, then stops with an error</summary>
 
-The startup order is usually wrong; see [Startup order](/en/faq/copilot/#startup-order) on the Auto Combat page.
+Usually caused by a resolution change breaking template matching:
+
+- Turn off **Smart resolution** (especially on Honor / Huawei), eye comfort mode, battery saver, and Game Mode.
+- Under **Settings → Background Mode → Background Resolution**, switch to **1080p** and retry.
 
 </details>
-
-## Stuck with an error after navigating to a page
 
 <details class="faq">
-<summary>Base Management or Sanity Farming reaches the right page, then stops and reports an error</summary>
+<summary>Nothing happens after entering a stage or "Failed to open the client"</summary>
 
-Usually the resolution has changed, so the screen no longer matches what MAA expects:
-
-- Check whether game mode, eye comfort mode or a similar feature that lowers the resolution is on. Turn it off and try again.
-- In background mode, set **Background mode resolution** to 1080P in settings and try again.
+Usually a startup-order issue — see [Startup order](/en/faq/copilot/#startup-order).
 
 </details>
 
-## Screen display issues
+## Virtual display & screen display glitches
+
+<details class="faq">
+<summary>Virtual Display Mode (Auto / Legacy / VDM) and VDM creation failure</summary>
+
+Leave **Settings → Background Mode → Virtual Display Mode** on **Auto** for normal use (tries Legacy first and upgrades to VDM automatically when needed).
+
+- If manually selecting **VDM (experimental)** reports creation failure, switch back to **Auto** or **Legacy**.
+- After changing Virtual Display Mode, tap **Quick options → Close game** before launching again if the old virtual display is still active.
+
+</details>
 
 <details class="faq" open>
-<summary>A window title bar appears above the game picture in MAA</summary>
+<summary>A window title bar covers the top of the game preview</summary>
 
-A bar like the one below appears because desktop mode in the system's Developer options treats the secondary display as a freeform window.
+Desktop mode in Developer options is treating the virtual display as a freeform window:
 
 ![Example of the bar covering the picture](../../../../assets/faq/ts-bar-before.jpg)
 
-Open the system's **Developer options**, find **Enable freeform windows on secondary display**, and turn it off.
+Open system **Developer options** and turn off **Enable freeform windows on secondary display**.
 
 ![Turn off the corresponding toggle](../../../../assets/faq/ts-bar-dev.jpg)
 
 </details>
 
 <details class="faq">
-<summary>The background-mode window only shows half of the picture</summary>
+<summary>The background preview only shows half the picture</summary>
 
-Open the system's **Developer options**, find **Force desktop mode**, and turn it off.
+Open system **Developer options** and turn off **Force desktop mode**.
 
 </details>
 
 ## Touch problems
 
-Different phone brands have different restrictions on background touch and ADB. First complete everything in [Prerequisite settings](/en/faq/setup/#prerequisite-settings): the settings for all brands and the ones for your own brand.
+First verify all brand prerequisites in [Prerequisite settings](/en/faq/setup/#prerequisite-settings) (such as Xiaomi's **USB debugging (Security settings)** and OPPO's **Disable permission monitoring**).
 
 <details class="faq">
-<summary>Touches drop or taps don't register during a run; old phones stutter</summary>
+<summary>Dropped touches or stutter on older devices</summary>
 
-Old processors are prone to dropped touches, for example Snapdragon 870, 888 and anything older than Snapdragon 8 Gen 1. The 870 is the worst. Occasional dropped touches usually don't affect the task and can be ignored; otherwise use a newer device.
-
-You don't need to lower the game's graphics quality. It improves neither performance nor dropped touches.
+Older SoCs (such as Snapdragon 870, 888, and chips older than Snapdragon 8 Gen 1 — especially 870) can drop occasional touches. Rare missed taps usually do not break runs; lowering in-game graphics does not improve dropped touches.
 
 </details>
 
 ## Shizuku problems
 
-:::tip[Watch the official video]
-Search for **BV1reLp6GEeF** on Bilibili. It is MAA's official tutorial for native Android phones (in Chinese) and shows the whole Shizuku pairing process. The written version is in [Installation and Authorization](/en/faq/setup/#pair-shizuku-and-authorize-maameow).
+:::tip[Official video walkthrough]
+Search **BV1reLp6GEeF** on Bilibili for MAA's official Android setup tutorial (Chinese). Text instructions are in [Installation and Authorization](/en/faq/setup/#pair-shizuku-and-authorize-maameow).
 :::
 
 <details class="faq" open>
-<summary>Shizuku says "started in the background" but still shows "not running", so MAA can't be authorized</summary>
+<summary>Shizuku says "started in the background" but still shows "not running"</summary>
 
 ![Shizuku shows not running but says it started in the background](../../../../assets/faq/ts-shizuku-notrun.jpg)
 
-In almost every case, after entering the pairing code and tapping Start, **you left the screen before Shizuku finished starting**, for example going back while it still showed `Waiting for service. This may take up to 1 minute...`. See 0:46 to 0:55 of the official video.
+Almost always caused by leaving the Shizuku startup screen while it was still displaying `Waiting for service. This may take up to 1 minute...`.
 
-Fix: swipe Shizuku away from the recent apps list, open it again, and tap Start. **Stay on the start screen and wait** until "Service started" appears before switching back to MAA. If it still doesn't work, uninstall and reinstall, then pair again.
+Fix: swipe Shizuku away from Recents, reopen it, tap **Start**, and **stay on the screen** until `Service started` appears. If it persists, reinstall and re-pair Shizuku.
 
 ![Startup log comparison](../../../../assets/faq/ts-shizuku-log.jpg)
 
 </details>
 
 <details class="faq">
-<summary>Stuck on "Waiting for service" for a long time with no response</summary>
+<summary>Stuck on "Waiting for service" or TimeoutException</summary>
 
-You probably didn't set up the prerequisites correctly. Re-verify all settings from [Prerequisite settings](/en/faq/setup/#prerequisite-settings), then kill Shizuku in the background, open it again, and tap Start.
+When the log shows `java.util.concurrent.TimeoutException: Failed to receive binder within 1 minute`:
 
-</details>
-
-<details class="faq">
-<summary>Startup log reports TimeoutException</summary>
-
-Your log contains something like this:
-
-```text
-Waiting for service. This may take up to 1 minute...
-java.util.concurrent.TimeoutException: Failed to receive binder within 1 minute
-    at rikka.shizuku.Uv.a(SourceFile:95)
-    ...
-```
-
-Try these in order:
-
-1. Go through [Prerequisite settings](/en/faq/setup/#prerequisite-settings) again, then pair and start Shizuku again.
-2. Try a different Shizuku version; the QQ group's shared files have several.
-3. Restart your phone and try again.
-4. Search "shizuku 解决错误" (Shizuku error solutions) on Bilibili for related videos and troubleshoot by comparison.
-5. Send the screenshot to an AI (Doubao, DeepSeek, etc.) and ask what went wrong.
-6. Ask in the QQ group, and please be polite. If group members can't solve it, ask an admin; a fix is not guaranteed.
+1. Re-check every item in [Prerequisite settings](/en/faq/setup/#prerequisite-settings), kill Shizuku, and pair again.
+2. Try a different Shizuku build (MediaTek Dimensity devices should try the dedicated build from the QQ group).
+3. Reboot the phone and retry.
 
 </details>
 
 ## The game has no sound
 
 <details class="faq">
-<summary>After muting the game in MAA, the game is still silent when I open it myself</summary>
+<summary>After muting the game in MAA, Arknights stays silent when opened normally</summary>
 
-After you turn off game sound in MaaMeow, the game stays silent even when you leave MaaMeow and open Arknights by hand. A leftover mute state causes this. There are two fixes.
+A leftover system mute state causes this. Two fixes:
 
-**Method 1: Reinstall Shizuku.** Uninstall Shizuku, reinstall it, and then pair and start it once. The sound comes back.
+**Method 1: Reinstall and restart Shizuku.** Uninstall Shizuku, reinstall it, pair and start once.
 
-**Method 2: Use ADB commands to unmute.** You need adb on a computer or an ADB terminal app on your phone. First clear the global master mute:
+**Method 2: Unmute via ADB:**
 
 ```bash
 adb shell cmd audio set-master-mute false
 ```
 
-If you get an error saying `cmd audio` doesn't exist, try the legacy interface:
+If `cmd audio` is unavailable, try the legacy call:
 
 ```bash
 adb shell service call audio 21 i32 0
 ```
 
-If there is still no sound, restart the system audio service. You don't need to reboot the phone:
+If audio is still silent, restart the audio server without rebooting:
 
 ```bash
 adb shell killall audioserver
@@ -204,16 +222,12 @@ adb shell killall audioserver
 
 </details>
 
-## Reclamation Algorithm won't run
+## Reclamation Algorithm won't run / won't deploy base
 
-This is covered on the [Reclamation Algorithm](/en/faq/reclamation/#the-task-keeps-entering-and-leaving-the-screen) page. In short: don't start the task from the main screen; navigate to the stage manually first.
+Reclamation Algorithm has moved to **Tools → Misc → Reclamation Algorithm**. See [Reclamation Algorithm](/en/faq/reclamation/) for the new entry, stage cards, and base-deployment fixes.
 
 ## Nothing above helped
 
-At this point the most useful thing is to bring the logs:
-
-1. Turn on Debug mode in settings.
-2. Reproduce the problem once.
-3. Export the log archive in settings.
-
-Then take the logs and a screen recording to the QQ group; see [How to ask for help](/en/faq/getting-started/#how-to-ask-for-help).
+1. Open **Settings → Logs** and enable **Debug Mode**.
+2. Reproduce the issue once while recording your screen.
+3. Tap **Export Log Archive** and share both files when asking for help (see [How to ask for help](/en/faq/getting-started/#how-to-ask-for-help)).

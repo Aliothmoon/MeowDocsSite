@@ -2,7 +2,7 @@
 title: Farming
 description: Settings for Startup, Auto Recruitment, Base Management, Sanity Farming, Credit Store, and Rewards.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 **Farming** is the core of daily automation. Tap any task name in the list on the left to open its settings. **A task is only selected when its checkbox is ticked.**
@@ -86,124 +86,56 @@ By returning all clues to storage, they all participate in duplicate detection, 
 
 ### Queue Mode
 
-You need to set up preset queues in-game first. MaaMeow will automatically rotate them; the logic is the same as the in-game queue rotation. To customize the shift rotation, use Custom Base Mode.
+You need to set up preset queues in-game first. MaaMeow rotates them automatically using the same rule as the in-game queue rotation (replacing the whole shift whenever any operator's morale hits 0). To customize shift rotations, use Custom Base Mode.
 
 ### Custom Base Mode
 
-Custom Base Mode has three steps: export operator data with MAA, generate a shift schedule on Yituliu, then import the schedule back into MAA. The entire process is done on your phone.
+Custom Base Mode lets you pick a built-in preset (such as `153`, `243`, or `252`) or generate a tailored shift schedule on the [Yituliu schedule generator](https://ark.yituliu.cn/tools/scheduleV3) and import it into MaaMeow.
 
 Yituliu supports two ways to import operator data:
 
-- **Skland Token**: Yituliu has a complete guide on their site; we won't cover it here.
-- **MAA JSON**: exported with **Operator Recognition** in MAA's Tools. The steps below use this method.
+- **Skland Token**: Yituliu provides a full guide on its site.
+- **MAA JSON**: exported with **Tools → Operator Recognition** and saved locally before importing to Yituliu.
 
-:::tip[Different systems, different interfaces]
-The file save and selection interface varies by phone brand. We provide screenshots for Xiaomi, OPPO / OnePlus / realme, and vivo tablets below; choose the one that matches your device.
+:::tip[Yituliu OpenAPI Token]
+If you also sync operator data with Yituliu (for roster matching in [Auto Combat's built-in Search Copilots](/en/faq/copilot/#search-copilots-in-app-recommended)) or enable drop reporting, configure your OpenAPI token under **Settings → Third-party services → Yituliu** (supports setting a separate token per configuration).
 :::
 
-#### Step 1: Export operator data with MAA
+#### Quick steps
 
-1. Check **Startup**, tap **Start task**, and wait for it to finish.
-2. Switch to the **Tools** page, select **Operator Recognition**, and tap **Start task** again.
-3. After recognition completes, tap **Export file** and select **JSON**.
+1. **Export operator data (optional, if using MAA JSON)**: run **Startup** → switch to **Tools → Operator Recognition** and tap **Start task** → tap **Export file** and choose **JSON** (keep the `.json` extension).
+2. **Generate and export the schedule on Yituliu**: in **Base Management**, switch mode to **Custom base config**, tap **Custom base schedule maker** or open [Yituliu](https://ark.yituliu.cn/tools/scheduleV3) → import your roster → configure your base layout → tap **Export MAA schedule file** in the bottom right.
+3. **Import into MaaMeow**: return to **Base Management → Custom base config** → tap **Tap to select a custom file** → select the exported schedule JSON (usually prefixed with `一图流` unless renamed).
+
+![Tools → Operator Recognition to export JSON](../../../../assets/faq/toolbox-operbox.jpg)![Base Management → Custom base config and file import](../../../../assets/faq/infra-custom-config.jpg)
+
+:::caution[Timing must match your scheduled tasks]
+If you use [Scheduled Tasks](/en/faq/schedule/), set the shift times in the schedule to match your scheduled tasks exactly (for example, 04:05 and 16:05).
+:::
+
+<details class="faq">
+<summary>File picker screenshots by phone brand (Xiaomi / OPPO / vivo)</summary>
 
 ![Check Startup and Start task, switch to Tools Operator Recognition, export JSON](../../../../assets/faq/infra-export-steps.jpg)
 
-A system save dialog will appear. Save it to the default location. You can rename the file, but **do not remove the `.json` extension**.
+- **Exporting operator JSON (`operbox...`)**: on Xiaomi save to the default **Downloads** folder; on OPPO / OnePlus / realme tap **All files** and choose a folder you can find; on vivo tablets tap **Save**.
 
-<details class="faq">
-<summary>Xiaomi interface</summary>
+![Xiaomi save interface](../../../../assets/faq/infra-export-miui.jpg)![OPPO save interface](../../../../assets/faq/infra-export-oppo.jpg)![vivo tablet save interface](../../../../assets/faq/infra-export-vivo.jpg)
 
-Just save it to the default **Downloads** folder. If you don't know what the path means, don't change it.
+- **Generating the schedule on Yituliu**: after importing, the page jumps to **Layout planning** (scroll up manually if it doesn't), then export the schedule file.
 
-![Xiaomi save interface](../../../../assets/faq/infra-export-miui.jpg)
+![Layout planning screen](../../../../assets/faq/infra-layout.jpg)![Generated shift schedule and export button](../../../../assets/faq/infra-schedule.png)
 
-</details>
+- **Selecting the exported file in MaaMeow**: after tapping **Tap to select a custom file**, on Xiaomi check **Browse → Download → DLManager**; on OPPO / OnePlus / realme check **Files → Download**.
 
-<details class="faq">
-<summary>OPPO / OnePlus / realme interface</summary>
-
-Tap **All files** and save it anywhere you can find again.
-
-![OPPO save interface](../../../../assets/faq/infra-export-oppo.jpg)
-
-</details>
-
-<details class="faq">
-<summary>vivo tablet interface</summary>
-
-Just tap **Save** at the bottom.
-
-![vivo tablet save interface](../../../../assets/faq/infra-export-vivo.jpg)
-
-</details>
-
-#### Step 2: Generate a shift schedule in Yituliu
-
-1. Switch to **Farming** and tap **Base Management** in the task list on the left.
-2. For the base mode, select **Custom base config**, then tap the blue **Custom base schedule maker** link below it. It opens the MAA docs site.
-3. The first link on that docs page, **Visual schedule generator**, is the [Yituliu schedule generator](https://ark.yituliu.cn/tools/scheduleV3).
-
-![Enter the custom base schedule maker from Base Management](../../../../assets/faq/infra-tool-link.jpg)
-
-On the Yituliu page, tap **Add data source**, select **Import MAA JSON**, then find the file you just exported in the file manager and add it. If you didn't rename it, the file name starts with `operbox`. Settings such as **two shifts a day** are defaults; leave them alone.
-
-<details class="faq">
-<summary>Xiaomi interface</summary>
-
-![Xiaomi import MAA JSON](../../../../assets/faq/infra-import-miui.jpg)
-
-</details>
-
-<details class="faq">
-<summary>OPPO / OnePlus / realme interface</summary>
-
-![OPPO import MAA JSON](../../../../assets/faq/infra-import-oppo.jpg)
-
-</details>
-
-After the import, the page jumps to **Layout planning**. If it doesn't, scroll up yourself; please don't ask in the group why it didn't jump. Pick the production setup that matches your own base layout. You can change it directly while **Show background schedule** is on. The page may freeze for a moment: tap once and wait.
-
-![Layout planning screen](../../../../assets/faq/infra-layout.jpg)
-
-After the schedule is generated, tap **Export MAA schedule file** at the bottom right.
-
-![Generated shift schedule and export button](../../../../assets/faq/infra-schedule.png)
-
-:::caution[Timing must match your scheduled tasks]
-If you set up scheduled tasks, the shift change times in the schedule should match your scheduled tasks exactly. For example, if scheduled tasks are at 4:05 and 16:05, change the schedule to these same times. If you change the times, make sure they line up with your own scheduled tasks.
-:::
-
-#### Step 3: Import the shift schedule into MAA
-
-Switch back to MaaMeow: tap **Base Management**, select **Custom base config**, then tap **Tap to select a custom file**.
-
-![Select custom file](../../../../assets/faq/infra-select-file.jpg)
-
-Find the file you exported in the system file picker. If you didn't rename it, the file name starts with `一图流`. Check it and tap OK to finish the import.
-
-<details class="faq">
-<summary>Xiaomi interface</summary>
-
-Switch to **Browse**, open the DLManager folder inside Download, check the file, and tap OK.
-
-![Xiaomi select file](../../../../assets/faq/infra-select-miui.jpg)
-
-</details>
-
-<details class="faq">
-<summary>OPPO / OnePlus / realme interface</summary>
-
-Switch to **Files**, tap **Download**, and tap the file to import it.
-
-![OPPO select file](../../../../assets/faq/infra-select-oppo.jpg)
+![Select custom file](../../../../assets/faq/infra-select-file.jpg)![Xiaomi select file](../../../../assets/faq/infra-select-miui.jpg)![OPPO select file](../../../../assets/faq/infra-select-oppo.jpg)
 
 </details>
 
 <details class="faq">
 <summary>How does the schedule move to the next shift?</summary>
 
-The shift will automatically switch to the next one after the Base Management task finishes. To switch on schedule, use [scheduled tasks](/en/faq/schedule/).
+The shift automatically advances after Base Management finishes. To switch shifts on a timetable, pair it with [Scheduled Tasks](/en/faq/schedule/).
 
 </details>
 

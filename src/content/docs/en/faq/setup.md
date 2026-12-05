@@ -1,48 +1,49 @@
 ---
 title: Installation and Authorization
-description: Download Shizuku, complete prerequisite settings by brand, pair Shizuku and authorize MaaMeow in full.
+description: Download Shizuku, complete prerequisite Developer options by brand, pair Shizuku, and authorize MaaMeow.
 sidebar:
   order: 2
 ---
 
-MaaMeow gets the permissions it needs to run through Shizuku. The process has four steps: download Shizuku, complete prerequisite settings, pair and start Shizuku, and authorize MaaMeow. See [Getting Started](/en/faq/getting-started/#download-maameow) for how to download MaaMeow.
+MaaMeow obtains system privileges through Shizuku (or Root). The Shizuku setup has four steps: download Shizuku, complete prerequisite settings, pair and start Shizuku, and authorize MaaMeow. See [Getting Started](/en/faq/getting-started/#download-maameow) for how to download MaaMeow.
 
 ## Download Shizuku
 
-- **Included with MaaMeow** (recommended): Shizuku's installer comes bundled when you install MaaMeow.
+- **Bundled with MaaMeow** (recommended): Shizuku's installer is bundled inside MaaMeow.
 - **Official channels**: Shizuku's official website or GitHub Releases.
-- **The QQ group's shared files**: several versions are available there.
+- **QQ group shared files**: multiple versions are archived there.
 
-:::caution[Special devices]
-- **MediaTek Dimensity processors** need a dedicated Shizuku version from the QQ group shared files.
-- **Android versions below 11, or Android-based HarmonyOS**: Wireless debugging is not available. You need to connect to a computer and use the adb tool on the computer to run commands and get adb permissions.
+:::caution[Special devices & OS limits]
+- **MediaTek Dimensity devices**: use the dedicated Shizuku build from the QQ group files if the standard one fails.
+- **Android 10 and below / Android-based HarmonyOS**: Wireless debugging is unavailable, so Shizuku must be started via USB ADB from a computer. Also, **background mode is not supported on Android 10 and below** (foreground mode only).
+- **HarmonyOS NEXT**: not supported.
 :::
 
 ## Prerequisite settings
 
-Complete the settings below before pairing. If you skip them, pairing and starting Shizuku will likely fail. To learn how to open Developer options, search Bilibili for a tutorial for your phone brand.
+Finish these Developer options and notification settings before pairing; skipping them often causes pairing, startup, or background touch failures.
 
 ### All devices
 
 1. In **Developer options**, enable **Disable adb authorization timeout**.
-2. Enable Shizuku's notification permission, and confirm all permissions are on, including the pop-up (floating notification) permission.
-3. In the recent apps list, pull down the Shizuku and MaaMeow cards to lock them, and enable **high background power usage** for both. MaaMeow also needs **autostart** permission.
-4. Turn off power saving mode, eye comfort mode, and any other settings that change system resolution or screen appearance. MAA relies on screen captures to recognize the game, so these settings will affect accuracy.
+2. Enable all notification permissions for Shizuku, including floating / pop-up notifications.
+3. Turn off power saving mode, eye comfort mode, smart resolution, and any display setting that alters resolution or colors.
+4. **Configure background keep-alive**: vendor ROMs aggressively kill both Arknights on a virtual display and MaaMeow in the background. After authorizing Shizuku, follow [Background Keep-Alive](/en/faq/keepalive/) for your phone brand (especially **removing Arknights from Game Space / Game Turbo**).
 
-### By brand
+### By brand (Developer options & permissions)
 
-| Brand | Settings |
+| Brand | Required settings |
 | --- | --- |
-| Xiaomi / Redmi (MIUI, HyperOS) | 1. Enable **USB debugging (Security settings)**. This is a separate option from "USB debugging". You must have a SIM card inserted and be signed in to your Xiaomi account to turn it on.<br />2. Go to System settings → Notification management → Notification display settings, and change notification style to **Android (native) style**. For HyperOS 3, you can skip this step.<br />3. Do not use the **Security app** scan function, as it will disable Developer options. |
-| OPPO / OnePlus (ColorOS), realme (realme UI) | 1. In **Developer options**, enable **Disable permission monitoring**.<br />2. On ColorOS 16.0.7 and later, this option is renamed to **Disable system optimization** and the toggle is hidden. See the steps below the table. |
-| Huawei (EMUI, Android-based HarmonyOS) | In **Developer options**, enable **Allow ADB debugging in charge only mode**. HarmonyOS NEXT is not supported. |
+| Xiaomi / Redmi (MIUI, HyperOS) | 1. Enable **USB debugging (Security settings)** — a separate toggle from "USB debugging" that requires a SIM card and a Xiaomi account.<br />2. Settings → Notifications → Notification style: switch to **Android (native)** style (can be skipped on HyperOS 3).<br />3. Avoid using the Security app's one-tap scan, which disables Developer options. |
+| OPPO / OnePlus (ColorOS), realme (realme UI) | 1. In **Developer options**, enable **Disable permission monitoring** (MaaMeow now checks this before starting tasks and warns if it is off).<br />2. On ColorOS 16.0.7+, it was renamed to **Disable system optimization** and hidden; see the fold-out below. |
+| Huawei (EMUI, Android-based HarmonyOS) | 1. In **Developer options**, enable **Allow ADB debugging in charge only mode**.<br />2. Turn off **Smart resolution** in display settings. |
+| Honor (MagicOS) | Turn off **Smart resolution** in display settings. |
 | Meizu (Flyme) | In **Developer options**, disable **Flyme payment protection**. |
-| Honor | Disable **Smart resolution** in resolution settings. |
 
 <details class="faq">
 <summary>Xiaomi / Redmi: Where is USB debugging (Security settings)</summary>
 
-Go to Settings → More settings → Developer options, and find and enable **USB debugging (Security settings)**.
+Go to Settings → Additional settings → Developer options, then enable **USB debugging (Security settings)**.
 
 ![Xiaomi Developer options path](../../../../assets/faq/ts-miui-usb.jpg)
 
@@ -51,7 +52,7 @@ Go to Settings → More settings → Developer options, and find and enable **US
 <details class="faq">
 <summary>Xiaomi / Redmi: Switch to Android (native) notification style</summary>
 
-Go to Settings → Notifications and status bar → Notification style settings, and select **Android (native) style**.
+Go to Settings → Notifications & Control center → Notification style, and select **Android (native)**.
 
 ![Xiaomi notification style settings](../../../../assets/faq/ts-miui-notify.jpg)
 
@@ -60,22 +61,22 @@ Go to Settings → Notifications and status bar → Notification style settings,
 <details class="faq">
 <summary>OPPO / OnePlus / realme: Where is Disable permission monitoring</summary>
 
-Go to Settings → System and updates → Developer options, scroll near the bottom and find **Disable permission monitoring** and enable it.
+Go to Settings → System & updates → Developer options, scroll near the bottom, and enable **Disable permission monitoring**.
 
 ![OPPO Developer options path](../../../../assets/faq/ts-oppo.jpg)
 
 </details>
 
 <details class="faq">
-<summary>ColorOS 16.0.7 and later: Can't find Disable permission monitoring</summary>
+<summary>ColorOS 16.0.7+: Can't find Disable permission monitoring</summary>
 
-The new system renamed this option to **Disable system optimization**, and the toggle is hidden:
+Newer ColorOS builds renamed this toggle to **Disable system optimization** and hid it:
 
-1. Switch the system language to English.
-2. Open Developer options, scroll to the bottom, and find **Disable system optimization** above Autofill and enable it.
-3. In the pop-up, tap the bottom button **Turn on anyway**; do not tap "Not now" above it.
+1. Temporarily switch the system language to English.
+2. Open **Developer options**, scroll to the bottom, and enable **Disable system optimization** (just above Autofill).
+3. In the confirmation dialog, tap **Turn on anyway** at the bottom (not "Not now").
 
-After this, you can switch the system language back to Chinese. The toggle stays enabled.
+You can switch the system language back afterward; the toggle stays enabled.
 
 </details>
 
@@ -83,39 +84,43 @@ After this, you can switch the system language back to Chinese. The toggle stays
 
 ### Step 1: Enter Wireless debugging
 
-Open Shizuku and tap **Pair**. Follow the prompts to open Developer options and enter the **Wireless debugging** page.
+Open Shizuku, tap **Pair**, and follow the prompt into **Developer options → Wireless debugging**.
 
-Wireless debugging requires a WiFi connection. If you don't have WiFi, you can use a hotspot from another device. The hotspot doesn't need internet access.
+Wireless debugging requires Wi-Fi. If no Wi-Fi is available, connecting to another device's hotspot (even without internet) works as well.
 
 ### Step 2: Enter the pairing code
 
-Tap **Pair device with pairing code**. Usually a pop-up will appear; long-press it to enter the pairing code. If no pop-up appears, pull down the notification panel, find Shizuku's notification, long-press it, and then enter the pairing code.
+Tap **Pair device with pairing code**. Long-press the pop-up or pull down the notification shade and long-press Shizuku's notification to enter the code.
 
 <details class="faq">
 <summary>No pairing code input pop-up appears</summary>
 
-- **Xiaomi HyperOS 3**: May not show the input pop-up. Long-press Shizuku's notification in the notification panel to enter the pairing code.
-- **ColorOS / realme UI**: No pop-up or notification appears. Shizuku is most likely being restricted by the system's background management. Put Shizuku in a **floating window**, go back to Shizuku's initial screen, tap **Pair** again, and the pairing dialog will appear.
-- **Other devices**: You can also try putting Shizuku in a floating window and tapping **Pair** again.
+- **Xiaomi HyperOS 3**: the pop-up may not appear; pull down the notification shade and long-press Shizuku's notification to type the code.
+- **ColorOS / realme UI**: if neither a pop-up nor a notification appears, put Shizuku into a **floating window**, return to Shizuku's home screen, and tap **Pair** again.
+- **Other devices**: placing Shizuku in a floating window and tapping **Pair** again often helps too.
 
 </details>
 
 ### Step 3: Start Shizuku
 
-After entering the pairing code, tap OK. Once pairing succeeds, tap the notification to return to Shizuku, then tap **Start**.
+After pairing succeeds, tap the notification to return to Shizuku and tap **Start**.
 
-Shizuku has started successfully when you see this line:
+Startup succeeds when you see:
 
 ```text
 Service started, this window will be automatically closed in 3 seconds
 ```
 
 :::caution[Don't switch away while it starts]
-You must stay on the start screen and wait until you see "Service started" before leaving. Leaving early will cause Shizuku to show as not running. See [Troubleshooting](/en/faq/troubleshooting/#shizuku-problems) for help.
+Stay on the start screen until `Service started` appears. Leaving early leaves Shizuku showing as not running; see [Troubleshooting](/en/faq/troubleshooting/#shizuku-problems).
 :::
 
 ### Step 4: Authorize MaaMeow
 
 On Shizuku's main screen, tap **Authorized 0 apps** and grant access to MaaMeow.
 
-Go back to MaaMeow. If the service status on the home screen is normal, you're ready to start using it. If you see a service status error, follow [Troubleshooting](/en/faq/troubleshooting/#service-status-errors).
+Return to MaaMeow and check that the service status on the **Home** tab is normal. If it shows an error, see [Troubleshooting](/en/faq/troubleshooting/#service-status-errors).
+
+:::tip[Next step: Background Keep-Alive]
+Right after authorization, complete [Background Keep-Alive](/en/faq/keepalive/) for your device brand so the system does not kill Arknights on the virtual display or block scheduled tasks.
+:::

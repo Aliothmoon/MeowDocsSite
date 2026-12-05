@@ -1,98 +1,74 @@
 ---
 title: Reclamation Algorithm
-description: Where to start Reclamation Algorithm, resolution requirements, and common causes of failure.
+description: Where to find Reclamation Algorithm in Tools, Relaunch Anchor & Tales Within the Sand starting screens, and common failure fixes.
 sidebar:
-  order: 6
+  order: 7
 ---
 
-:::note
-The new Reclamation Algorithm is still under development.
-:::
-
 :::caution[04:00 daily refresh]
-Arknights briefly disconnects for its daily refresh at 04:00, which makes Reclamation Algorithm fail. MAA can't navigate to Relaunch Anchor automatically, so plan your unattended runs around it, or wait until Relaunch Anchor support improves.
+Arknights briefly disconnects for its daily refresh at 04:00, which interrupts Reclamation Algorithm. Because Relaunch Anchor cannot be navigated to automatically yet, plan your unattended runs around 04:00 or wait for future navigation improvements.
 :::
 
-## Which stage to choose
+## Where to start Reclamation Algorithm
 
-| Stage | Efficiency | Stability | Best for |
+Reclamation Algorithm is located under **Tasks → Tools → Misc → Reclamation Algorithm**:
+
+1. Switch to the **Tools** tab, stay on **Misc**, and tap **Reclamation Algorithm**.
+2. Choose the theme: **Tales Within the Sand** or **Relaunch Anchor** (then pick `RA-1`, `RA-4`, or `RA-15`).
+3. Make sure the game is already running on the target stage screen and the bottom button reads **Start task** (if another task is running, tap **Stop task** first), then tap **Start task**.
+
+![Open Tools → Misc → Reclamation Algorithm and choose theme and stage](../../../../assets/faq/recl-entry.jpg)
+
+## Which stage to choose (Relaunch Anchor)
+
+When you pick `RA-1`, `RA-4`, or `RA-15` in the app, the card below displays the exact reward estimate, operator requirements, and setup steps. **Always read the in-app stage instructions before starting**:
+
+| Stage | Operator requirement | Efficiency & stability | Best for |
 | --- | --- | --- | --- |
-| RA-4 | High | May hit small problems | People who can check on MaaMeow now and then |
-| RA-15 | Slower | Rarely has problems | People who have no time to watch MaaMeow |
+| `RA-1` | None | Lower yield (~2m 10s/run) | Lower-investment accounts |
+| `RA-4` | Wiš'adel (support OK) + Strategy Planning Management unlocked | High efficiency (~1m 40s/run), occasional hiccups | Players who can check on MaaMeow occasionally |
+| `RA-15` | Shengling Pramanix / Pramanix alt (support OK) + 5 Vanguards | Slower (~3m/run), very stable | Unattended runs with no supervision |
 
-## The task keeps entering and leaving the screen
+![In-app instructions for Relaunch Anchor RA-1, RA-4, and RA-15](../../../../assets/faq/recl-stage-tips.jpg)
 
-**Don't start** the Reclamation Algorithm task from this screen:
+## Common issues
+
+<details class="faq" open>
+<summary>Issue 1: Task fails or keeps entering and leaving the screen</summary>
+
+**Do not start** Reclamation Algorithm from the overview map screen:
 
 ![The wrong screen to start from](../../../../assets/faq/image19.jpg)
 
-Go to the RA-1, RA-4 or RA-15 stage screen first, as shown below. The fourth image is the screen for the first season (Tales Within the Sand).
+For Relaunch Anchor, manually enter the `RA-1`, `RA-4`, or `RA-15` stage screen (where **Start Construction** is visible in the bottom right), as shown below. The fourth screenshot shows the starting screen for **Tales Within the Sand** (Season 1).
 
 ![RA-1](../../../../assets/faq/image20.jpg)![RA-4](../../../../assets/faq/image21.jpg)![RA-15](../../../../assets/faq/image22.jpg)
 
-![First season screen](../../../../assets/faq/image23.jpg)
+![Tales Within the Sand screen](../../../../assets/faq/image23.jpg)
 
-Read the notes for each stage carefully:
+:::caution[Confirm before starting]
+- The game is running and sitting on the target stage's **Start Construction** screen.
+- If another task is running, tap **Stop task** first, then tap **Start task**.
+:::
 
-![Stage notes](../../../../assets/faq/image24.png)
+</details>
 
-![Stage notes](../../../../assets/faq/image25.jpg)
+<details class="faq" open>
+<summary>Issue 2: Enters the map but never deploys the base</summary>
 
-<details class="faq">
-<summary>How do I tell whether the base facilities are demolished? (with a how-to)</summary>
+Check these two things in order:
 
-If the squad screen shows extra items, the base facilities have not been demolished.
+1. **Extra starting items in the squad (most common)**: if you unlocked tech that grants starting items, extra items appear in the squad screen and break base deployment. Demolish all base facilities that grant starting items (such as food/drink supply stations and animal pens).
+2. **Smart resolution enabled on Honor / Huawei phones**: open system display settings and turn off **Smart resolution**, then retry.
 
 ![How to demolish the base facilities](../../../../assets/faq/image26.jpg)![How to demolish the base facilities](../../../../assets/faq/image27.jpg)![How to demolish the base facilities](../../../../assets/faq/image28.jpg)![How to demolish the base facilities](../../../../assets/faq/image29.jpg)
 
 </details>
 
-## Resolution and roster requirements
-
-The following comes from the experience of some QQ group members. Please verify it yourself.
-
 <details class="faq">
-<summary>RA-1</summary>
+<summary>Tales Within the Sand (Season 1) fails immediately on start</summary>
 
-Set the resolution to 720p.
-
-</details>
-
-<details class="faq">
-<summary>RA-4</summary>
-
-Set the resolution to 1080p and unlock Strategy Planning Management (the Gold squad).
-
-- Wiš'adel must be in the 6th slot, and no other operator may cost more DP than Wiš'adel. The stronger your Wiš'adel, the better.
-- If you borrow a support Wiš'adel, make sure she is on the first page of Sniper support units (a close friend's unit helps). Open the stage manually, add any 5 operators with a lower DP cost than Wiš'adel, pick the support Wiš'adel for the 6th slot, confirm recruitment, abandon the current construction, and start from **Start Construction**.
-- Make sure the first five slots of the squad are filled and the 6th slot is empty.
-
-</details>
-
-<details class="faq">
-<summary>RA-15</summary>
-
-Set the resolution to 1080p, as shown here:
-
-![Resolution settings](../../../../assets/faq/image30.jpg)
-
-</details>
-
-## Starting the task
-
-Finally, check **Reclamation Algorithm** and start the task.
-
-:::caution[Confirm before starting]
-- The game is running and sitting on the screen for your stage.
-- If a task is already running, tap **Stop task** first, then **Start task**.
-:::
-
-![Starting Reclamation Algorithm](../../../../assets/faq/image31.jpg)
-
-<details class="faq">
-<summary>The first season fails as soon as I tap Start</summary>
-
-Check whether the game has a save file while MAA is set to no-save mode. Tap the log and look for the message in red:
+Check whether the game already has a save file while MAA is set to no-save mode (or whether operators are already in the squad). Open the **Log** tab and check the red error message:
 
 ![Red message in the log](../../../../assets/faq/image32.jpg)
 
@@ -101,6 +77,6 @@ Check whether the game has a save file while MAA is set to no-save mode. Tap the
 <details class="faq">
 <summary>Can Reclamation Algorithm borrow support units?</summary>
 
-The new Reclamation Algorithm can automatically borrow a support unit.
+Yes. Relaunch Anchor `RA-4` and `RA-15` can automatically borrow support units. Follow the in-app card steps to pre-fill the first 5 squad slots and leave slot 6 empty, and make sure the desired support unit appears on the first page of that class's support list.
 
 </details>

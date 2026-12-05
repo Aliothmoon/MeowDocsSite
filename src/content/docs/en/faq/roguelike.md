@@ -1,8 +1,8 @@
 ---
 title: Auto I.S.
-description: Settings, recommended starts and caveats for farming Integrated Strategies automatically.
+description: Settings, recommended starts, Monthly Squad behavior, and caveats for farming Integrated Strategies automatically.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 :::caution[04:00 daily refresh]
@@ -20,12 +20,16 @@ You can switch Integrated Strategies (I.S.) themes, recommended squads, difficul
 
 ![Monthly Squad example](../../../../assets/faq/image17.jpg)
 
+:::note[Some options are hidden in Monthly Squad mode]
+In Monthly Squad mode, MAA Core always starts with Leader Squad and ignores custom squad, class group, starting operator, and non-friend support settings. MaaMeow automatically hides those sections while Monthly Squad is selected (your saved settings are preserved when you switch back).
+:::
+
 <details class="faq">
 <summary>The task stops by itself and MAA never taps anything</summary>
 
 First check whether you have dismissed the I.S. tutorial by hand. MAA can't skip the tutorial. If the game is sitting on a tutorial screen, MAA fails to recognize it and stops the task. Go into the game yourself, tap through the whole tutorial, get back to a screen where you can play normally, and then let MAA take over.
 
-If MAA is stuck on one screen, set **Background mode resolution** to 1080P in settings and try again.
+If MAA is stuck on one screen, go to **Settings → Background Mode → Background Resolution**, switch to 1080P, and try again.
 
 </details>
 

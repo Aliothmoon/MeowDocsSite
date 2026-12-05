@@ -1,49 +1,44 @@
 ---
 title: Getting Started
-description: How MaaMeow works, important considerations, downloads and updates, UI basics, and how to ask for help.
+description: How MaaMeow works, requirements, downloads and updates, updated UI basics, and how to collect logs when asking for help.
 sidebar:
   order: 1
 ---
 
-This guide covers only **background mode** and aims to get you up to speed with MaaMeow's basic operation in 15 minutes.
+This guide focuses on **background mode** and helps you get up to speed with MaaMeow's core screens and settings.
 
 :::note[About this site]
-MaaMeow is the Android port of MAA. This site covers only common issues and pitfalls specific to MaaMeow. For complete documentation of all task features, see the [official MAA docs](https://docs.maa.plus/en-us/manual/introduction/startup.html).
+MaaMeow is the native Android port of MAA. This site covers setup, ROM keep-alive, scheduling, and pitfalls specific to MaaMeow. For full rules of every MAA task, see the [official MAA docs](https://docs.maa.plus/en-us/manual/introduction/startup.html).
 :::
 
 ## How it works
 
-MaaMeow uses image recognition to run without a UI in a virtual display in the background. It does not inject code or modify game data, so it typically won't get your account banned.
+MaaMeow uses image recognition to run Arknights inside a headless virtual display in the background. It does not inject code or modify game files, so it generally will not cause account bans.
 
 :::caution[Check before you start]
-- **Notch UI** will cause recognition errors. In-game, set notch adaptation to 0.
-- **Eye comfort mode**, **power saving mode**, **game mode**, and **custom fonts** can change the display or resolution, preventing MAA from recognizing the screen. Turn them all off.
-- **Scheduled tasks can't start from the lock screen by default.** Set up an unlock method first, see [Scheduled Tasks](/en/faq/schedule/#waking-from-the-lock-screen).
+- **OS requirement**: background mode requires **Android 11+**; Android 10 and below support foreground mode only.
+- **Notch UI**: set in-game notch adaptation to `0` so recognition coordinates match.
+- **Display & power interference**: turn off **eye comfort mode**, **power saving mode**, **smart resolution**, **Game Space / Game Turbo**, and **custom fonts**, and complete [Background Keep-Alive](/en/faq/keepalive/) for your device brand.
+- **Scheduled tasks while locked**: configure an unlock method first — see [Waking from the lock screen](/en/faq/schedule/#waking-from-the-lock-screen).
 :::
 
 <details class="faq">
 <summary>Can I use foreground mode?</summary>
 
-Yes, but it's not recommended. Problems reported in the QQ group include:
+Yes, though background mode is recommended for daily use. Foreground mode is more easily interrupted by notifications, floating buttons, and non-16:9 aspect ratios.
 
-- App crashes while editing tasks.
-- Task stops when you tap the floating ball.
-- Resolution and touch position mismatches.
-
-Background mode at full screen is close to foreground mode, though touch feedback may be slightly worse. Unless you're only doing a quick run, or a specific scenario requires you to watch the screen, foreground mode is strongly discouraged.
+Background mode lets you tap the preview to interact directly with the game, and its fullscreen preview includes a draggable edge toolbar plus virtual-display text input. Prefer background mode unless your device runs Android 10 or below.
 
 </details>
 
 <details class="faq">
 <summary>Can I use a cloud phone?</summary>
 
-Cloud phones are more complicated:
+Cloud phones vary widely:
 
-- Don't prioritize using root to authorize Shizuku. Use Wireless debugging if you can.
-- Compatibility is poor if the system version is too old or the aspect ratio is not the usual 16:9.
-- If all else fails, fall back to foreground mode or try a different cloud phone provider.
-
-For physical devices, prefer background mode. For cloud phones, check compatibility first.
+- Prefer Wireless debugging over root-mode Shizuku when available.
+- Older Android versions (Android 10 and below) or non-16:9 resolutions reduce compatibility.
+- If background mode fails, fall back to foreground mode or try a different cloud-phone image.
 
 </details>
 
@@ -51,73 +46,79 @@ For physical devices, prefer background mode. For cloud phones, check compatibil
 
 ### Download MaaMeow
 
-- **The community QQ group's shared files** (recommended): the MaaMeow package there is always the latest version. The group is Chinese-language. [Click to join the community group](https://join.maameow.com).
-- **Download group**: QQ group 915168210.
-- **GitHub**: Download the apk from [MAA-Meow Releases](https://github.com/Aliothmoon/MAA-Meow/releases). GitHub servers are mostly overseas, so direct connections may not always work.
+- **Community QQ group files** (recommended, Chinese-language): always hosts the newest APK. [Join the community group](https://join.maameow.com).
+- **Download mirror group**: QQ group `915168210`.
+- **GitHub**: download the APK from [MAA-Meow Releases](https://github.com/Aliothmoon/MAA-Meow/releases).
 
-After installation, you need to set up Shizuku to use MaaMeow. See [Installation and Authorization](/en/faq/setup/).
+After installing, follow [Installation and Authorization](/en/faq/setup/) and [Background Keep-Alive](/en/faq/keepalive/).
 
 ### Update the app and resources
 
-![Update management screen](../../../../assets/faq/image1.jpg)
+On the **Home → Update management** card, you can check **App** and **MAA resource** updates separately and switch between **GitHub** and **MirrorChyan**. Under **Settings → Updates**, you can also configure check-on-launch, **Auto-download updates (Off / Wi-Fi only / Always)**, release channel (Stable / Beta), and **Reinitialize resources** if local resources get corrupted.
 
-The **Update management** option in settings lets you check for updates to the app and MAA resources separately. You can choose GitHub or MirrorChyan as your download source.
+![Home overview: service status, run mode, update management, and stop all services](../../../../assets/faq/home-overview.jpg)
 
-If a resource update prompt appears when you open the app, just tap Update. Old resources still work, but you may have issues with new events. We recommend staying up to date.
+When a resource update prompt appears at launch, update promptly — old resources may fail on new events.
 
-:::tip[Which download source to choose]
-If you can access GitHub, use it directly and make sure your proxy allows MaaMeow. If your download speed is only a few KB, switch to MirrorChyan, a paid high-speed download service hosted in mainland China.
+:::tip[Choosing a download source]
+Use **GitHub** when you have fast access (make sure your proxy allows MaaMeow). If GitHub downloads stall at a few KB/s in mainland China, switch to **MirrorChyan** (paid high-speed mirror; Settings also verifies CDK remaining days).
 :::
 
 <details class="faq">
 <summary>There's an announcement pop-up every time I open the app</summary>
 
-Reading the announcement is strongly recommended. If you don't want to see it again, wait five seconds, check **Don't remind me until the next announcement** in the bottom left, and tap Confirm.
+Announcements contain important update notes. To silence the current one, wait five seconds, check **Don't remind me until the next announcement** in the bottom left, and tap Confirm.
 
 </details>
 
 ## How to ask for help
 
-<details class="faq">
-<summary>The task failed. How do I ask for help so I get an answer?</summary>
+<details class="faq" open>
+<summary>A task failed — how do I collect useful logs?</summary>
 
-1. Tap the gear icon in the top right to open settings and turn on **Debug mode**.
-2. Reproduce the issue and record a video. You must reproduce it after turning on Debug mode.
-3. In the log section of settings, tap **Export log archive**.
-4. Share both the video and the log file.
+1. Switch to the **Settings** tab at the bottom and turn on **Debug Mode** under **Logs**.
+2. Reproduce the issue **after** turning Debug Mode on, and record a screen video.
+3. Return to **Settings → Logs** and tap **Export Log Archive** (automatically bundles runtime logs and core `crash.log`).
+4. Share both the recording and the exported ZIP archive.
 
-Without Debug mode, the log won't have enough information to pinpoint the problem.
+Without Debug Mode enabled, logs rarely contain enough detail to diagnose the problem.
 
-![Debug mode in settings](../../../../assets/faq/image2.jpg)
+![Settings: auto-download updates, Export Log Archive, and Debug Mode](../../../../assets/faq/settings-update-log.jpg)
 
 </details>
 
 ## Understanding the main screens
 
-![Background task screen, yellow areas are touchable](../../../../assets/faq/image3.png)
+The bottom navigation bar has four main tabs: **Home**, **Tasks**, **Schedule**, and **Settings**.
 
-All yellow areas are touchable. The boxed area contains the function buttons.
+![Tasks overview: virtual display preview, task list, Start task, and Quick options](../../../../assets/faq/task-overview.jpg)![Quick options sheet: screen-off idle, standalone launch/close game, duration limit, and screen power-off](../../../../assets/faq/task-quick-options.jpg)
 
-![Function button guide](../../../../assets/faq/image4.png)
+- **Top virtual-display preview**: tap directly on the preview to control the game, or tap/drag the chevron below it to collapse into a slim bar. Fullscreen preview provides a draggable edge handle toolbar and independent text input.
+- **Left task list**: tap a task name to open its settings; **tick the checkbox** to include it in a run.
+- **Quick options (bottom right)**:
+  - **Screen-off idle**: overlays a pure black screen to save power and prevent accidental taps; enable **Turn off screen power during screen-off idle** on supported devices for further power savings.
+  - **Launch / Close game**: start or stop Arknights in the virtual display independently without running Startup (handy for [Auto Combat](/en/faq/copilot/) and [Reclamation Algorithm](/en/faq/reclamation/)).
+  - **Screenshot / Mute game**: quick screenshot capture or audio toggle.
+  - **Limit single run duration**: set a per-configuration runtime cap to prevent runaway loops.
 
 ## Edit tasks and edit config
 
 <details class="faq">
 <summary>Edit tasks</summary>
 
-Tap **Edit tasks** to change a task's name. Tap **Add task** to add a task module.
+Tap **Edit tasks** to rename tasks, or **Add task** to insert another task module.
 
-**You must tap Confirm after editing**, or you won't be able to tap task modules to change their settings.
+**Tap Confirm when done**, otherwise tapping task modules won't open their settings.
 
 </details>
 
 <details class="faq">
 <summary>Edit config</summary>
 
-You can freely combine the order of tasks. Tasks run from top to bottom. Press and hold a task module to drag and reorder it.
+Create multiple configurations (Profiles) and reorder tasks by long-pressing and dragging them (tasks run top to bottom). You can also copy a configuration's Profile ID at the bottom of its edit section for [External Automation](/en/faq/automation/).
 
 :::caution
-If **Startup** is not at the top, the game can't be launched and the run fails with an error.
+For normal daily runs, keep **Startup** at the top of the list so the game launches before subsequent tasks execute.
 :::
 
 </details>

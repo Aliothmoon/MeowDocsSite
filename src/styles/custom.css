@@ -38,6 +38,12 @@ details.faq[open] > summary {
 	border-radius: 0.5rem;
 	border: 1px solid var(--sl-color-gray-5);
 }
+
+/* 固定英文锚点，防止顶部导航栏遮挡标题 */
+.rom-anchor {
+	display: block;
+	scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1rem);
+}
 /* 同一段落多张截图并排 */
 .sl-markdown-content p:has(> img + img) {
 	display: flex;

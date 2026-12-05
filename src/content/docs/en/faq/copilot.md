@@ -1,129 +1,130 @@
 ---
 title: Auto Combat
-description: Auto Combat options, how to use the Job List, and where to start each stage type.
+description: Built-in Search Copilots with roster matching, PRTS Plus copilot codes, the Job List, and where to start each stage type.
 sidebar:
-  order: 7
+  order: 8
 ---
 
-![Auto Combat interface](../../../../assets/faq/image33.jpg)![Auto Combat interface](../../../../assets/faq/image34.jpg)![Auto Combat interface](../../../../assets/faq/image35.jpg)![Auto Combat interface](../../../../assets/faq/image36.png)
+Under **Tasks → Auto Combat**, you can load strategies via **Search Copilots (built-in, recommended)**, **PRTS Plus Copilot Codes**, or **importing local JSON files**.
 
-When you enable Auto Combat, these options appear: Use squad, Ignore operator requirements, borrow a support unit, and Add low-trust operators. When you enable Job List, the Use Sanity Potion option and the Job List appear.
+![Updated Auto Combat tab: built-in Search Copilots and Copilot Code input](../../../../assets/faq/copilot-main.jpg)![Built-in Search Copilots sheet: switch Copilots/Sets, filter by stage or keyword, and one-tap Use](../../../../assets/faq/copilot-search.jpg)
 
-## Operation Code
+## Search Copilots in-app (recommended)
 
-To clear stages automatically, first make sure **the game is running**, then open the Auto Combat page and select the stage type you want to play: Main Story / Vignette, Stationary Security Service, Paradox Simulation, or Other events. Tap the PRTS Plus button.
+MaaMeow now includes built-in copilot search, so you no longer need to bounce out to a browser every time:
 
-![Auto Combat page, PRTS Plus button](../../../../assets/faq/cp-station.jpg)
+1. On the **Auto Combat** tab, tap **Search Copilots**.
+2. Switch between **Copilots** (single stage) and **Copilot sets** (multi-stage collections), search by **keyword (title, operator, author)** or **stage (e.g. `1-7`)**, and sort by Hot / Latest / Views.
+3. Tap **Use** on a result to load it directly (when **Job List / Multi-Job mode** is enabled, you can add multiple copilots or an entire set).
 
-Tapping it opens PRTS Plus in your browser. Use the search bar to find the operation or operation set you need, then tap the copy button. An "operation" is a single stage; an "operation set" is a group of stages.
+:::tip[Match copilots against your own roster]
+Configure your Yituliu OpenAPI token under **Settings → Third-party services → Yituliu** (or sync via **Tools → Operator Recognition**) so search results highlight how well each copilot matches your operators.
+:::
+
+## Copilot Code from PRTS Plus (alternative)
+
+If you prefer browsing PRTS Plus in a web browser, tap **Open Copilot Hub** in the top right of the search page and copy a code:
 
 ![PRTS Plus operations and operation sets](../../../../assets/faq/cp-prts.jpg)
 
-:::note[Copy blocked]
-Some browsers show a prompt such as "Allow this page to copy content". Choose allow, then tap the copy button again. Or copy the PRTS Plus URL and open it in a different browser.
+Back on **Auto Combat**, tap the paste icon on the **Copilot Code** field (accepts `prts://1234`, `prts://s1234`, or bare numbers) and tap **Load Copilot**.
+
+:::note[Browser blocks copying]
+If your browser asks to allow clipboard access, allow it and tap Copy again, or try a different browser.
 :::
 
-Go back to MAA and paste the code into the Operation Code input field. Depending on whether you copied an operation or operation set, tap the corresponding Load operation or Load operation set. Once you see "Operation loaded", tap Start task. It is best to navigate the game to the stage's screen yourself first.
-
-![Paste code and load operation](../../../../assets/faq/cp-paste.jpg)
-
 <details class="faq">
-<summary>Loading the operation fails with "Hostname prts.maa.plus not verified"</summary>
+<summary>Loading fails with "Hostname prts.maa.plus not verified"</summary>
 
-The full message reads "Network service request error! Hostname prts.maa.plus not verified". The app can't reach PRTS Plus at prts.maa.plus because SSL certificate verification failed. There are three common causes:
+This indicates an SSL certificate verification error when connecting to `prts.maa.plus`. Common causes:
 
-- Your phone's system time is incorrect.
-- A proxy, game booster or packet capture tool is on and has replaced the certificate.
-- The server certificate was rotated and your app version is too old.
+- Incorrect device system clock.
+- A proxy, game booster, or packet-capture tool replacing certificates.
+- Outdated MaaMeow build after a server certificate rotation.
 
-Work through these in order:
+Try in order:
 
-1. Correct the phone's time.
-2. Turn off proxies, game boosters and packet capture tools. Try switching between WiFi and mobile data. Sometimes just toggling mobile data once fixes it.
+1. Sync your phone's date and time.
+2. Turn off proxies, boosters, and capture tools, and toggle between Wi-Fi and mobile data.
 3. Update MaaMeow to the latest version.
-4. Open a browser and go directly to https://prts.maa.plus to confirm you can reach it.
+4. Visit `https://prts.maa.plus` in a browser to verify reachability.
 
 </details>
 
 ## Startup order
 
-Nothing happens after entering a stage, the "Start Battle" button disappears, "Failed to open the client" is shown, or the game is open but the task never picks it up: most of the time nothing is broken, the startup order is just wrong. The correct order is:
+Nothing happens after entering a stage, buttons vanish, or "Failed to open the client" appears — almost always due to launch order:
 
-1. Run Startup first and confirm that Launch game is checked.
-2. Wait for the Startup process to finish, or stop the current task.
-3. Manually navigate the game to the page the task requires.
-4. Then start Auto Combat.
-
-Pages the task requires:
-
-- **Single operation**: start from the squad screen or the battle screen.
-- **Operation set**: start from the event page or the matching entry page.
-
-See [Where to start each stage type](#where-to-start-each-stage-type) below for the specific locations of each stage type.
+1. Launch Arknights inside the virtual display first: either run **Startup** (with **Launch game** checked) or tap **Quick options → Launch game** in the bottom right.
+2. Make sure no other task is currently running.
+3. Use the top virtual-display preview to navigate the game manually to the required screen:
+   - **Single copilot**: the squad screen or stage details screen.
+   - **Copilot set / Job List**: the event home screen or matching entry page.
+4. Load your copilot and tap **Start task**.
 
 <details class="faq">
 <summary>Nothing happens after entering a stage</summary>
 
-Don't reinstall yet. Check these in order:
+Check in order:
 
-1. Did you run Startup first?
-2. Is the game actually open?
-3. Did you navigate to the wrong page?
-4. Did you accidentally enable Close game when finished or similar options?
+1. Was the game launched inside MaaMeow's virtual display (not opened manually on the phone's main screen)?
+2. Is the game sitting on the required starting screen listed below?
+3. Did you accidentally enable **Close game when task finishes**?
 
-If the page keeps getting stranger, for example buttons disappear or nothing is recognized, clear MaaMeow's app data and open it again. This fix has been confirmed many times in the QQ group.
+If UI state becomes glitched (buttons missing or nothing recognized), clearing MaaMeow's app data and setting up fresh usually resolves it.
 
 </details>
 
 <details class="faq">
 <summary>"Failed to open the client" is shown</summary>
 
-Check these two things first:
+Check two things:
 
-1. Is Launch game checked in Startup?
-2. Did you select the correct Client type? For example, if you play on the Bilibili server, the config must be set to Bilibili too.
+1. Is **Launch game** checked in **Startup**?
+2. Does **Client type** match the server you actually play on (Global, JP, KR, CN Official, Bilibili, TW)?
 
 </details>
 
-## Notes
+## Options & notes
+
+Enabling **Auto Squad** exposes **Use squad**, **Ignore operator requirements**, **Support unit**, and **Add low-trust operators**. Enabling **Job List** lets you queue multiple stages and optionally use Sanity Potions:
 
 - Auto Squad may not recognize favorited operators.
-- Ignore operator requirements may cause battles to fail.
-- The Job List is not cleared automatically. Leftover entries can make navigation fail and stop the run.
-- Long-press an entry in the Job List to drag it and change the order of battles.
+- **Ignore operator requirements** can cause under-leveled squads to fail.
+- The Job List is not cleared automatically — remove finished stages before starting a new event (long-press to drag-reorder, or use **Remove Unchecked** / **Clear List**).
 
 ## Where to start each stage type
 
 :::tip
-Make sure the first entry in the Job List is the stage you want to fight.
+When using the Job List, make sure the first entry is the stage you want to run next.
 :::
 
 <details class="faq">
-<summary>Main Story, Vignette, SideStory</summary>
+<summary>Main Story, Vignette, Side Story</summary>
 
-Start from the screen where the "Start Operation" button appears in the bottom right corner.
+Start from the stage screen where **Start Operation** is visible in the bottom right.
 
 </details>
 
 <details class="faq">
-<summary>Stationary Security Service</summary>
+<summary>Stationary Security Service (SSS)</summary>
 
-Several operations are built in under the `resource/copilot` folder. Form the squad manually first, then start from the screen where the "Start Deployment" button appears in the bottom right corner. You can combine it with Loop Times.
+Several strategies are built in (tap the dropdown icon inside the Copilot Code box to pick them). Form your squad manually first, then start from the screen where **Start Deployment** is visible in the bottom right.
 
 </details>
 
 <details class="faq">
 <summary>Paradox Simulation</summary>
 
-After selecting skills, start from the screen where the "Start Simulation" button appears in the skill selection interface. 1★ and 2★ operators have no skills; for them, start from the screen where the "Start Simulation" button appears in the bottom right corner.
+After picking skills, start from the skill selection screen where **Start Simulation** is visible (for 1★/2★ operators without skills, start where **Start Simulation** appears in the bottom right).
 
-If you use the Job List, start from the operator list sorted by Level/Rarity.
+When using the Job List, start from the operator list sorted by **Level / Rarity**.
 
 </details>
 
 <details class="faq">
 <summary>Using a friend's support unit</summary>
 
-Turn off Auto Squad and Job List, manually select operators, then start from the screen where the "Start Operation" button appears in the bottom right corner of the squad selection interface.
+Turn off **Auto Squad** and **Job List**, select operators and the support unit manually, then start from the squad screen showing **Start Operation** in the bottom right.
 
 </details>
