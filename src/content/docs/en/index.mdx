@@ -5,59 +5,8 @@ template: splash
 hero:
   title: MaaMeow Guide
   tagline: "Official documentation for MaaMeow (MAA on Android): Shizuku no-root setup, vendor ROM background keep-alive, scheduling, and troubleshooting. For MAA core task rules, see the official MAA docs."
-  image:
-    file: ../../../assets/logo.png
-    alt: MaaMeow
-  actions:
-    - text: Start reading
-      link: /en/faq/getting-started/
-      icon: right-arrow
-    - text: Background Keep-Alive
-      link: /en/faq/keepalive/
-      variant: secondary
-    - text: GitHub repository
-      link: https://github.com/Aliothmoon/MAA-Meow
-      icon: external
-      variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import LandingSections from '../../../components/LandingSections.astro';
 
-<CardGrid stagger>
-	<Card title="Getting Started" icon="rocket">
-		How it works, downloads and updates, updated screens and Quick options, and collecting debug logs. See [Getting Started](/en/faq/getting-started/).
-	</Card>
-	<Card title="Installation and Authorization" icon="laptop">
-		Downloading Shizuku, Developer options prerequisites by brand, pairing and authorization. See [Installation and Authorization](/en/faq/setup/).
-	</Card>
-	<Card title="Background Keep-Alive" icon="approve-check-circle">
-		Removing Arknights from Game Space, battery exemptions, scheduled keep-alive, and exit-log diagnosis across 9 vendor ROMs. See [Background Keep-Alive](/en/faq/keepalive/).
-	</Card>
-	<Card title="Farming" icon="setting">
-		Startup, Recruitment, Base Management & Yituliu custom schedules, Sanity Farming, Credit Store, and Rewards. See [Farming](/en/faq/daily/).
-	</Card>
-	<Card title="Scheduled Tasks" icon="seti:clock">
-		Environment health checks, trigger logs, lock-screen unlock testing, app blacklist, and screen-off idle. See [Scheduled Tasks](/en/faq/schedule/).
-	</Card>
-	<Card title="Auto I.S. & Reclamation Algorithm" icon="puzzle">
-		Recommended starts for [Auto I.S.](/en/faq/roguelike/); new Tools entry and base-deployment fixes for [Reclamation Algorithm](/en/faq/reclamation/).
-	</Card>
-	<Card title="Auto Combat" icon="open-book">
-		Built-in Search Copilots with roster matching, PRTS Plus codes, the Job List, and where to start each stage. See [Auto Combat](/en/faq/copilot/).
-	</Card>
-	<Card title="Tools & Advanced Tasks" icon="puzzle">
-		Stronghold Protocol fast simulation, Misc utilities, Depot Maintain, Operator Progress, and Weekly Schedules. See [Tools & Advanced Tasks](/en/faq/tools/).
-	</Card>
-	<Card title="Notifications, Backup & Settings" icon="information">
-		12 external push channels, Super Island & Live Updates styling, config export/import, and custom game packages. See [Notifications, Backup & Settings](/en/faq/settings-and-notifications/).
-	</Card>
-	<Card title="Troubleshooting" icon="warning">
-		Service errors, black screens and ROM kills, virtual display drift, low FPS, denied FGS permission, Shizuku, and silent audio. See [Troubleshooting](/en/faq/troubleshooting/).
-	</Card>
-	<Card title="External Automation" icon="random">
-		Trigger specific MaaMeow profiles via Intent / am commands from MacroDroid, Tasker, and Webhooks. See [External Automation](/en/faq/automation/).
-	</Card>
-	<Card title="Official MAA docs" icon="external">
-		For full descriptions of every MAA task, operation formats, and advanced usage, see the [official MAA docs](https://docs.maa.plus/en-us/manual/introduction/startup.html).
-	</Card>
-</CardGrid>
+<LandingSections locale="en" />

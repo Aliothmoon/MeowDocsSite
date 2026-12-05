@@ -22,6 +22,10 @@ export default defineConfig({
 							label: { 'zh-CN': '后台防杀', en: 'Keep-Alive' },
 							href: { 'zh-CN': '/faq/keepalive/', en: '/en/faq/keepalive/' },
 						},
+						{
+							label: { 'zh-CN': '加入交流群', en: 'Community' },
+							href: 'https://join.maameow.com/',
+						},
 						{ label: 'GitHub', href: 'https://github.com/Aliothmoon/MAA-Meow' },
 					],
 				}),
@@ -71,8 +75,11 @@ export default defineConfig({
 				root: { label: '简体中文', lang: 'zh-CN' },
 				en: { label: 'English', lang: 'en' },
 			},
+			components: {
+				Hero: './src/components/LandingHero.astro',
+			},
 			routeMiddleware: './src/routeData.ts',
-			customCss: ['./src/styles/custom.css'],
+			customCss: ['./src/styles/custom.css', './src/styles/landing.css'],
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Aliothmoon/MAA-Meow' },
 			],

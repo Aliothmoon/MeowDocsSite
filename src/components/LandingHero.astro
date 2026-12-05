@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import virtualDisplayImg from '../assets/landing/virtual-display.png';
+import copilotSearchImg from '../assets/landing/copilot-search.png';
+import scheduleDarkImg from '../assets/landing/schedule-dark.png';
+import liveUpdatesImg from '../assets/landing/live-updates.png';
+
+const isEn = Astro.locals.starlightRoute.lang === 'en';
+const prefix = isEn ? '/en' : '';
+
+const tabs = isEn
+	? [
+			{
+				id: 'virtual-display',
+				title: 'Headless virtual display',
+				desc: 'Run Arknights in an isolated Android virtual screen while you use other apps, with direct touch preview.',
+				hint: 'Android 11+ background mode',
+				docLabel: 'Keep-Alive guide',
+				docHref: `${prefix}/faq/keepalive/`,
+				image: virtualDisplayImg,
+				alt: 'MaaMeow running Arknights Integrated Strategies live inside an Android virtual display',
+			},
+			{
+				id: 'copilot-search',
+				title: 'Built-in copilot search',
+				desc: 'Browse PRTS Plus strategies by stage or operator directly inside the app and load them in one tap.',
+				hint: 'Roster matching & Job List',
+				docLabel: 'Auto Combat docs',
+				docHref: `${prefix}/faq/copilot/`,
+				image: copilotSearchImg,
+				alt: 'MaaMeow built-in copilot search screen with Arknights stages and operator icons',
+			},
+			{
+				id: 'scheduled-runs',
+				title: 'Unattended scheduled runs',
+				desc: 'Trigger daily farming at fixed times or intervals with wake-up unlock, screensaver, and auto screen-off.',
+				hint: 'Trigger logs & health checks',
+				docLabel: 'Scheduling guide',
+				docHref: `${prefix}/faq/schedule/`,
+				image: scheduleDarkImg,
+				alt: 'MaaMeow scheduled task strategy editor in dark theme',
+			},
+			{
+				id: 'live-updates',
+				title: 'Super Island & live updates',
+				desc: 'Track task progress in HyperOS Super Island or Android 16 Live Updates and forward alerts to 12 channels.',
+				hint: 'Custom status icons & push channels',
+				docLabel: 'Notifications guide',
+				docHref: `${prefix}/faq/settings-and-notifications/`,
+				image: liveUpdatesImg,
+				alt: 'MaaMeow notification style settings for HyperOS Super Island and Android Live Updates',
+			},
+		]
+	: [
+			{
+				id: 'virtual-display',
+				title: '虚拟屏后台挂机',
+				desc: '在独立虚拟显示器里运行《明日方舟》，刷图与切回日常应用互不干扰，随时点开预览直接操作。',
+				hint: '支持 Android 11+ 后台模式',
+				docLabel: '查看防杀与保活',
+				docHref: `${prefix}/faq/keepalive/`,
+				image: virtualDisplayImg,
+				alt: 'MaaMeow 在安卓手机虚拟屏中实时运行《明日方舟》集成战略的界面截图',
+			},
+			{
+				id: 'copilot-search',
+				title: '内置作业搜索与抄作业',
+				desc: '无需切去浏览器，按关卡或干员直接在软件内搜索 PRTS Plus 作业，支持练度匹配与一键载入。',
+				hint: '支持单作业与多作业列表',
+				docLabel: '查看自动战斗说明',
+				docHref: `${prefix}/faq/copilot/`,
+				image: copilotSearchImg,
+				alt: 'MaaMeow 内置作业搜索页面，展示关卡、干员头像与一键使用按钮',
+			},
+			{
+				id: 'scheduled-runs',
+				title: '定时任务与熄屏挂机',
+				desc: '按固定时间或间隔自动清体力，支持锁屏唤醒解锁、运行期屏保、任务结束自动熄屏并关闭游戏。',
+				hint: '内置调度健康检查与触发日志',
+				docLabel: '查看定时任务说明',
+				docHref: `${prefix}/faq/schedule/`,
+				image: scheduleDarkImg,
+				alt: 'MaaMeow 深色模式下的定时任务新建策略界面',
+			},
+			{
+				id: 'live-updates',
+				title: '超级岛与实时进度通知',
+				desc: '适配小米超级岛与 Android 16 实时通知，状态栏直显合成玉图标与任务进度，并支持 12 种外部推送。',
+				hint: '支持自定义图标与外部推送渠道',
+				docLabel: '查看通知与实用设置',
+				docHref: `${prefix}/faq/settings-and-notifications/`,
+				image: liveUpdatesImg,
+				alt: 'MaaMeow 运行通知样式设置界面，支持超级岛显示内容与合成玉图标',
+			},
+		];
+
+const copy = isEn
+	? {
+			sub: 'No PC, no emulator, no root required. Automate Arknights inside a headless Android virtual display while you keep using your phone.',
+			cta: 'Download latest APK',
+			secondary: 'Quick start guide',
+			secondaryHref: '/en/faq/getting-started/',
+			joinLabel: 'Join QQ group',
+			tablistLabel: 'MaaMeow core screens',
+		}
+	: {
+			sub: '免电脑、免模拟器、免 Root。通过 Android 后台虚拟屏本地运行《明日方舟》，一键长草、抄作业、自动肉鸽与定时挂机全由手机完成。',
+			cta: '下载最新版本',
+			secondary: '快速上手指南',
+			secondaryHref: '/faq/getting-started/',
+			joinLabel: '加入交流群',
+			tablistLabel: 'MaaMeow 核心功能展示',
+		};
+---
+
+<section class="not-content mm-hero" aria-labelledby="_top">
+	<div class="mm-hero-head">
+		<h1 id="_top" data-page-title class="mm-hero-title">
+			{isEn ? (
+				'Run MAA natively on Android'
+			) : (
+				<>直接在<span class="mm-nowrap">手机上</span>运行 MAA</>
+			)}
+		</h1>
+		<p class="mm-hero-sub">{copy.sub}</p>
+		<div class="mm-hero-actions">
+			<a
+				class="mm-btn-primary"
+				href="https://github.com/Aliothmoon/MAA-Meow/releases/latest"
+				target="_blank"
+				rel="noopener"
+			>
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+					<polyline points="7 10 12 15 17 10" />
+					<line x1="12" y1="15" x2="12" y2="3" />
+				</svg>
+				<span>{copy.cta}</span>
+			</a>
+			<div class="mm-hero-links">
+				<a class="mm-link-inline" href={copy.secondaryHref}>
+					<span>{copy.secondary}</span>
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+				<span class="mm-link-sep" aria-hidden="true">·</span>
+				<a class="mm-link-inline" href="https://join.maameow.com/" target="_blank" rel="noopener">
+					<span>{copy.joinLabel}</span>
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M7 17 17 7" />
+						<path d="M7 7h10v10" />
+					</svg>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="mm-workbench" data-mm-workbench>
+		<div class="mm-wb-rail">
+			<div role="tablist" aria-label={copy.tablistLabel} aria-orientation="vertical">
+				{
+					tabs.map((tab, idx) => (
+						<button
+							type="button"
+							role="tab"
+							class="mm-wb-tab"
+							id={`mm-tab-${tab.id}`}
+							aria-selected={idx === 0 ? 'true' : 'false'}
+							aria-controls={`mm-panel-${tab.id}`}
+							data-mm-tab={idx}
+							data-mm-hint={tab.hint}
+							data-mm-doc-label={tab.docLabel}
+							data-mm-doc-href={tab.docHref}
+						>
+							<span class="mm-wb-tab-title">{tab.title}</span>
+							<span class="mm-wb-tab-desc">{tab.desc}</span>
+						</button>
+					))
+				}
+			</div>
+
+			<div class="mm-wb-footer">
+				<span class="mm-wb-hint" data-mm-hint-out>{tabs[0].hint}</span>
+				<a class="mm-wb-doclink" href={tabs[0].docHref} data-mm-doc-out>
+					<span data-mm-doc-text>{tabs[0].docLabel}</span>
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+		</div>
+
+		<div class="mm-wb-stage">
+			<div class="mm-phone">
+				<div class="mm-phone-screen">
+					{
+						tabs.map((tab, idx) => (
+							<div
+								role="tabpanel"
+								id={`mm-panel-${tab.id}`}
+								aria-labelledby={`mm-tab-${tab.id}`}
+								class="mm-phone-slide"
+								data-mm-slide={idx}
+								data-active={idx === 0 ? 'true' : 'false'}
+							>
+								<Image
+									src={tab.image}
+									alt={tab.alt}
+									width={520}
+									loading={idx === 0 ? 'eager' : 'lazy'}
+									decoding="async"
+								/>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const syncHeader = () => {
+		if (window.scrollY > 10) {
+			document.documentElement.setAttribute('data-mm-scrolled', '');
+		} else {
+			document.documentElement.removeAttribute('data-mm-scrolled');
+		}
+	};
+	syncHeader();
+	window.addEventListener('scroll', syncHeader, { passive: true });
+
+	document.querySelectorAll<HTMLElement>('[data-mm-workbench]').forEach((root) => {
+		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mm-tab]'));
+		const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-mm-slide]'));
+		const hintOut = root.querySelector<HTMLElement>('[data-mm-hint-out]');
+		const docOut = root.querySelector<HTMLAnchorElement>('[data-mm-doc-out]');
+		const docText = root.querySelector<HTMLElement>('[data-mm-doc-text]');
+
+		const activate = (index: number) => {
+			const safe = ((index % tabs.length) + tabs.length) % tabs.length;
+			tabs.forEach((btn, i) => btn.setAttribute('aria-selected', String(i === safe)));
+			slides.forEach((el, i) => el.setAttribute('data-active', String(i === safe)));
+			const active = tabs[safe];
+			if (hintOut && active.dataset.mmHint) hintOut.textContent = active.dataset.mmHint;
+			if (docOut && active.dataset.mmDocHref) docOut.href = active.dataset.mmDocHref;
+			if (docText && active.dataset.mmDocLabel) docText.textContent = active.dataset.mmDocLabel;
+		};
+
+		tabs.forEach((btn, idx) => {
+			btn.addEventListener('click', () => activate(idx));
+			btn.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+					e.preventDefault();
+					const next = (idx + 1) % tabs.length;
+					activate(next);
+					tabs[next].focus();
+				} else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+					e.preventDefault();
+					const prev = (idx - 1 + tabs.length) % tabs.length;
+					activate(prev);
+					tabs[prev].focus();
+				}
+			});
+		});
+	});
+</script>

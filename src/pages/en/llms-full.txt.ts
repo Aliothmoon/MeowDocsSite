@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
 		const desc = doc.data.description ? `\n\n> ${doc.data.description}` : '';
 		const body = (doc.body ?? '')
 			.replace(/^import\s+.*$/gm, '')
+			.replace(/<LandingSections[^>]*\/>/g, 'Native Android port of MAA for Arknights. Supports headless virtual display background mode (Android 11+), no-root Shizuku wireless debugging, keep-alive across 9 vendor ROMs, auto farming, Auto I.S., Reclamation Algorithm, Copilot Search, Stronghold Protocol, scheduled runs, and external automation.')
 			.replace(/<\/?CardGrid[^>]*>/g, '')
 			.replace(/<Card\s+title="([^"]+)"[^>]*>/g, '### $1\n')
 			.replace(/<\/Card>/g, '')

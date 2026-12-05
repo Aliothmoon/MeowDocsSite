@@ -1,0 +1,307 @@
+---
+import { Image } from 'astro:assets';
+import homeReadyImg from '../assets/landing/home-ready.png';
+
+interface Props {
+	locale: 'zh' | 'en';
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const prefix = isEn ? '/en' : '';
+
+const features = isEn
+	? [
+			{
+				icon: 'display',
+				title: 'Keep using your phone while MAA runs',
+				body: 'On Android 11 and above, Arknights runs inside a headless virtual display. Switch back to chat, browse, or lock the screen without interrupting tasks. Foreground mode covers Android 9 to 10.',
+			},
+			{
+				icon: 'shield',
+				title: 'No root and no game file changes',
+				body: 'Activate Shizuku through Android Wireless Debugging in a few minutes. MaaMeow relies purely on image recognition and standard input injection without modifying game files.',
+			},
+			{
+				icon: 'layers',
+				title: 'Keep-alive checklists for nine ROM brands',
+				body: 'Dedicated anti-kill steps for HyperOS, ColorOS, OriginOS, MagicOS, HarmonyOS, One UI, Flyme, ZUXOS, and RedMagic keep background tasks stable across overnight runs.',
+			},
+			{
+				icon: 'cpu',
+				title: 'Full MAA core with mobile-first tools',
+				body: 'Daily farming, Auto I.S., Reclamation Algorithm, Stronghold Protocol, built-in Copilot Search, Depot and Operator export, plus MacroDroid or Tasker Intents.',
+			},
+		]
+	: [
+			{
+				icon: 'display',
+				title: '后台虚拟屏运行，不占日常屏幕',
+				body: 'Android 11 及以上可在独立虚拟屏中后台挂机，挂着《明日方舟》照常回消息、刷视频或熄屏待机；Android 9 至 10 同样支持前台模式。',
+			},
+			{
+				icon: 'shield',
+				title: '免 Root 无线调试，不改游戏文件',
+				body: '通过安卓原生无线调试配对 Shizuku 即可完成授权，无需解锁 Bootloader；全程基于图像识别操作，不注入、不篡改游戏数据。',
+			},
+			{
+				icon: 'layers',
+				title: '覆盖九大品牌 ROM 防杀保活',
+				body: '针对小米 HyperOS、OPPO ColorOS、vivo OriginOS、荣耀、华为、三星、魅族、联想与红魔整理实机防杀步骤与退出日志排查方法。',
+			},
+			{
+				icon: 'cpu',
+				title: '完整接入 MAA 核心与手机专属能力',
+				body: '涵盖一键长草、自动肉鸽、生息演算、卫戍协议、内置作业搜索、仓库与干员识别导出，以及 GitHub 与 Mirror酱 双源更新。',
+			},
+		];
+
+const steps = isEn
+	? [
+			{
+				num: '1',
+				title: 'Install MaaMeow and Shizuku',
+				body: 'Grab the latest APK from GitHub Releases and install Shizuku. All Arknights clients are supported, including CN, Bilibili, YoStar EN, JP, KR, and TW.',
+				linkLabel: 'Downloads and requirements',
+				href: `${prefix}/faq/getting-started/`,
+			},
+			{
+				num: '2',
+				title: 'Pair Shizuku over Wireless Debugging',
+				body: 'Enable Developer options for your device brand, enter the six-digit pairing code in Shizuku, and grant authorization to MaaMeow.',
+				linkLabel: 'Brand-by-brand setup guide',
+				href: `${prefix}/faq/setup/`,
+			},
+			{
+				num: '3',
+				title: 'Apply ROM keep-alive and start farming',
+				body: 'Remove Arknights from Game Space, allow unrestricted background battery usage, toggle Background Mode, and launch your first run.',
+				linkLabel: 'ROM keep-alive checklist',
+				href: `${prefix}/faq/keepalive/`,
+			},
+		]
+	: [
+			{
+				num: '1',
+				title: '安装 MaaMeow 与 Shizuku',
+				body: '从 GitHub Releases 下载最新安装包并安装 Shizuku，支持官服、B 服以及国际服、日服、韩服、繁中服。',
+				linkLabel: '查看入门须知与下载源',
+				href: `${prefix}/faq/getting-started/`,
+			},
+			{
+				num: '2',
+				title: '通过无线调试配对并授权',
+				body: '按手机品牌开启开发者选项前置开关，在 Shizuku 中输入六位无线调试配对码启动服务，然后授权给 MaaMeow。',
+				linkLabel: '查看安装与授权步骤',
+				href: `${prefix}/faq/setup/`,
+			},
+			{
+				num: '3',
+				title: '完成本机防杀保活，一键开跑',
+				body: '将《明日方舟》移出游戏空间并放行电池后台限制，打开后台模式开关即可开始一键长草或配置定时挂机。',
+				linkLabel: '查看九大品牌防杀保活',
+				href: `${prefix}/faq/keepalive/`,
+			},
+		];
+
+const docsList = isEn
+	? [
+			{ title: 'Getting Started', desc: 'How virtual display mode works, system requirements, downloads, and log collection.', href: `${prefix}/faq/getting-started/` },
+			{ title: 'Installation & Auth', desc: 'Shizuku download, Developer options by brand, and wireless debugging pairing.', href: `${prefix}/faq/setup/` },
+			{ title: 'Background Keep-Alive', desc: 'Game Space exclusion, battery whitelist, lock-task, and exit log diagnosis across 9 ROMs.', href: `${prefix}/faq/keepalive/` },
+			{ title: 'Farming', desc: 'Startup, Auto Recruitment, Base Management, Yituliu schedules, Sanity, and Rewards.', href: `${prefix}/faq/daily/` },
+			{ title: 'Scheduled Tasks', desc: 'Health checks, trigger logs, lock-screen wake-up tests, app blacklist, and screen-off idle.', href: `${prefix}/faq/schedule/` },
+			{ title: 'Auto I.S.', desc: 'Integrated Strategies settings, recommended starts, Monthly Squad, and theme caveats.', href: `${prefix}/faq/roguelike/` },
+			{ title: 'Reclamation Algorithm', desc: 'Tools entry, Relaunch Anchor RA-4 vs RA-15, Tales Within the Sand, and failure fixes.', href: `${prefix}/faq/reclamation/` },
+			{ title: 'Auto Combat', desc: 'Built-in Copilot Search, roster matching, PRTS Plus codes, and Job List queuing.', href: `${prefix}/faq/copilot/` },
+			{ title: 'Tools & Advanced Tasks', desc: 'Stronghold Protocol, Misc utilities, Depot Maintain, Operator Progress, and Weekly Schedules.', href: `${prefix}/faq/tools/` },
+			{ title: 'Notifications & Settings', desc: '12 push channels, HyperOS Island, Live Updates, config backup, and custom packages.', href: `${prefix}/faq/settings-and-notifications/` },
+			{ title: 'Troubleshooting', desc: 'Black screens, background kills, virtual display drift, low FPS, Shizuku, and muted audio.', href: `${prefix}/faq/troubleshooting/` },
+			{ title: 'External Automation', desc: 'Trigger specific MaaMeow profiles from MacroDroid, Tasker, or am commands via Intent.', href: `${prefix}/faq/automation/` },
+		]
+	: [
+			{ title: '入门须知', desc: '后台虚拟屏原理、系统要求、下载更新与正确收集日志的方式。', href: `${prefix}/faq/getting-started/` },
+			{ title: '安装与授权', desc: '下载 Shizuku、各品牌开发者选项前置设置、无线调试配对与授权流程。', href: `${prefix}/faq/setup/` },
+			{ title: '后台防杀与保活', desc: '9 大国产与三星 ROM 移出游戏空间、电池白名单、定时保活与退出日志判断。', href: `${prefix}/faq/keepalive/` },
+			{ title: '一键长草', desc: '开始唤醒、自动公招、基建换班与一图流配置、理智作战、信用与奖励。', href: `${prefix}/faq/daily/` },
+			{ title: '定时任务', desc: '调度健康检查、触发日志排查、锁屏唤醒测试、应用黑名单与熄屏挂机。', href: `${prefix}/faq/schedule/` },
+			{ title: '自动肉鸽', desc: '集成战略常规与高级设置、推荐开局、月度小队说明与黑流树海注意事项。', href: `${prefix}/faq/roguelike/` },
+			{ title: '生息演算', desc: '小工具入口、重启锚点 RA-4 与 RA-15 选关、沙洲遗闻界面及不下基站排查。', href: `${prefix}/faq/reclamation/` },
+			{ title: '自动战斗', desc: '内置作业搜索与练度匹配、PRTS Plus 神秘代码、战斗列表与关卡启动位置。', href: `${prefix}/faq/copilot/` },
+			{ title: '小工具与进阶任务', desc: '卫戍协议极速模拟、牛杂常驻工具、仓库与干员识别导出、库存保持与周计划。', href: `${prefix}/faq/tools/` },
+			{ title: '通知、备份与实用设置', desc: '12 种外部通知推送、超级岛与实时通知样式、配置备份迁移与自定义包名。', href: `${prefix}/faq/settings-and-notifications/` },
+			{ title: '故障排查', desc: '服务异常、黑屏杀后台、虚拟屏漂移、低帧率、前台服务被拒、Shizuku 与无声修复。', href: `${prefix}/faq/troubleshooting/` },
+			{ title: '外部自动化集成', desc: '通过 Android Intent 或 am 命令配合 MacroDroid、Tasker 联动触发指定配置。', href: `${prefix}/faq/automation/` },
+		];
+
+const copy = isEn
+	? {
+			featH2: 'Built natively for Android',
+			featSub: 'Everything needed to keep Arknights automation reliable on real phones, without renting a cloud phone or leaving a computer powered on.',
+			setupH2: 'Three steps from install to running',
+			setupSub: 'Follow the exact setup order once. After authorization, routine runs take a single tap or trigger automatically on schedule.',
+			readyAlt: 'MaaMeow home screen showing background mode enabled, Shizuku authorized, and ready status',
+			readyCap: 'Background mode ready with Shizuku authorized and dual update mirrors',
+			dirH2: 'Documentation directory',
+			dirSub: 'Concise reference guides for setup, vendor ROM keep-alive, every task module, and fast troubleshooting.',
+			closeH2: 'Run MAA directly on your phone',
+			closeSub: 'Open source on GitHub. Supports Android 9 and above (Android 11+ for headless background mode).',
+			closeCta: 'Download from GitHub Releases',
+			joinLabel: 'QQ Community Groups',
+			guideLabel: 'Getting Started',
+			maaLabel: 'Official MAA Docs',
+			maaHref: 'https://docs.maa.plus/en-us/manual/introduction/startup.html',
+		}
+	: {
+			featH2: '专为安卓手机打造的原生体验',
+			featSub: '不用租云手机，也不用为了清体力一直开着电脑。把 MAA 装进随身携带的安卓设备里，随时随地本地运行。',
+			setupH2: '三步配置，即刻在手机开跑',
+			setupSub: '首次只需几分钟完成授权与防杀设置，之后日常清体力只需点一下，或交给定时任务自动完成。',
+			readyAlt: 'MaaMeow 首页就绪状态截图，展示后台模式已开启、Shizuku 已授权与双下载源',
+			readyCap: '实机就绪界面：后台模式开启、Shizuku 已授权、支持 GitHub 与 Mirror酱 更新',
+			dirH2: '全部使用文档',
+			dirSub: '从零开始的安装配对、各品牌防杀清单、全任务模块说明与高频报错解决方案都在这里。',
+			closeH2: '现在就在手机上开启自动长草',
+			closeSub: '基于开源仓库持续维护，支持 Android 9 及以上系统（后台虚拟屏模式需 Android 11+）。',
+			closeCta: '前往 GitHub 下载最新版本',
+			joinLabel: '加入 QQ 交流群',
+			guideLabel: '阅读入门须知',
+			maaLabel: 'MAA 官方文档',
+			maaHref: 'https://docs.maa.plus/zh-cn/manual/introduction/startup.html',
+		};
+---
+
+<div class="not-content mm-sections">
+	<section aria-labelledby="mm-feat-heading">
+		<div class="mm-section-head">
+			<h2 id="mm-feat-heading" class="mm-h2">{copy.featH2}</h2>
+			<p class="mm-section-sub">{copy.featSub}</p>
+		</div>
+
+		<div class="mm-matrix">
+			{
+				features.map((item) => (
+					<div class="mm-matrix-cell">
+						{item.icon === 'display' && (
+							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect x="6" y="2" width="12" height="20" rx="2.5" />
+								<rect x="8.5" y="5.5" width="7" height="5" rx="1" />
+								<line x1="10.5" y1="18.5" x2="13.5" y2="18.5" />
+							</svg>
+						)}
+						{item.icon === 'shield' && (
+							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+								<path d="m9 12 2 2 4-4" />
+							</svg>
+						)}
+						{item.icon === 'layers' && (
+							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<polygon points="12 2 2 7 12 12 22 7 12 2" />
+								<polyline points="2 12 12 17 22 12" />
+								<polyline points="2 17 12 22 22 17" />
+							</svg>
+						)}
+						{item.icon === 'cpu' && (
+							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect x="4" y="4" width="16" height="16" rx="2" />
+								<rect x="9" y="9" width="6" height="6" />
+								<path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+							</svg>
+						)}
+						<h3 class="mm-h3">{item.title}</h3>
+						<p class="mm-body">{item.body}</p>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<section aria-labelledby="mm-setup-heading">
+		<div class="mm-section-head">
+			<h2 id="mm-setup-heading" class="mm-h2">{copy.setupH2}</h2>
+			<p class="mm-section-sub">{copy.setupSub}</p>
+		</div>
+
+		<div class="mm-setup-grid">
+			<ol class="mm-steps">
+				{
+					steps.map((step) => (
+						<li class="mm-step">
+							<span class="mm-step-num" aria-hidden="true">{step.num}</span>
+							<div class="mm-step-body">
+								<h3 class="mm-h3">{step.title}</h3>
+								<p class="mm-body">{step.body}</p>
+								<a class="mm-step-link" href={step.href}>
+									<span>{step.linkLabel}</span>
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M5 12h14" />
+										<path d="m12 5 7 7-7 7" />
+									</svg>
+								</a>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+
+			<div class="mm-ready-frame">
+				<div class="mm-phone mm-phone-compact">
+					<div class="mm-phone-screen">
+						<div class="mm-phone-slide" data-active="true">
+							<Image src={homeReadyImg} alt={copy.readyAlt} width={480} loading="lazy" decoding="async" />
+						</div>
+					</div>
+				</div>
+				<span class="mm-ready-caption">{copy.readyCap}</span>
+			</div>
+		</div>
+	</section>
+
+	<section aria-labelledby="mm-dir-heading">
+		<div class="mm-section-head">
+			<h2 id="mm-dir-heading" class="mm-h2">{copy.dirH2}</h2>
+			<p class="mm-section-sub">{copy.dirSub}</p>
+		</div>
+
+		<div class="mm-dir-grid">
+			{
+				docsList.map((doc) => (
+					<a class="mm-dir-item" href={doc.href}>
+						<div class="mm-dir-text">
+							<span class="mm-h3">{doc.title}</span>
+							<span class="mm-sm">{doc.desc}</span>
+						</div>
+						<svg class="mm-dir-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="mm-closing" aria-labelledby="mm-close-heading">
+		<h2 id="mm-close-heading" class="mm-h2">{copy.closeH2}</h2>
+		<p class="mm-body">{copy.closeSub}</p>
+		<a
+			class="mm-btn-primary"
+			href="https://github.com/Aliothmoon/MAA-Meow/releases/latest"
+			target="_blank"
+			rel="noopener"
+		>
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+				<polyline points="7 10 12 15 17 10" />
+				<line x1="12" y1="15" x2="12" y2="3" />
+			</svg>
+			<span>{copy.closeCta}</span>
+		</a>
+		<div class="mm-closing-links">
+			<a class="mm-closing-link" href="https://join.maameow.com/" target="_blank" rel="noopener">{copy.joinLabel}</a>
+			<a class="mm-closing-link" href={`${prefix}/faq/getting-started/`}>{copy.guideLabel}</a>
+			<a class="mm-closing-link" href={copy.maaHref} target="_blank" rel="noopener">{copy.maaLabel}</a>
+		</div>
+	</section>
+</div>
