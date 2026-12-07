@@ -1,0 +1,98 @@
+---
+import '../styles/maa-phone-sim.css';
+import appIconAsset from '../assets/sim/app-icon.webp';
+import vdBattle1Asset from '../assets/sim/vd-battle.webp';
+import vdBattle2Asset from '../assets/sim/vd-battle-2.webp';
+import vdPipAsset from '../assets/sim/vd-pip-squad.webp';
+import oper1Asset from '../assets/sim/oper-1.webp';
+import oper2Asset from '../assets/sim/oper-2.webp';
+import oper3Asset from '../assets/sim/oper-3.webp';
+import oper4Asset from '../assets/sim/oper-4.webp';
+
+interface Props {
+	locale: 'zh' | 'en';
+	preset: 'tasks' | 'home';
+	compact?: boolean;
+	id?: string;
+}
+
+const { locale, preset, compact = false, id } = Astro.props;
+const isEn = locale === 'en';
+const mirrorHref = isEn
+	? 'https://mirrorchyan.com/en/projects?rid=MAA&os=android&channel=stable&source=maameow-web'
+	: 'https://mirrorchyan.com/zh/projects?rid=MAA&os=android&channel=stable&source=maameow-web';
+---
+
+<div class={`mm-phone${compact ? ' mm-phone-compact' : ''}`}>
+	<div
+		class="mm-phone-screen"
+		id={id}
+		data-maa-sim-screen
+		data-locale={locale}
+		data-preset={preset}
+		data-app-icon={appIconAsset.src}
+		data-vd-battle1={vdBattle1Asset.src}
+		data-vd-battle2={vdBattle2Asset.src}
+		data-vd-pip={vdPipAsset.src}
+		data-oper1={oper1Asset.src}
+		data-oper2={oper2Asset.src}
+		data-oper3={oper3Asset.src}
+		data-oper4={oper4Asset.src}
+		data-mirror-href={mirrorHref}
+	>
+		<div class="msim-viewport" data-sim-theme="system" data-view="app" data-locale={locale}>
+			<div class="msim-statusbar">
+				<span class="msim-sb-time">11:42</span>
+				<div class="msim-sb-right">
+					<span class="msim-sb-speed"><span>1.70</span><span>KB/s</span></span>
+					<span class="msim-sb-bat"><span class="msim-sb-bat-num">100</span></span>
+				</div>
+			</div>
+			{
+				preset === 'home' ? (
+					<div class="msim-app-body">
+						<div class="msim-topbar">
+							<h3 class="msim-topbar-title">MAA</h3>
+						</div>
+						<div class="msim-home-list">
+							<div class="msim-card msim-home-info-card">
+								<div class="msim-kv-row">
+									<span class="msim-kv-key">{isEn ? 'Screen Resolution' : '屏幕分辨率'}</span>
+									<span class="msim-kv-val is-lg">1220 × 2712</span>
+								</div>
+								<div class="msim-kv-row">
+									<span class="msim-kv-key">{isEn ? 'Service Status' : '服务状态'}</span>
+									<span class="msim-kv-val" style="color:var(--m3-primary);">
+										<span class="msim-status-dot" />
+										<span>{isEn ? 'Ready' : '就绪'}</span>
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				) : (
+					<div class="msim-app-body">
+						<div class="msim-tasks-shell">
+							<div class="msim-vd-wrap" data-collapsed="false">
+								<div class="msim-vd-expanded">
+									<img class="msim-vd-img" src={vdBattle1Asset.src} alt="Arknights virtual display" />
+									<span class="msim-vd-fps">60 FPS</span>
+									<span class="msim-vd-status">
+										<span class="msim-vd-dot" />
+										<span>{isEn ? 'Task running' : '任务运行中'}</span>
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				)
+			}
+		</div>
+	</div>
+</div>
+
+<script>
+	import { initAllMaaPhoneSimulators } from '../scripts/maaPhoneSim';
+	initAllMaaPhoneSimulators();
+	document.addEventListener('astro:page-load', initAllMaaPhoneSimulators);
+</script>

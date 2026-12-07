@@ -1,0 +1,3141 @@
+/* MaaMeow 1:1 Pixel-Accurate Interactive Android Compose Simulator
+ * Logical viewport: 395px x 878px (1px = 1dp on 1220x2712 @ 520dpi * 95% UiScale = 3.0875x)
+ * Exact tokens from F:\Project\Android\MaaMeow\app\src\main\java\com\aliothmoon\maameow\theme\
+ */
+
+.mm-phone-screen[data-maa-sim-screen] {
+	container-type: inline-size;
+	user-select: none;
+	-webkit-user-select: none;
+	touch-action: manipulation;
+}
+
+.msim-viewport {
+	/* Default Dark theme tokens (BlueDark in Theme.kt) */
+	--m3-primary: #6d9de3;
+	--m3-on-primary: #071e40;
+	--m3-primary-container: #224577;
+	--m3-on-primary-container: #d6e8ff;
+	--m3-primary-alpha-50: rgba(109, 157, 227, 0.5);
+	--m3-primary-alpha-30: rgba(109, 157, 227, 0.3);
+	--m3-primary-alpha-12: rgba(109, 157, 227, 0.12);
+	--m3-primary-alpha-08: rgba(109, 157, 227, 0.08);
+	--m3-secondary: #a19c97;
+	--m3-on-secondary: #ffffff;
+	--m3-secondary-container: #2d2b28;
+	--m3-on-secondary-container: #eae6e0;
+	--m3-bg: #151312;
+	--m3-on-bg: #f3f1ed;
+	--m3-surface: #1e1c1a;
+	--m3-on-surface: #f3f1ed;
+	--m3-on-surface-38: rgba(243, 241, 237, 0.38);
+	--m3-on-surface-70: rgba(243, 241, 237, 0.7);
+	--m3-surface-variant: #2d2b28;
+	--m3-on-surface-variant: #a19c97;
+	--m3-on-surface-variant-70: rgba(161, 156, 151, 0.7);
+	--m3-outline: #3c3a37;
+	--m3-outline-30: rgba(60, 58, 55, 0.45);
+	--m3-outline-variant: #2d2b28;
+	--m3-outline-variant-50: rgba(45, 43, 40, 0.5);
+	--m3-outline-variant-30: rgba(45, 43, 40, 0.35);
+	--m3-surface-low: #1e1c1a;
+	--m3-surface-container: #23211f;
+	--m3-surface-high: #282624;
+	--m3-surface-highest: #2d2b28;
+	--m3-error: #ff453a;
+	--m3-error-82: rgba(255, 69, 58, 0.82);
+	--m3-error-45: rgba(255, 69, 58, 0.45);
+	--m3-on-error: #690005;
+	--m3-error-container: #5c1916;
+	--m3-on-error-container: #ffdad6;
+	--m3-tertiary: #e2b96b;
+	--m3-tertiary-container: #4a3914;
+	--m3-on-tertiary-container: #ffdf9e;
+	--m3-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 395px;
+	height: 878px;
+	zoom: var(--mm-sim-scale, 0.8);
+	background: var(--m3-bg);
+	color: var(--m3-on-surface);
+	font-family: 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+	font-size: 15px;
+	line-height: 21px;
+	letter-spacing: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	text-rendering: optimizeLegibility;
+}
+
+.mm-phone-compact .msim-viewport {
+	--mm-sim-scale: 0.74937;
+}
+
+@supports not (zoom: 1) {
+	.msim-viewport {
+		transform-origin: top left;
+		transform: scale(var(--mm-sim-scale, 0.8));
+	}
+}
+
+/* Sync with site light theme when phone is in 'system' theme mode */
+:root[data-theme='light'] .msim-viewport[data-sim-theme='system'],
+.msim-viewport[data-sim-theme='light'] {
+	--m3-primary: #2b6bca;
+	--m3-on-primary: #ffffff;
+	--m3-primary-container: #e5ecf5;
+	--m3-on-primary-container: #002453;
+	--m3-primary-alpha-50: rgba(43, 107, 202, 0.5);
+	--m3-primary-alpha-30: rgba(43, 107, 202, 0.3);
+	--m3-primary-alpha-12: rgba(43, 107, 202, 0.12);
+	--m3-primary-alpha-08: rgba(43, 107, 202, 0.08);
+	--m3-secondary: #8a8580;
+	--m3-on-secondary: #ffffff;
+	--m3-secondary-container: #e8e4de;
+	--m3-on-secondary-container: #1c1b18;
+	--m3-bg: #f5f2ed;
+	--m3-on-bg: #1c1b18;
+	--m3-surface: #f9f7f3;
+	--m3-on-surface: #1c1b18;
+	--m3-on-surface-38: rgba(28, 27, 24, 0.38);
+	--m3-on-surface-70: rgba(28, 27, 24, 0.7);
+	--m3-surface-variant: #e8e4de;
+	--m3-on-surface-variant: #8a8580;
+	--m3-on-surface-variant-70: rgba(138, 133, 128, 0.7);
+	--m3-outline: #c9c4be;
+	--m3-outline-30: rgba(201, 196, 190, 0.38);
+	--m3-outline-variant: #e8e4de;
+	--m3-outline-variant-50: rgba(201, 196, 190, 0.55);
+	--m3-outline-variant-30: rgba(201, 196, 190, 0.45);
+	--m3-surface-low: #f9f7f3;
+	--m3-surface-container: #f2efea;
+	--m3-surface-high: #ede9e4;
+	--m3-surface-highest: #e8e4de;
+	--m3-error: #f53f3f;
+	--m3-error-82: rgba(245, 63, 63, 0.82);
+	--m3-error-45: rgba(245, 63, 63, 0.45);
+	--m3-on-error: #ffffff;
+	--m3-error-container: #ffdad6;
+	--m3-on-error-container: #410002;
+	--m3-tertiary: #785900;
+	--m3-tertiary-container: #ffdf9e;
+	--m3-on-tertiary-container: #261a00;
+	--m3-card-shadow: 0 1px 3px rgba(28, 27, 24, 0.08);
+}
+
+.msim-viewport[data-sim-theme='pure-dark'] {
+	--m3-bg: #000000;
+	--m3-surface: #000000;
+	--m3-surface-variant: #141311;
+	--m3-outline-variant: #1f1d1b;
+	--m3-surface-low: #0b0a09;
+	--m3-surface-container: #141311;
+	--m3-surface-high: #1b1a18;
+	--m3-surface-highest: #23211f;
+}
+
+.msim-viewport *,
+.msim-viewport *::before,
+.msim-viewport *::after {
+	box-sizing: border-box;
+}
+
+.msim-viewport button,
+.msim-viewport input {
+	font-family: inherit;
+	letter-spacing: 0;
+}
+
+/* Custom thin unobtrusive scrollbar inside Compose scroll containers */
+.msim-scroll {
+	overflow-y: auto;
+	overflow-x: hidden;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+.msim-scroll::-webkit-scrollbar {
+	display: none;
+}
+
+/* ===========================
+   1. HyperOS Android Status Bar (38dp)
+   =========================== */
+.msim-statusbar {
+	height: 36px;
+	padding: 5px 20px 0 24px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-shrink: 0;
+	color: var(--m3-on-bg);
+	font-size: 13.5px;
+	font-weight: 600;
+	z-index: 20;
+	position: relative;
+}
+
+.msim-viewport[data-view='desktop'] .msim-statusbar {
+	color: #ffffff;
+	background: transparent;
+}
+
+.msim-viewport[data-view='desktop'] .msim-sb-net {
+	display: none;
+}
+
+.msim-sb-time {
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+}
+
+.msim-sb-right {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.msim-sb-speed {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	font-size: 7.5px;
+	line-height: 8px;
+	font-weight: 600;
+	opacity: 0.9;
+	margin-right: 1px;
+}
+
+.msim-sb-bat {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 25px;
+	height: 13px;
+	border-radius: 4px;
+	background: currentColor;
+	position: relative;
+	margin-left: 2px;
+}
+.msim-sb-bat::after {
+	content: '';
+	position: absolute;
+	right: -2px;
+	top: 4px;
+	width: 1.5px;
+	height: 5px;
+	border-radius: 0 1px 1px 0;
+	background: currentColor;
+}
+.msim-sb-bat-num {
+	color: var(--m3-bg);
+	font-size: 8.5px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+.msim-viewport[data-view='desktop'] .msim-sb-bat-num {
+	color: #0b3047;
+}
+
+/* ===========================
+   2. Main App Shell & Bottom Navigation
+   =========================== */
+.msim-app-body {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.msim-bottom-nav {
+	height: 60px;
+	background: var(--m3-surface);
+	border-top: 0.5px solid var(--m3-outline-variant-50);
+	display: flex;
+	align-items: center;
+	justify-content: space-evenly;
+	padding: 6px 16px 8px;
+	flex-shrink: 0;
+	z-index: 20;
+}
+
+.msim-nav-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	min-width: 68px;
+	height: 46px;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface-variant-70);
+	cursor: pointer;
+	padding: 2px 10px;
+	border-radius: 8px;
+	transition: color 120ms ease;
+}
+
+.msim-nav-item[data-active='true'] {
+	color: var(--m3-primary);
+}
+
+.msim-nav-item svg {
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
+}
+
+.msim-nav-label {
+	font-size: 12px;
+	line-height: 15px;
+	font-weight: 500;
+}
+
+/* ===========================
+   3. Shared Compose M3 Controls
+   =========================== */
+/* TopAppBar (64dp -> 54px compact below statusbar matching screenshots) */
+.msim-topbar {
+	height: 54px;
+	padding: 0 16px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-shrink: 0;
+	background: var(--m3-bg);
+}
+
+.msim-topbar-left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.msim-topbar-title {
+	font-size: 22px;
+	line-height: 28px;
+	font-weight: 600;
+	color: var(--m3-on-bg);
+	margin: 0;
+	white-space: nowrap;
+}
+
+.msim-topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.msim-icon-btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 18px;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-bg);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	padding: 0;
+	transition: background-color 120ms ease;
+}
+.msim-icon-btn:hover {
+	background: var(--m3-primary-alpha-08);
+}
+.msim-icon-btn.is-primary {
+	color: var(--m3-primary);
+}
+
+/* Material 3 Switch (52x32dp) */
+.msim-switch {
+	position: relative;
+	width: 52px;
+	height: 32px;
+	border-radius: 16px;
+	background: var(--m3-surface-highest);
+	border: 2px solid var(--m3-outline);
+	cursor: pointer;
+	padding: 0;
+	flex-shrink: 0;
+	transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.msim-switch::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 6px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--m3-on-surface-variant);
+	transform: translateY(-50%);
+	transition: left 160ms cubic-bezier(0.22, 1, 0.36, 1),
+		width 160ms cubic-bezier(0.22, 1, 0.36, 1),
+		height 160ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 150ms ease;
+}
+
+.msim-switch[aria-checked='true'] {
+	background: var(--m3-primary);
+	border-color: var(--m3-primary);
+}
+
+.msim-switch[aria-checked='true']::after {
+	left: 22px;
+	width: 24px;
+	height: 24px;
+	background: var(--m3-on-primary);
+}
+
+/* Material 3 Checkbox (18x18 visual inside 20x20dp) */
+.msim-checkbox {
+	width: 18px;
+	height: 18px;
+	border-radius: 2.5px;
+	border: 2px solid var(--m3-on-surface-variant);
+	background: transparent;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	padding: 0;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.msim-checkbox[data-checked='true'] {
+	background: var(--m3-primary);
+	border-color: var(--m3-primary);
+	color: var(--m3-on-primary);
+}
+
+.msim-checkbox svg {
+	width: 13px;
+	height: 13px;
+	opacity: 0;
+	stroke: var(--m3-on-primary);
+	stroke-width: 2.8;
+	fill: none;
+}
+.msim-checkbox[data-checked='true'] svg {
+	opacity: 1;
+}
+
+/* Material 3 Radio (20x20dp) */
+.msim-radio {
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	border: 2px solid var(--m3-on-surface-variant);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	background: transparent;
+	padding: 0;
+	cursor: pointer;
+}
+.msim-radio[data-checked='true'] {
+	border-color: var(--m3-primary);
+}
+.msim-radio[data-checked='true']::after {
+	content: '';
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--m3-primary);
+}
+
+/* Cards */
+.msim-card {
+	background: var(--m3-surface);
+	border-radius: 12px;
+	width: 100%;
+}
+
+/* SelectableChipGroup (16dp rounded pills) */
+.msim-chip-group {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.msim-chip-label {
+	font-size: 13px;
+	line-height: 18px;
+	font-weight: 500;
+	color: var(--m3-on-surface-variant);
+}
+
+.msim-chip-flow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.msim-chip-flow.is-themes {
+	gap: 7px;
+}
+.msim-chip-flow.is-themes .msim-chip {
+	padding: 0 13px;
+}
+
+.msim-chip {
+	height: 28px;
+	min-width: 34px;
+	padding: 0 11.5px;
+	border-radius: 15px;
+	border: 0;
+	background: var(--m3-outline-30);
+	color: var(--m3-on-surface);
+	font-size: 13px;
+	line-height: 18px;
+	font-weight: 400;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.msim-chip:hover {
+	filter: brightness(1.04);
+}
+
+.msim-chip[data-selected='true'] {
+	background: var(--m3-primary);
+	color: var(--m3-on-primary);
+	font-weight: 500;
+}
+
+/* ===========================
+   4. HOME TAB (HomeView.kt)
+   =========================== */
+.msim-home-list {
+	flex: 1;
+	padding: 6px 16px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.msim-home-info-card {
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.msim-kv-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 24px;
+}
+
+.msim-kv-key {
+	font-size: 16.5px;
+	line-height: 24px;
+	font-weight: 500;
+	color: var(--m3-on-surface);
+}
+
+.msim-kv-val {
+	font-size: 15px;
+	line-height: 21px;
+	color: var(--m3-on-surface-variant);
+	font-variant-numeric: tabular-nums;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.msim-kv-val.is-lg {
+	font-size: 16.5px;
+}
+
+.msim-status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--m3-primary);
+	flex-shrink: 0;
+}
+
+.msim-spinner {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	border: 1.6px solid currentColor;
+	border-top-color: transparent;
+	animation: msim-spin 850ms linear infinite;
+}
+
+@keyframes msim-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.msim-home-mode-card {
+	padding: 12px 16px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.msim-home-update-card {
+	padding: 13px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.msim-card-title {
+	font-size: 17px;
+	line-height: 24px;
+	font-weight: 600;
+	color: var(--m3-on-surface);
+	margin: 0 0 4px;
+}
+
+.msim-update-row {
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.msim-text-btn {
+	border: 0;
+	background: transparent;
+	color: var(--m3-primary);
+	font-size: 15px;
+	font-weight: 500;
+	padding: 4px 8px;
+	border-radius: 6px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+.msim-text-btn:hover {
+	background: var(--m3-primary-alpha-08);
+}
+
+.msim-source-row {
+	min-height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.msim-source-radios {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.msim-radio-opt {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	cursor: pointer;
+	font-size: 14.5px;
+	color: var(--m3-on-surface);
+}
+
+.msim-info-i {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	color: var(--m3-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.msim-cdk-drawer {
+	margin-top: 6px;
+	padding-top: 6px;
+	border-top: 0.5px solid var(--m3-outline-variant-50);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.msim-outlined-input {
+	width: 100%;
+	height: 40px;
+	border-radius: 8px;
+	border: 1px solid var(--m3-outline);
+	background: transparent;
+	color: var(--m3-on-surface);
+	padding: 0 12px;
+	font-size: 14px;
+	outline: none;
+}
+.msim-outlined-input:focus {
+	border-color: var(--m3-primary);
+	border-width: 1.5px;
+}
+
+.msim-perm-row {
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 15px;
+}
+
+.msim-perm-status {
+	font-size: 14.5px;
+	font-weight: 500;
+	color: var(--m3-on-surface-38);
+	padding: 0 4px;
+}
+.msim-perm-status.is-action {
+	color: var(--m3-primary);
+	cursor: pointer;
+}
+
+.msim-perm-expand {
+	width: 100%;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface-70);
+	font-size: 13px;
+	padding: 4px 0 2px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	cursor: pointer;
+}
+
+.msim-home-service-btn {
+	width: 100%;
+	height: 50px;
+	border-radius: 12px;
+	background: transparent;
+	border: 1px solid var(--m3-error-45);
+	color: var(--m3-error-82);
+	font-size: 16.5px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: background-color 120ms ease;
+}
+.msim-home-service-btn.is-stopped {
+	border-color: var(--m3-primary-alpha-50);
+	color: var(--m3-primary);
+}
+
+/* ===========================
+   5. TASKS TAB (BackgroundTaskView.kt)
+   =========================== */
+.msim-tasks-shell {
+	flex: 1;
+	min-height: 0;
+	padding: 6px 16px 8px;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Virtual Display Preview (Expanded 204dp <-> Collapsed 56dp) */
+.msim-vd-wrap {
+	width: 100%;
+	height: 198px;
+	flex-shrink: 0;
+	position: relative;
+	transition: height 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.msim-vd-wrap[data-collapsed='true'] {
+	height: 54px;
+}
+
+.msim-vd-expanded {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 12px;
+	overflow: hidden;
+	background: #0d0d0d;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+	cursor: pointer;
+	opacity: 1;
+	transform: scale(1);
+	transition: opacity 170ms cubic-bezier(0.32, 0.72, 0, 1),
+		transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.msim-vd-wrap[data-collapsed='true'] .msim-vd-expanded {
+	opacity: 0;
+	transform: scale(0.97);
+	pointer-events: none;
+}
+
+.msim-vd-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.msim-vd-fps {
+	position: absolute;
+	top: 7px;
+	left: 7px;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.45);
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 11px;
+	line-height: 14px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+}
+
+.msim-vd-status {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	padding: 3.5px 9px;
+	border-radius: 12px;
+	background: rgba(0, 0, 0, 0.54);
+	backdrop-filter: blur(4px);
+	color: #ffffff;
+	font-size: 11px;
+	line-height: 14px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	pointer-events: none;
+}
+
+.msim-vd-dot {
+	width: 7.5px;
+	height: 7.5px;
+	border-radius: 50%;
+	background: #4caf50;
+}
+.msim-vd-dot[data-state='ready'] {
+	background: #2196f3;
+}
+.msim-vd-dot[data-state='idle'] {
+	background: #9e9e9e;
+}
+
+/* TouchPreviewOverlay ripple when clicking game feed */
+.msim-touch-ripple {
+	position: absolute;
+	width: 28px;
+	height: 28px;
+	margin-left: -14px;
+	margin-top: -14px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(129, 199, 132, 0.65) 0%, rgba(129, 199, 132, 0) 72%);
+	border: 1.8px solid #81c784;
+	pointer-events: none;
+	animation: msim-ripple 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes msim-ripple {
+	0% {
+		transform: scale(0.45);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1.35);
+		opacity: 0;
+	}
+}
+
+/* Collapsed 54dp preview bar — cross-fades smoothly with expanded 16:9 card */
+.msim-vd-collapsed {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	width: 100%;
+	height: 54px;
+	border-radius: 12px;
+	background: var(--m3-surface);
+	padding: 5px 12px 5px 6px;
+	align-items: center;
+	gap: 12px;
+	cursor: pointer;
+	opacity: 0;
+	transform: scale(0.985);
+	pointer-events: none;
+	transition: opacity 180ms cubic-bezier(0.32, 0.72, 0, 1) 40ms,
+		transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.msim-vd-wrap[data-collapsed='true'] .msim-vd-collapsed {
+	opacity: 1;
+	transform: scale(1);
+	pointer-events: auto;
+}
+
+.msim-vd-thumb {
+	width: 78px;
+	height: 44px;
+	border-radius: 6px;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.msim-vd-col-status {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14.5px;
+	font-weight: 500;
+	color: var(--m3-on-surface);
+}
+
+.msim-vd-expand-ico {
+	color: var(--m3-on-surface-variant);
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+/* PreviewHandle (20dp row, 38x15dp capsule) */
+.msim-handle-row {
+	height: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.msim-handle-pill {
+	width: 38px;
+	height: 15px;
+	border-radius: 8px;
+	border: 0;
+	padding: 0;
+	background: var(--m3-secondary-container);
+	color: var(--m3-on-secondary-container);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.msim-handle-pill svg {
+	width: 14px;
+	height: 14px;
+	transition: transform 200ms ease;
+}
+.msim-handle-pill[data-collapsed='true'] svg {
+	transform: rotate(180deg);
+}
+
+/* 4 Panel Sub-tabs (PanelHeader.kt EvenTabRow with sliding 20x3dp indicator pill) */
+.msim-subtabs {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	flex-shrink: 0;
+	margin-bottom: 4px;
+}
+
+.msim-subtab {
+	position: relative;
+	height: 33px;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface-variant);
+	font-size: 14.5px;
+	font-weight: 400;
+	cursor: pointer;
+	padding: 2px 2px 7px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+	transition: color 180ms ease;
+}
+
+.msim-subtab[data-active='true'] {
+	color: var(--m3-primary);
+	font-weight: 700;
+}
+
+.msim-subtab-indicator {
+	position: absolute;
+	bottom: 1px;
+	left: calc((var(--subtab-idx, 0) + 0.5) * 25% - 10px);
+	width: 20px;
+	height: 3px;
+	border-radius: 1.5px;
+	background: var(--m3-primary);
+	pointer-events: none;
+	transition: left 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Panel Body + Split Layout */
+.msim-panel-stage {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.msim-split-pane {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	gap: 8px;
+}
+
+/* Left TaskListPanel */
+.msim-task-rail {
+	width: 105px;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.msim-viewport[data-locale='en'] .msim-task-rail {
+	width: 118px;
+}
+
+.msim-task-action-btn {
+	width: 100%;
+	height: 31px;
+	border-radius: 4px;
+	background: var(--m3-surface);
+	border: 1px solid transparent;
+	color: var(--m3-on-surface);
+	padding: 0 6px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	cursor: pointer;
+	flex-shrink: 0;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.msim-task-action-btn.has-border {
+	border-color: var(--m3-outline-variant);
+}
+
+.msim-task-action-btn svg {
+	width: 16px;
+	height: 16px;
+	color: var(--m3-primary);
+	flex-shrink: 0;
+}
+
+.msim-task-action-btn[data-active='true'] {
+	background: var(--m3-primary);
+	border-color: var(--m3-primary);
+	color: var(--m3-on-primary);
+	font-weight: 600;
+}
+.msim-task-action-btn[data-active='true'] svg {
+	color: var(--m3-on-primary);
+}
+
+.msim-task-nodes {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin-top: 2px;
+}
+
+.msim-task-row {
+	width: 100%;
+	height: 31px;
+	border-radius: 4px;
+	background: var(--m3-surface);
+	border: 1px solid transparent;
+	padding: 0 6px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.msim-task-row[data-selected='true'] {
+	background: var(--m3-primary-container);
+	border-color: var(--m3-primary-alpha-50);
+}
+
+.msim-task-row-name {
+	font-size: 14px;
+	line-height: 18px;
+	color: var(--m3-on-surface);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.msim-task-row[data-selected='true'] .msim-task-row-name {
+	color: var(--m3-on-primary-container);
+	font-weight: 500;
+}
+
+/* Right ConfigurationPanel Card */
+.msim-config-card {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	background: var(--m3-surface);
+	border-radius: 12px;
+	padding: 8px 10px 10px;
+	display: flex;
+	flex-direction: column;
+}
+
+.msim-cfg-tabs {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding-bottom: 5px;
+	margin-bottom: 8px;
+	border-bottom: 0.5px solid var(--m3-outline-variant);
+	flex-shrink: 0;
+}
+
+.msim-cfg-tab {
+	border: 0;
+	background: transparent;
+	padding: 0;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--m3-on-surface-variant);
+	cursor: pointer;
+}
+
+.msim-cfg-tab[data-active='true'] {
+	color: var(--m3-primary);
+	font-weight: 700;
+}
+
+.msim-cfg-body {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+/* Hardcoded light-blue Roguelike mode banner (RoguelikeConfigPanel.kt:231) */
+.msim-rogue-banner {
+	margin-top: 2px;
+	padding: 7px 8px;
+	border-radius: 4px;
+	background: #e3f2fd;
+	color: #1976d2;
+	font-size: 12.5px;
+	line-height: 17px;
+}
+
+/* Bottom Action Bar (开始任务 / 停止任务 + 快捷选项) */
+.msim-bottom-actions {
+	padding-top: 7px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.msim-start-btn {
+	flex: 1;
+	height: 40px;
+	border-radius: 8px;
+	font-size: 14.5px;
+	font-weight: 500;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.msim-start-btn.is-idle {
+	background: var(--m3-primary);
+	border: 0;
+	color: var(--m3-on-primary);
+}
+
+.msim-start-btn.is-running {
+	background: transparent;
+	border: 1px solid var(--m3-outline);
+	color: var(--m3-error);
+}
+
+.msim-more-btn {
+	height: 40px;
+	padding: 0 12px;
+	border-radius: 8px;
+	background: transparent;
+	border: 1px solid var(--m3-outline);
+	color: var(--m3-on-surface);
+	font-size: 14px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.msim-more-btn[data-open='true'] {
+	border-color: var(--m3-primary);
+	color: var(--m3-primary);
+}
+
+/* Quick Options Popup Overlay (BackgroundMoreActionsOverlay) */
+.msim-quick-popup {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 48px;
+	background: var(--m3-surface);
+	border: 1px solid var(--m3-outline-variant);
+	border-radius: 8px;
+	padding: 10px;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+	z-index: 25;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.msim-quick-sec {
+	font-size: 11.5px;
+	font-weight: 700;
+	color: var(--m3-primary);
+}
+
+.msim-quick-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+}
+
+.msim-quick-tile {
+	height: 34px;
+	border-radius: 5px;
+	background: var(--m3-primary-alpha-08);
+	border: 0.5px solid var(--m3-primary-alpha-30);
+	color: var(--m3-on-surface);
+	font-size: 12.5px;
+	font-weight: 500;
+	padding: 0 8px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+.msim-quick-tile.is-danger {
+	background: rgba(245, 63, 63, 0.08);
+	border-color: var(--m3-error-45);
+	color: var(--m3-error);
+}
+
+/* ===========================
+   6. COPILOT SEARCH & AUTO BATTLE (CopilotSearchSheet.kt)
+   =========================== */
+.msim-copilot-sheet {
+	flex: 1;
+	min-height: 0;
+	background: var(--m3-surface);
+	border-radius: 12px 12px 0 0;
+	padding: 4px 10px 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.msim-cs-head {
+	height: 34px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.msim-cs-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	padding: 0;
+}
+
+.msim-cs-banner {
+	padding: 5px 9px;
+	border-radius: 8px;
+	background: var(--m3-surface-variant);
+	color: var(--m3-on-surface-variant);
+	font-size: 12px;
+	line-height: 16px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.msim-cs-tabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	border-bottom: 0.5px solid var(--m3-outline-variant);
+}
+
+.msim-cs-tab {
+	height: 36px;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface-variant);
+	font-size: 14px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	cursor: pointer;
+	position: relative;
+}
+
+.msim-cs-tab[data-active='true'] {
+	color: var(--m3-primary);
+}
+.msim-cs-tab[data-active='true']::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	width: 48px;
+	height: 2.5px;
+	border-radius: 2px 2px 0 0;
+	background: var(--m3-primary);
+}
+
+.msim-cs-bar {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.msim-cs-input-wrap {
+	flex: 1;
+	min-width: 0;
+	height: 36px;
+	border-radius: 8px;
+	border: 1px solid var(--m3-outline);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 9px;
+	color: var(--m3-on-surface-variant);
+}
+
+.msim-cs-input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 13px;
+	outline: none;
+}
+.msim-cs-input::placeholder {
+	color: var(--m3-on-surface-variant);
+}
+
+.msim-cs-btn {
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 8px;
+	border: 0;
+	background: var(--m3-primary);
+	color: var(--m3-on-primary);
+	font-size: 13.5px;
+	font-weight: 500;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.msim-seg-row {
+	display: inline-flex;
+	border: 1px solid var(--m3-outline);
+	border-radius: 8px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+.msim-seg-row.is-full {
+	display: flex;
+	width: 100%;
+	border-radius: 4px;
+}
+
+.msim-seg-btn {
+	height: 34px;
+	padding: 0 11px;
+	border: 0;
+	border-right: 1px solid var(--m3-outline);
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 13px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	cursor: pointer;
+	flex: 1;
+	white-space: nowrap;
+}
+.msim-seg-btn:last-child {
+	border-right: 0;
+}
+.msim-seg-btn[data-active='true'] {
+	background: var(--m3-secondary-container);
+	color: var(--m3-on-secondary-container);
+}
+
+.msim-cs-list {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.msim-cs-card {
+	border-radius: 8px;
+	background: var(--m3-surface-variant);
+	padding: 6px 6px 6px 8px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.msim-cs-card-main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.msim-cs-title-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.msim-stage-badge {
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: var(--m3-primary-container);
+	color: var(--m3-on-primary-container);
+	font-size: 11px;
+	line-height: 15px;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.msim-cs-title {
+	font-size: 13.5px;
+	line-height: 18px;
+	color: var(--m3-on-surface);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.msim-cs-meta-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.msim-oper-strip {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 3px;
+}
+
+.msim-oper-av {
+	width: 20px;
+	height: 20px;
+	border-radius: 3px;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.msim-group-chip {
+	padding: 1px 4px;
+	border-radius: 4px;
+	background: var(--m3-surface);
+	color: var(--m3-on-surface);
+	font-size: 10.5px;
+	line-height: 14px;
+	flex-shrink: 0;
+}
+
+.msim-cs-stat {
+	font-size: 10.5px;
+	line-height: 14px;
+	color: var(--m3-on-surface-variant);
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	white-space: nowrap;
+}
+
+.msim-tonal-use-btn {
+	height: 28px;
+	padding: 0 10px;
+	border-radius: 7px;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.msim-tonal-use-btn:hover {
+	background: var(--m3-primary-alpha-12);
+	color: var(--m3-primary);
+}
+.msim-viewport[data-sim-theme='dark'] .msim-tonal-use-btn,
+:root:not([data-theme='light']) .msim-viewport[data-sim-theme='system'] .msim-tonal-use-btn {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===========================
+   7. SCHEDULE TAB (ScheduleListView & ScheduleEditView)
+   =========================== */
+.msim-sched-scroll {
+	flex: 1;
+	padding: 4px 16px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12.5px;
+}
+
+.msim-sec-head {
+	font-size: 13px;
+	line-height: 18px;
+	color: var(--m3-on-surface-variant);
+	margin-bottom: 6px;
+}
+
+.msim-float-field {
+	position: relative;
+	border: 1px solid var(--m3-outline);
+	border-radius: 8px;
+	height: 48px;
+	padding: 0 14px;
+	display: flex;
+	align-items: center;
+}
+.msim-float-field:focus-within {
+	border-color: var(--m3-primary);
+	border-width: 1.5px;
+}
+
+.msim-float-label {
+	position: absolute;
+	top: -9px;
+	left: 10px;
+	padding: 0 4px;
+	background: var(--m3-bg);
+	color: var(--m3-on-surface-variant);
+	font-size: 12px;
+	line-height: 16px;
+}
+
+.msim-float-input {
+	width: 100%;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 16px;
+	outline: none;
+}
+
+/* Schedule FilterChip / InputChip / AssistChip (RoundedCornerShape 10dp, height 32dp) */
+.msim-fchip-flow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.msim-fchip {
+	height: 32px;
+	padding: 0 15px;
+	border-radius: 10px;
+	border: 1px solid var(--m3-outline);
+	background: transparent;
+	color: var(--m3-on-surface-variant);
+	font-size: 14.5px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	cursor: pointer;
+}
+
+.msim-fchip[data-selected='true'] {
+	background: var(--m3-primary);
+	border-color: var(--m3-primary);
+	color: var(--m3-on-primary);
+}
+
+.msim-fchip.is-assist {
+	color: var(--m3-on-surface);
+}
+.msim-fchip.is-assist .msim-plus {
+	color: var(--m3-primary);
+	font-size: 17px;
+	line-height: 1;
+}
+
+.msim-opt-switch-row {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 5px 0;
+}
+
+.msim-opt-switch-main {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 38px;
+}
+
+.msim-opt-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 16px;
+	color: var(--m3-on-surface);
+}
+
+.msim-tip-circle {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--m3-on-surface-variant);
+	color: var(--m3-bg);
+	border: 0;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+.msim-tip-circle[data-open='true'] {
+	background: var(--m3-primary);
+	color: var(--m3-on-primary);
+}
+
+.msim-tip-box {
+	padding: 5px 8px;
+	border-radius: 6px;
+	background: var(--m3-secondary-container);
+	color: var(--m3-on-secondary-container);
+	font-size: 12px;
+	line-height: 16.5px;
+}
+
+.msim-sub-opt {
+	margin-left: 8px;
+	padding-left: 14px;
+	border-left: 2px solid var(--m3-outline-variant);
+}
+
+/* StrategyCard in ScheduleListView */
+.msim-strat-card {
+	background: var(--m3-surface-low);
+	border-radius: 12px;
+	padding: 14px 16px;
+	box-shadow: var(--m3-card-shadow);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+/* ===========================
+   8. SETTINGS TAB (SettingsView.kt)
+   =========================== */
+.msim-settings-scroll {
+	flex: 1;
+	padding: 6px 16px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.msim-set-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.msim-set-sec-btn {
+	width: 100%;
+	border: 0;
+	background: transparent;
+	padding: 4px 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	color: var(--m3-on-surface);
+	font-size: 14.5px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.msim-set-card {
+	background: var(--m3-surface);
+	border-radius: 12px;
+	padding: 4px 14px;
+	display: flex;
+	flex-direction: column;
+}
+
+.msim-set-row {
+	min-height: 50px;
+	padding: 10px 0;
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	border-bottom: 0.5px solid var(--m3-outline-variant-50);
+	cursor: pointer;
+}
+.msim-set-row:last-child {
+	border-bottom: 0;
+}
+
+.msim-set-ico {
+	width: 21px;
+	height: 21px;
+	color: var(--m3-on-surface-variant);
+	flex-shrink: 0;
+}
+
+.msim-set-text {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.msim-set-title {
+	font-size: 15.5px;
+	line-height: 21px;
+	color: var(--m3-on-surface);
+}
+
+.msim-set-desc {
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--m3-on-surface-variant);
+}
+
+/* 4 Mini-Phone ThemeTiles (SettingsSegments.kt:261) */
+.msim-theme-tiles {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+	padding: 2px 0 12px;
+}
+
+.msim-theme-tile {
+	border: 0;
+	background: transparent;
+	padding: 2px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+	cursor: pointer;
+}
+
+.msim-theme-mini {
+	width: 100%;
+	aspect-ratio: 0.78;
+	border-radius: 11px;
+	border: 1.5px solid var(--m3-outline-variant);
+	overflow: hidden;
+	position: relative;
+	padding: 8px 6px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.msim-theme-tile[data-active='true'] .msim-theme-mini {
+	border: 2px solid var(--m3-primary);
+}
+
+.msim-theme-tile-lbl {
+	font-size: 11.5px;
+	color: var(--m3-on-surface);
+}
+.msim-theme-tile[data-active='true'] .msim-theme-tile-lbl {
+	color: var(--m3-primary);
+	font-weight: 600;
+}
+
+/* 10 Seed Swatches */
+.msim-seed-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 4px 0 12px;
+}
+
+.msim-seed-dot {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	border: 2px solid transparent;
+	cursor: pointer;
+	padding: 0;
+	position: relative;
+}
+.msim-seed-dot[data-active='true'] {
+	box-shadow: 0 0 0 2px var(--m3-surface), 0 0 0 4px var(--m3-primary);
+}
+
+/* ===========================
+   9. HYPEROS DESKTOP: SUPER ISLAND & DRAGGABLE PIP (island-pip.jpg)
+   =========================== */
+.msim-desktop {
+	position: absolute;
+	inset: 0;
+	background: #0b3047;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+/* Abstract dark geometric wave wallpaper matching island-pip.jpg */
+.msim-desktop-wall {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+/* Xiaomi HyperOS Super Island Capsule & Expanded Focus Card */
+.msim-island {
+	position: absolute;
+	top: 5px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 264px;
+	height: 34px;
+	border-radius: 17px;
+	background: #000000;
+	color: #ffffff;
+	z-index: 45;
+	cursor: pointer;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+	transition: width 300ms cubic-bezier(0.32, 0.72, 0, 1),
+		height 300ms cubic-bezier(0.32, 0.72, 0, 1),
+		border-radius 300ms cubic-bezier(0.32, 0.72, 0, 1),
+		top 300ms cubic-bezier(0.32, 0.72, 0, 1),
+		background-color 220ms ease,
+		box-shadow 300ms cubic-bezier(0.32, 0.72, 0, 1);
+	overflow: hidden;
+}
+
+.msim-island[data-expanded='true'] {
+	top: 8px;
+	width: 368px;
+	height: 138px;
+	border-radius: 28px;
+	background: #101114;
+	box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.msim-island-pill {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 34px;
+	padding: 0 10px 0 7px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	opacity: 1;
+	transform: scale(1);
+	transition: opacity 140ms linear,
+		transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.msim-island[data-expanded='true'] .msim-island-pill {
+	opacity: 0;
+	transform: scale(0.92);
+	pointer-events: none;
+}
+
+.msim-island-left {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+}
+
+.msim-island-av {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.msim-island-task {
+	font-size: 12.5px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.msim-island-prog {
+	font-size: 10.5px;
+	color: rgba(255, 255, 255, 0.85);
+	font-variant-numeric: tabular-nums;
+}
+
+.msim-island-cam {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 38% 38%, #1d2736 0%, #06080c 70%);
+	flex-shrink: 0;
+}
+
+.msim-island-right {
+	font-size: 10.5px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.92);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 122px;
+}
+
+.msim-island-card {
+	position: absolute;
+	inset: 0;
+	padding: 14px 16px 13px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	opacity: 0;
+	transform: scale(0.94) translateY(-6px);
+	pointer-events: none;
+	transition: opacity 220ms cubic-bezier(0.32, 0.72, 0, 1) 40ms,
+		transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.msim-island[data-expanded='true'] .msim-island-card {
+	opacity: 1;
+	transform: scale(1) translateY(0);
+	pointer-events: auto;
+}
+
+.msim-island-card-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.msim-island-bar-track {
+	width: 100%;
+	height: 6px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.18);
+	overflow: hidden;
+}
+.msim-island-bar-fill {
+	height: 100%;
+	border-radius: 3px;
+	background: #3482ff;
+	transition: width 260ms ease;
+}
+
+/* Desktop Launcher Icon */
+.msim-desk-apps {
+	margin-top: 62px;
+	padding: 0 24px;
+	z-index: 15;
+}
+
+.msim-desk-app {
+	border: 0;
+	background: transparent;
+	padding: 0;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	color: #ffffff;
+}
+
+.msim-desk-app-ico {
+	width: 56px;
+	height: 56px;
+	border-radius: 15px;
+	object-fit: cover;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+	transition: transform 140ms ease;
+}
+.msim-desk-app:hover .msim-desk-app-ico {
+	transform: scale(1.04);
+}
+
+.msim-desk-app-lbl {
+	font-size: 12px;
+	line-height: 15px;
+	color: rgba(255, 255, 255, 0.94);
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Draggable 16:9 Floating PiP Window */
+.msim-pip {
+	position: absolute;
+	width: 230px;
+	height: 129px;
+	border-radius: 14px;
+	overflow: hidden;
+	background: #000000;
+	box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.12);
+	z-index: 35;
+	cursor: grab;
+	touch-action: none;
+}
+.msim-pip:active {
+	cursor: grabbing;
+}
+
+.msim-pip img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	pointer-events: none;
+}
+
+.msim-pip-controls {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.38);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 150ms ease;
+}
+.msim-pip[data-controls='true'] .msim-pip-controls {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.msim-pip-ctrl-btn {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 0;
+	background: rgba(20, 20, 24, 0.78);
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+/* Desktop Bottom Page Dots + 4 Dock Icons */
+.msim-desk-bottom {
+	padding: 0 22px 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 22px;
+	z-index: 15;
+}
+
+.msim-desk-dots {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	color: rgba(255, 255, 255, 0.45);
+	font-size: 9px;
+}
+.msim-desk-dot {
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.32);
+}
+.msim-desk-dot.is-active {
+	width: 6.5px;
+	height: 6.5px;
+	background: #ffffff;
+}
+
+.msim-desk-dock {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 6px;
+}
+
+.msim-dock-ico {
+	width: 54px;
+	height: 54px;
+	border-radius: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* Modal Dialog & WheelTimePicker & Toast inside Phone */
+.msim-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.48);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	z-index: 60;
+}
+
+.msim-dialog {
+	width: 100%;
+	border-radius: 20px;
+	background: var(--m3-surface-high);
+	color: var(--m3-on-surface);
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.msim-wheel-grid {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 6px 0;
+}
+
+.msim-wheel-col {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+}
+
+.msim-wheel-step {
+	width: 56px;
+	height: 28px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--m3-on-surface-variant);
+	font-size: 15px;
+	cursor: pointer;
+}
+
+.msim-wheel-val {
+	width: 68px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--m3-primary-container);
+	color: var(--m3-on-primary-container);
+	font-size: 22px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.msim-toast {
+	position: absolute;
+	left: 50%;
+	bottom: 74px;
+	transform: translateX(-50%);
+	background: rgba(28, 27, 24, 0.92);
+	color: #f4f1ec;
+	padding: 7px 14px;
+	border-radius: 18px;
+	font-size: 12.5px;
+	line-height: 17px;
+	white-space: nowrap;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+	z-index: 70;
+	pointer-events: none;
+	animation: msim-toast-in 180ms ease;
+}
+@keyframes msim-toast-in {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 8px);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+}
+
+/* ===========================
+   10. MaaMotion.kt Native Transition Engine (cubic-bezier(0.32, 0.72, 0, 1))
+   =========================== */
+.msim-page-host {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	overflow: hidden;
+}
+
+.msim-page-inner {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+}
+
+.msim-panel-body-host {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	overflow: hidden;
+}
+
+.msim-panel-body-inner {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+}
+
+.msim-ghost-layer {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	pointer-events: none !important;
+	z-index: 12;
+	overflow: hidden;
+}
+
+/* Bottom Nav Icon Spring Pop */
+.msim-nav-item svg {
+	transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.msim-nav-item[data-active='true'] svg {
+	transform: scale(1.08);
+}
+
+/* Checkbox checkmark spring pop */
+.msim-checkbox svg {
+	transform: scale(0.6);
+	transition: opacity 130ms ease, transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.msim-checkbox[data-checked='true'] svg {
+	transform: scale(1);
+}
+
+/* Quick popup & Dialog & Drawer smooth entrance */
+.msim-quick-popup {
+	transform-origin: bottom right;
+	animation: msim-popup-in 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes msim-popup-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.msim-modal-backdrop {
+	animation: msim-fade-in 160ms linear;
+}
+.msim-dialog {
+	animation: msim-dialog-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes msim-dialog-in {
+	from {
+		opacity: 0;
+		transform: scale(0.93);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.msim-tip-box,
+.msim-cdk-drawer {
+	animation: msim-expand-in 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes msim-expand-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Directional Horizontal Pager (MaaMotion.pageEnter / pageExit — 280ms Emphasized) */
+.msim-enter-fwd {
+	animation: msim-slide-in-fwd 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.msim-exit-fwd {
+	animation: msim-slide-out-fwd 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.msim-enter-back {
+	animation: msim-slide-in-back 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.msim-exit-back {
+	animation: msim-slide-out-back 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes msim-slide-in-fwd {
+	from {
+		opacity: 0;
+		transform: translateX(26%);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+@keyframes msim-slide-out-fwd {
+	from {
+		opacity: 1;
+		transform: translateX(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateX(-20%);
+	}
+}
+@keyframes msim-slide-in-back {
+	from {
+		opacity: 0;
+		transform: translateX(-22%);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+@keyframes msim-slide-out-back {
+	from {
+		opacity: 1;
+		transform: translateX(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateX(24%);
+	}
+}
+
+/* Sub-route Sheet / Detail Push & Pop */
+.msim-enter-sheet {
+	animation: msim-sheet-in 250ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.msim-exit-sheet {
+	animation: msim-sheet-out 230ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes msim-sheet-in {
+	from {
+		opacity: 0;
+		transform: translateY(16px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+@keyframes msim-sheet-out {
+	from {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(14px) scale(0.985);
+	}
+}
+
+/* App <-> HyperOS Home Screen Launch & Minimize */
+.msim-enter-desktop {
+	animation: msim-to-desktop-in 300ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.msim-exit-to-desktop {
+	animation: msim-app-minimize 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.msim-enter-launch {
+	animation: msim-app-launch 300ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.msim-exit-from-desktop {
+	animation: msim-fade-out 240ms ease both;
+}
+
+@keyframes msim-to-desktop-in {
+	from {
+		opacity: 0;
+		transform: scale(1.04);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+@keyframes msim-app-minimize {
+	from {
+		opacity: 1;
+		transform: scale(1);
+		border-radius: 0;
+	}
+	to {
+		opacity: 0;
+		transform: scale(0.88);
+		border-radius: 28px;
+	}
+}
+@keyframes msim-app-launch {
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* Subtle Config Detail Switch (right pane task selection / sub-segments) */
+.msim-enter-detail {
+	animation: msim-detail-in 190ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes msim-detail-in {
+	from {
+		opacity: 0;
+		transform: translateY(5px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes msim-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes msim-fade-out {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.msim-viewport *,
+	.msim-viewport *::before,
+	.msim-viewport *::after {
+		animation-duration: 1ms !important;
+		transition-duration: 1ms !important;
+	}
+}
+
+/* ===========================
+   11. 1:1 Verbatim Jetpack Compose Panel Primitives
+   =========================== */
+.msim-p-divider {
+	width: 100%;
+	height: 1px;
+	background: var(--m3-outline-variant);
+	flex-shrink: 0;
+}
+.msim-p-divider.is-thin {
+	height: 0.5px;
+	background: var(--m3-outline-variant-50);
+}
+
+.msim-sec-title {
+	font-size: 14.5px;
+	line-height: 20px;
+	font-weight: 500;
+	color: var(--m3-on-surface);
+	margin: 0;
+}
+.msim-sec-sub {
+	font-size: 12.5px;
+	line-height: 17px;
+	color: var(--m3-on-surface-variant);
+	margin: 0;
+}
+
+.msim-title-tip-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* CheckBoxWithLabel & CheckBoxWithExpandableTip */
+.msim-cb-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.msim-cb-wrap.is-indent {
+	padding-left: 24px;
+}
+.msim-cb-wrap.is-disabled {
+	opacity: 0.45;
+}
+.msim-cb-line {
+	display: flex;
+	align-items: flex-start;
+	gap: 5px;
+}
+.msim-cb-hit {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 8px;
+	cursor: pointer;
+	min-width: 0;
+	padding: 1px 0;
+}
+.msim-cb-hit .msim-checkbox {
+	margin-top: 1.5px;
+}
+.msim-cb-wrap.is-disabled .msim-cb-hit {
+	cursor: default;
+}
+.msim-cb-col {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.msim-cb-inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px;
+	min-width: 0;
+}
+.msim-cb-lbl {
+	font-size: 14.5px;
+	line-height: 20px;
+	color: var(--m3-on-surface);
+}
+.msim-cb-sub {
+	font-size: 12.5px;
+	line-height: 17px;
+	color: var(--m3-on-surface-variant);
+}
+
+/* ExpandableTipIcon & ExpandableTipContent */
+.msim-info-btn {
+	width: 18px;
+	height: 18px;
+	margin-top: 1px;
+	border: 0;
+	padding: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--m3-on-surface-variant);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.msim-info-btn[data-open='true'] {
+	color: var(--m3-primary);
+}
+.msim-tip-surface {
+	padding: 5px 8px;
+	border-radius: 6px;
+	background: var(--m3-secondary-container);
+	color: var(--m3-on-secondary-container);
+	font-size: 12.5px;
+	line-height: 17.5px;
+	white-space: pre-line;
+}
+
+/* Banners (secondaryContainer / tertiaryContainer / errorContainer / surfaceVariant) */
+.msim-secondary-banner {
+	padding: 7px 9px;
+	border-radius: 6px;
+	background: var(--m3-secondary-container);
+	color: var(--m3-on-secondary-container);
+	font-size: 12.5px;
+	line-height: 17.5px;
+	white-space: pre-line;
+}
+.msim-variant-banner {
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: var(--m3-surface-variant);
+	color: var(--m3-on-surface);
+	font-size: 12.5px;
+	line-height: 17.5px;
+	white-space: pre-line;
+}
+.msim-variant-banner.is-muted {
+	color: var(--m3-on-surface-variant);
+}
+.msim-tertiary-banner {
+	padding: 7px 9px;
+	border-radius: 4px;
+	background: var(--m3-tertiary-container);
+	color: var(--m3-on-tertiary-container);
+	font-size: 12.5px;
+	line-height: 17.5px;
+	white-space: pre-line;
+}
+.msim-error-banner {
+	padding: 6px 8px;
+	border-radius: 4px;
+	background: var(--m3-error-container);
+	color: var(--m3-on-error-container);
+	font-size: 12.5px;
+	line-height: 17px;
+	white-space: pre-line;
+}
+:is(.msim-secondary-banner, .msim-variant-banner, .msim-tertiary-banner, .msim-error-banner):has(> *) {
+	white-space: normal;
+}
+
+/* Chip group disabled state */
+.msim-chip-group.is-disabled {
+	opacity: 0.48;
+	pointer-events: none;
+}
+.msim-chip[disabled] {
+	opacity: 0.42;
+	cursor: default;
+}
+
+/* FilterChip Box (3★ Tag 倾向 & 保留指定词条) */
+.msim-filter-box {
+	border-radius: 6px;
+	background: var(--m3-surface-variant);
+	border: 1px solid var(--m3-outline-variant);
+	padding: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+.msim-filter-flow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+.msim-filter-chip {
+	height: 27px;
+	padding: 0 9px;
+	border-radius: 7px;
+	border: 0;
+	background: var(--m3-outline-30);
+	color: var(--m3-on-surface);
+	font-size: 11px;
+	line-height: 14px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.msim-filter-chip[data-selected='true'] {
+	background: var(--m3-primary);
+	color: var(--m3-on-primary);
+}
+.msim-filter-count {
+	font-size: 11px;
+	line-height: 14px;
+	font-weight: 500;
+	color: var(--m3-primary);
+}
+
+/* OutlinedTextField & INumericField */
+.msim-tf-wrap {
+	position: relative;
+	width: 100%;
+	min-height: 46px;
+	border-radius: 8px;
+	border: 1px solid var(--m3-outline);
+	padding: 0 10px;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background: transparent;
+}
+.msim-tf-wrap.is-half {
+	width: 52%;
+}
+.msim-tf-wrap.is-disabled {
+	opacity: 0.45;
+}
+.msim-tf-wrap.is-error {
+	border-color: var(--m3-error);
+}
+.msim-tf-wrap:focus-within {
+	border-color: var(--m3-primary);
+	border-width: 1.5px;
+}
+.msim-tf-label {
+	position: absolute;
+	top: -8px;
+	left: 8px;
+	padding: 0 4px;
+	background: var(--m3-surface);
+	color: var(--m3-on-surface-variant);
+	font-size: 11px;
+	line-height: 14px;
+	pointer-events: none;
+	max-width: calc(100% - 16px);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.msim-tf-input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 14px;
+	line-height: 20px;
+	outline: none;
+	padding: 6px 0;
+}
+.msim-tf-input::placeholder {
+	color: var(--m3-on-surface-variant);
+	opacity: 0.78;
+}
+.msim-tf-icon-btn {
+	width: 26px;
+	height: 26px;
+	border: 0;
+	border-radius: 50%;
+	padding: 0;
+	background: transparent;
+	color: var(--m3-on-surface-variant);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+/* RecruitTimeSelector (09 : 00) */
+.msim-time-sel {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.msim-time-sel.is-disabled {
+	opacity: 0.48;
+	pointer-events: none;
+}
+.msim-time-box {
+	width: 56px;
+	height: 46px;
+	border-radius: 8px;
+	border: 1px solid var(--m3-outline);
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 14.5px;
+	font-weight: 500;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	outline: none;
+}
+.msim-time-box:focus {
+	border-color: var(--m3-primary);
+	border-width: 1.5px;
+}
+.msim-time-colon {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--m3-on-surface);
+}
+
+/* Radio Lists & Grids (Infrast mode / Drones / Fight series) */
+.msim-radio-col {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+.msim-radio-flow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+}
+.msim-radio-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 4px 2px 0;
+	border-radius: 6px;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface);
+	font-size: 14px;
+	line-height: 20px;
+	cursor: pointer;
+	text-align: left;
+}
+.msim-radio-item.is-series {
+	min-width: 68px;
+	gap: 4px;
+	white-space: nowrap;
+}
+.msim-radio-item.is-series .msim-radio-lbl {
+	flex: 1;
+	text-align: center;
+}
+
+/* StageBadge (primary 4dp badge) */
+.msim-primary-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 7px;
+	border-radius: 4px;
+	background: var(--m3-primary);
+	color: var(--m3-on-primary);
+	font-size: 11.5px;
+	line-height: 15px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+/* WeeklyScheduleSection */
+.msim-weekly-sec {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.msim-week-flow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding-left: 4px;
+}
+.msim-week-chip {
+	padding: 5px 10px;
+	border-radius: 6px;
+	border: 1px solid var(--m3-outline-variant);
+	background: var(--m3-surface);
+	color: var(--m3-on-surface);
+	font-size: 12.5px;
+	line-height: 16px;
+	font-weight: 500;
+	cursor: pointer;
+}
+.msim-week-chip[data-selected='true'] {
+	background: var(--m3-primary-container);
+	border-color: var(--m3-primary);
+	color: var(--m3-on-primary-container);
+	font-weight: 700;
+}
+
+/* SelectableCardButton (Toolbox MiniGame & Copilot tabs) */
+.msim-card-btn {
+	min-height: 36px;
+	padding: 5px 8px;
+	border-radius: 6px;
+	border: 1px solid var(--m3-outline-variant);
+	background: var(--m3-surface);
+	color: var(--m3-on-surface);
+	font-size: 12.5px;
+	line-height: 16px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	cursor: pointer;
+}
+.msim-card-btn[data-selected='true'] {
+	background: var(--m3-primary-container);
+	border-color: var(--m3-primary);
+	color: var(--m3-on-primary-container);
+	font-weight: 700;
+}
+
+/* RainbowFlowText (←强烈推荐看) */
+.msim-rainbow-tip {
+	border: 0;
+	padding: 1px 3px;
+	border-radius: 4px;
+	background: linear-gradient(
+		90deg,
+		#ff1744 0%,
+		#ffa500 16%,
+		#ffd700 32%,
+		#00a843 48%,
+		#1e90ff 64%,
+		#8a2be2 80%,
+		#ff00ff 92%,
+		#ff1744 100%
+	);
+	background-size: 240px 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-size: 12.5px;
+	line-height: 17px;
+	font-weight: 800;
+	cursor: pointer;
+	animation: msim-rainbow-flow 4s linear infinite;
+}
+@keyframes msim-rainbow-flow {
+	from {
+		background-position: 0 0;
+	}
+	to {
+		background-position: 240px 0;
+	}
+}
+
+/* Material3 Slider */
+.msim-slider {
+	width: 100%;
+	height: 22px;
+	accent-color: var(--m3-primary);
+	cursor: pointer;
+	margin: 0;
+}
+
+/* Infrast Facility List & Mall Priority / Blacklist Boxes */
+.msim-fac-box {
+	border-radius: 4px;
+	background: var(--m3-surface-variant);
+	border: 1px solid var(--m3-outline-variant);
+	padding: 7px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.msim-fac-card {
+	border-radius: 7px;
+	border: 1px solid var(--m3-outline-variant);
+	background: var(--m3-surface);
+	padding: 5px 8px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+.msim-fac-card[data-checked='false'] {
+	opacity: 0.62;
+}
+.msim-fac-idx {
+	width: 16px;
+	font-size: 11.5px;
+	font-weight: 500;
+	color: var(--m3-on-surface-variant);
+	text-align: center;
+}
+.msim-fac-name {
+	flex: 1;
+	font-size: 14px;
+	color: var(--m3-on-surface);
+}
+.msim-fac-drag {
+	color: var(--m3-primary);
+	display: inline-flex;
+}
+
+.msim-item-box {
+	border-radius: 4px;
+	border: 1px solid var(--m3-outline-variant);
+	padding: 6px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 185px;
+	overflow-y: auto;
+}
+.msim-item-card {
+	border-radius: 4px;
+	border: 1px solid var(--m3-outline-variant);
+	background: var(--m3-surface);
+	padding: 5px 8px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.msim-item-del {
+	width: 22px;
+	height: 22px;
+	border: 0;
+	padding: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--m3-error);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+/* Buttons (Filled / Outlined / Danger) */
+.msim-btn-row {
+	display: flex;
+	gap: 8px;
+	width: 100%;
+}
+.msim-btn-filled {
+	height: 36px;
+	padding: 0 12px;
+	border-radius: 8px;
+	border: 0;
+	background: var(--m3-primary);
+	color: var(--m3-on-primary);
+	font-size: 13.5px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	cursor: pointer;
+}
+.msim-btn-filled.is-danger {
+	background: var(--m3-error);
+	color: var(--m3-on-error);
+}
+.msim-btn-filled[disabled] {
+	opacity: 0.42;
+	cursor: default;
+}
+.msim-btn-outlined {
+	height: 36px;
+	padding: 0 12px;
+	border-radius: 8px;
+	border: 1px solid var(--m3-outline);
+	background: transparent;
+	color: var(--m3-primary);
+	font-size: 13.5px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	cursor: pointer;
+}
+.msim-btn-outlined.is-on-surface {
+	color: var(--m3-on-surface);
+}
+.msim-btn-outlined.is-primary-border {
+	border-color: var(--m3-primary);
+}
+.msim-btn-outlined.is-danger {
+	border-color: var(--m3-error-45);
+	color: var(--m3-error);
+}
+
+/* EmptyStateHint (ConfigurationPanel / Depot / OperBox) */
+.msim-empty-hint {
+	padding: 36px 14px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.msim-empty-title {
+	font-size: 19px;
+	line-height: 25px;
+	font-weight: 800;
+	color: var(--m3-on-surface);
+	margin: 0 0 2px;
+}
+.msim-empty-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--m3-on-surface-variant);
+}
+.msim-empty-row svg {
+	color: var(--m3-primary);
+	opacity: 0.65;
+	flex-shrink: 0;
+	margin-top: 2px;
+}

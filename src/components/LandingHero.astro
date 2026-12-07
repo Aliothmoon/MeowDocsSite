@@ -1,12 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import tasksLightImg from '../assets/landing/tasks-light.jpg';
-import tasksDarkImg from '../assets/landing/tasks-dark.jpg';
-import copilotLightImg from '../assets/landing/copilot-light.jpg';
-import copilotDarkImg from '../assets/landing/copilot-dark.jpg';
-import scheduleLightImg from '../assets/landing/schedule-light.jpg';
-import scheduleDarkImg from '../assets/landing/schedule-dark.jpg';
-import islandPipImg from '../assets/landing/island-pip.jpg';
+import MaaPhoneSim from './MaaPhoneSim.astro';
 
 const isEn = Astro.locals.starlightRoute.lang === 'en';
 const prefix = isEn ? '/en' : '';
@@ -20,9 +13,6 @@ const tabs = isEn
 				hint: 'Keep using other apps freely',
 				docLabel: 'Keep-Alive guide',
 				docHref: `${prefix}/faq/keepalive/`,
-				imageLight: tasksLightImg,
-				imageDark: tasksDarkImg,
-				alt: 'MaaMeow running Arknights Integrated Strategies at 60 FPS in background on Android',
 			},
 			{
 				id: 'copilot-search',
@@ -31,9 +21,6 @@ const tabs = isEn
 				hint: 'Roster matching & queued stages',
 				docLabel: 'Auto Combat docs',
 				docHref: `${prefix}/faq/copilot/`,
-				imageLight: copilotLightImg,
-				imageDark: copilotDarkImg,
-				alt: 'MaaMeow built-in copilot search screen with Arknights stages and operator icons',
 			},
 			{
 				id: 'scheduled-runs',
@@ -42,9 +29,6 @@ const tabs = isEn
 				hint: 'Fixed schedules & interval runs',
 				docLabel: 'Scheduling guide',
 				docHref: `${prefix}/faq/schedule/`,
-				imageLight: scheduleLightImg,
-				imageDark: scheduleDarkImg,
-				alt: 'MaaMeow scheduled task strategy editor with fixed times and silent launch',
 			},
 			{
 				id: 'live-updates',
@@ -53,9 +37,6 @@ const tabs = isEn
 				hint: 'Super Island, floating preview & 12 alerts',
 				docLabel: 'Notifications guide',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
-				imageLight: islandPipImg,
-				imageDark: null,
-				alt: 'MaaMeow Super Island live progress pill and 60 FPS floating preview window on Android home screen',
 			},
 		]
 	: [
@@ -66,9 +47,6 @@ const tabs = isEn
 				hint: '边挂机边用其他 App 互不干扰',
 				docLabel: '查看后台保活',
 				docHref: `${prefix}/faq/keepalive/`,
-				imageLight: tasksLightImg,
-				imageDark: tasksDarkImg,
-				alt: 'MaaMeow 在安卓手机后台 60 FPS 自动运行《明日方舟》一键长草与集成战略的实机界面',
 			},
 			{
 				id: 'copilot-search',
@@ -77,9 +55,6 @@ const tabs = isEn
 				hint: '自动匹配干员练度，支持连续多关',
 				docLabel: '查看自动战斗说明',
 				docHref: `${prefix}/faq/copilot/`,
-				imageLight: copilotLightImg,
-				imageDark: copilotDarkImg,
-				alt: 'MaaMeow 内置作业搜索页面，展示关卡、干员头像、实时运行缩略条与一键使用按钮',
 			},
 			{
 				id: 'scheduled-runs',
@@ -88,9 +63,6 @@ const tabs = isEn
 				hint: '支持固定时间与间隔循环执行',
 				docLabel: '查看定时任务说明',
 				docHref: `${prefix}/faq/schedule/`,
-				imageLight: scheduleLightImg,
-				imageDark: scheduleDarkImg,
-				alt: 'MaaMeow 定时任务新建策略界面，支持固定时间、间隔执行与强制或静默启动',
 			},
 			{
 				id: 'live-updates',
@@ -99,15 +71,12 @@ const tabs = isEn
 				hint: '支持超级岛、60 FPS 桌面小窗与 12 种推送',
 				docLabel: '查看通知与实用设置',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
-				imageLight: islandPipImg,
-				imageDark: null,
-				alt: 'MaaMeow 超级岛实时任务胶囊与 60 FPS 桌面悬浮小窗实机画面',
 			},
 		];
 
 const mirrorHref = isEn
-	? 'https://mirrorchyan.com/en/projects?rid=MAA&os=android&channel=stable&source=maameow'
-	: 'https://mirrorchyan.com/zh/projects?rid=MAA&os=android&channel=stable&source=maameow';
+	? 'https://mirrorchyan.com/en/projects?rid=MAA&os=android&channel=stable&source=maameow-web'
+	: 'https://mirrorchyan.com/zh/projects?rid=MAA&os=android&channel=stable&source=maameow-web';
 
 const copy = isEn
 	? {
@@ -223,52 +192,7 @@ const copy = isEn
 		</div>
 
 		<div class="mm-wb-stage">
-			<div class="mm-phone">
-				<div class="mm-phone-screen">
-					{
-						tabs.map((tab, idx) => (
-							<div
-								role="tabpanel"
-								id={`mm-panel-${tab.id}`}
-								aria-labelledby={`mm-tab-${tab.id}`}
-								class="mm-phone-slide"
-								data-mm-slide={idx}
-								data-active={idx === 0 ? 'true' : 'false'}
-							>
-								{tab.imageDark ? (
-									<>
-										<Image
-											class="mm-shot-light"
-											src={tab.imageLight}
-											alt={tab.alt}
-											width={640}
-											loading={idx === 0 ? 'eager' : 'lazy'}
-											decoding="async"
-										/>
-										<Image
-											class="mm-shot-dark"
-											src={tab.imageDark}
-											alt={tab.alt}
-											width={640}
-											loading={idx === 0 ? 'eager' : 'lazy'}
-											decoding="async"
-										/>
-									</>
-								) : (
-									<Image
-										class="mm-shot-both"
-										src={tab.imageLight}
-										alt={tab.alt}
-										width={640}
-										loading={idx === 0 ? 'eager' : 'lazy'}
-										decoding="async"
-									/>
-								)}
-							</div>
-						))
-					}
-				</div>
-			</div>
+			<MaaPhoneSim locale={isEn ? 'en' : 'zh'} preset="tasks" id="mm-hero-sim" />
 		</div>
 	</div>
 </section>
@@ -284,9 +208,13 @@ const copy = isEn
 	syncHeader();
 	window.addEventListener('scroll', syncHeader, { passive: true });
 
+	import { setMaaPhonePreset, type SimPreset } from '../scripts/maaPhoneSim';
+
+	const PRESET_MAP: SimPreset[] = ['tasks', 'copilot-search', 'schedule-edit', 'desktop'];
+
 	document.querySelectorAll<HTMLElement>('[data-mm-workbench]').forEach((root) => {
 		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mm-tab]'));
-		const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-mm-slide]'));
+		const simScreen = root.querySelector<HTMLElement>('[data-maa-sim-screen]');
 		const hintOut = root.querySelector<HTMLElement>('[data-mm-hint-out]');
 		const docOut = root.querySelector<HTMLAnchorElement>('[data-mm-doc-out]');
 		const docText = root.querySelector<HTMLElement>('[data-mm-doc-text]');
@@ -294,7 +222,7 @@ const copy = isEn
 		const activate = (index: number) => {
 			const safe = ((index % tabs.length) + tabs.length) % tabs.length;
 			tabs.forEach((btn, i) => btn.setAttribute('aria-selected', String(i === safe)));
-			slides.forEach((el, i) => el.setAttribute('data-active', String(i === safe)));
+			setMaaPhonePreset(simScreen, PRESET_MAP[safe] || 'tasks');
 			const active = tabs[safe];
 			if (hintOut && active.dataset.mmHint) hintOut.textContent = active.dataset.mmHint;
 			if (docOut && active.dataset.mmDocHref) docOut.href = active.dataset.mmDocHref;

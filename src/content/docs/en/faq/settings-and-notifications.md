@@ -1,6 +1,6 @@
 ---
-title: Notifications, HyperOS Island, Backup & Custom Packages
-description: Set up 12 notification channels, Live Updates & HyperOS Island styles, config backup/restore, custom game packages, custom Shizuku apps, and PiP in MaaMeow.
+title: Notifications, HyperOS Island, Backup & Settings
+description: Set up 12 notification channels, Live Updates & HyperOS Island styles, config backup/restore, custom Shizuku apps, and PiP in MaaMeow.
 sidebar:
   label: Notifications & Settings
   order: 10
@@ -8,7 +8,7 @@ sidebar:
 
 The **Settings** tab at the bottom covers notification channels, configuration backup, runtime tweaks, and customization (use the **Search settings** bar at the top to jump straight to any option).
 
-![Settings: custom game package name, Data Management export/import, and Notifications](../../../../assets/faq/settings-task-data.jpg)
+![Settings: Data Management export/import and Notifications](../../../../assets/faq/settings-task-data.jpg)
 
 ## Live notifications & external push channels
 
@@ -44,12 +44,6 @@ For security, [recorded lock-screen unlock gestures](/en/faq/schedule/#waking-fr
 :::
 
 ## Useful advanced settings
-
-### Custom game client package name
-
-Path: **Settings → Task Settings → Custom game client package name**.
-
-If you play a channel-store build, a repackaged client, or a cloned/dual-app copy and **Startup** reports that the game is not installed, bind the exact installed package name for your server here (stop any running task first; one tap restores the default package name).
 
 ### Custom Shizuku app & Home shortcut
 

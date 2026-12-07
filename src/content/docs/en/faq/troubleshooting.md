@@ -124,7 +124,7 @@ Usually a startup-order issue — see [Startup order](/en/faq/copilot/#startup-o
 <details class="faq">
 <summary>Pre-launch validation errors (game not installed / weekly schedule / client mismatch)</summary>
 
-- **"Game package not found for selected client type"**: double-check the server under **Startup**; for channel builds or cloned dual-apps, bind the actual package under **Settings → Task Settings → Custom game client package name** (see [Notifications, Backup & Settings](/en/faq/settings-and-notifications/#custom-game-client-package-name)).
+- **"Game package not found for selected client type"**: double-check that the server selected under **Startup** (Official CN, Bilibili, YoStar EN/JP/KR, or TW) matches the Arknights client installed on your device.
 - **"No executable tasks (may be filtered by weekly schedule)"**: all enabled tasks are excluded for today under Weekly Schedule (resets at `04:00` server time).
 - **"Multiple conflicting client types in task chain"**: ensure every Startup / switching task in the profile targets the same server.
 - **"Eye comfort / Night Light is enabled"**: color filters reduce recognition accuracy; turn them off before running.

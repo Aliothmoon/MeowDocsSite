@@ -96,7 +96,7 @@ MaaMeow 通过 Shizuku（或 Root）获得运行所需的系统权限。Shizuku 
 <details class="faq">
 <summary>没有弹出配对码输入框</summary>
 
-- **小米澎湃 OS 3**：可能不弹输入框，需要下拉通知栏长按 Shizuku 通知来输入配对码。
+- **小米 HyperOS 3**：可能不弹输入框，需要下拉通知栏长按 Shizuku 通知来输入配对码。
 - **ColorOS / realme UI**：既没有弹窗，通知栏里也没有通知，大概率是 Shizuku 被系统后台限制了。把 Shizuku 挂成小窗，回到 Shizuku 首页重新点「配对」，就会弹出配对框。
 - **其他设备**：同样可以试试把 Shizuku 挂成小窗后重新点「配对」。
 
