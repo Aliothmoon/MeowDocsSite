@@ -1,4 +1,5 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import { getLandingFaqs } from './data/landingFaq';
 
 type SidebarEntry = App.Locals['starlightRoute']['sidebar'][number];
 
@@ -75,7 +76,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 		{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: ogImageAlt } },
 	);
 
-	// 注入轻量、合规的 JSON-LD 结构化数据（首页 WebSite + SoftwareApplication；内页 BreadcrumbList + TechArticle）
+	// 注入轻量、合规的 JSON-LD 结构化数据（首页 WebSite + SoftwareApplication + FAQPage；内页 BreadcrumbList + TechArticle）
 	const publisher = {
 		'@type': 'Organization',
 		name: 'MaaMeow',
@@ -111,6 +112,19 @@ export const onRequest = defineRouteMiddleware((context) => {
 						price: '0',
 						priceCurrency: 'USD',
 					},
+				},
+				{
+					'@type': 'FAQPage',
+					inLanguage: lang,
+					url: canonicalUrl,
+					mainEntity: getLandingFaqs(isEn).map((item) => ({
+						'@type': 'Question',
+						name: item.q,
+						acceptedAnswer: {
+							'@type': 'Answer',
+							text: item.a,
+						},
+					})),
 				},
 			]
 		: [

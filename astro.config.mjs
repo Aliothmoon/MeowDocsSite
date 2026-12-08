@@ -34,6 +34,9 @@ export default defineConfig({
 					description:
 						'MaaMeow (MAA 手机版 / MAA on Android / 安卓牛) official documentation: Shizuku wireless debugging setup, vendor ROM background keep-alive across 9 brands, Arknights auto farming, Integrated Strategies, Reclamation Algorithm, and troubleshooting.',
 					promote: ['index', 'faq/getting-started', 'faq/setup', 'faq/keepalive', 'faq/troubleshooting'],
+					customSelectors: {
+						all: ['[data-llms-ignore]', '.mm-setup-visual', '.mm-phone-unit', '.mm-step-num'],
+					},
 					customSets: [
 						{
 							label: 'Setup and Keep-Alive',
