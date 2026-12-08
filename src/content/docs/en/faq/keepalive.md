@@ -36,7 +36,7 @@ Click a brand to jump straight to its full instructions:
 | [Xiaomi / Redmi / POCO / BlackShark (HyperOS / MIUI)](#xiaomi) | **Security → Game Turbo** → remove Arknights | **Battery saver → No restrictions** + Autostart; **Clear cache when device is locked → Never** | Lock card in Recents; optionally disable Memory extension |
 | [OPPO / OnePlus / realme (ColorOS / realme UI)](#oppo) | **Games / Game Space → Game management** → remove Arknights | **Battery usage** → Allow background activity + Auto-launch; disable App quick freeze & Sleep standby optimization | Pull down to lock in Recents |
 | [Honor (MagicOS)](#honor) | **Settings → Apps → Game Manager → Game Space** → remove Arknights | **App launch** → Manual (enable all 3 toggles); disable Battery optimization; stay connected while sleeping | Lock in Recents; plug in or enable Accessibility for long runs |
-| [Huawei (HarmonyOS / EMUI)](#huawei) | **Settings → Apps & services → AppAssistant → Game Space** → remove Arknights | **App launch** → Manual (enable all 3 toggles); disable Battery optimization; stay connected while sleeping | Lock in Recents; plug in or enable Accessibility for long runs |
+| [Huawei (HarmonyOS 4 / EMUI)](#huawei) | **Settings → Apps & services → AppAssistant → Game Space** → remove Arknights | **App launch** → Manual (enable all 3 toggles); disable Battery optimization; stay connected while sleeping | Lock in Recents; plug in or enable Accessibility for long runs |
 | [Samsung (One UI)](#samsung) | Usually no need to disable Game Booster (watch for window drift) | **Battery → Unrestricted**; remove from Sleeping / Deep sleeping apps; CN ROMs: Smart Manager → Auto-run apps | Select **Keep open** in Recents |
 | [Meizu (Flyme / Flyme AIOS)](#meizu) | **Settings → Game Mode → Game list** → remove Arknights | **Background management** → Allow background running; disable power-saving freeze; enable Autostart | Lock card in Recents |
 | [Lenovo / Legion (ZUI / ZUXOS)](#lenovo) | **Game Assistant** → remove Arknights from library | **Battery → Unrestricted**; enable Autostart / Associated startup; disable background freeze & lock-screen cleanup | Pull down to lock in Recents |
@@ -197,9 +197,9 @@ Applies to Honor devices (MagicOS 8 / 9 / 10).
 
 <span id="huawei" class="rom-anchor"></span>
 
-### Huawei (HarmonyOS / EMUI)
+### Huawei (HarmonyOS 4 / EMUI)
 
-Applies to Huawei Android-based HarmonyOS 4 / EMUI (HarmonyOS NEXT is not supported).
+Applies to Huawei HarmonyOS 4 and earlier / EMUI (HarmonyOS 5 / 6 / 7 are not supported).
 
 #### 1. For Arknights (prevent virtual-display kills)
 

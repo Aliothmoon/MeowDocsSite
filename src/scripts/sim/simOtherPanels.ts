@@ -6,11 +6,13 @@
 
 import { COPILOT_ITEMS, THEME_SEEDS, type CopilotItemSpec } from '../maaPhoneData';
 import { SIM_ICONS } from './simIcons';
+import { HANGOVER_PATH_DATA, HANGOVER_VIEWBOX } from './simPallasPath';
 import {
 	escapeHtml,
 	renderCheckbox,
 	renderCheckRow,
 	renderDivider,
+	renderM3Slider,
 	renderOutlinedField,
 	renderRadio,
 	renderRecruitTimeSelector,
@@ -18,6 +20,7 @@ import {
 	renderSwitch,
 	renderTipContent,
 	renderTipIcon,
+	updateM3SliderVisual,
 } from './simPrimitives';
 import type { SimHost, SimLocale } from './simTypes';
 
@@ -1093,18 +1096,7 @@ function renderStatusCircleSvg(kind: 'running' | 'done' | 'failed', size = 18): 
 }
 
 function renderPallasSilhouetteSvg(): string {
-	return `<svg width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-		<path d="M19 25C13.5 21 10 14.5 12.5 8.5C14.8 13.5 18.5 17 23.5 19.2" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-		<path d="M45 25C50.5 21 54 14.5 51.5 8.5C49.2 13.5 45.5 17 40.5 19.2" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-		<circle cx="32" cy="27" r="10.5" fill="currentColor" fill-opacity="0.86"/>
-		<path d="M22 22.5C25 19.5 28.5 18.5 32 18.5C35.5 18.5 39 19.5 42 22.5" stroke="var(--m3-primary)" stroke-width="2.2" stroke-linecap="round"/>
-		<circle cx="25" cy="20.5" r="1.6" fill="var(--m3-primary)"/>
-		<circle cx="32" cy="19.2" r="1.7" fill="var(--m3-primary)"/>
-		<circle cx="39" cy="20.5" r="1.6" fill="var(--m3-primary)"/>
-		<path d="M17.5 52C19 42.8 24.6 38.5 32 38.5C39.4 38.5 45 42.8 46.5 52" fill="currentColor" fill-opacity="0.86"/>
-		<path d="M18 33C15.5 38 15 44 16.5 49.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
-		<path d="M46 33C48.5 38 49 44 47.5 49.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
-	</svg>`;
+	return `<svg viewBox="${HANGOVER_VIEWBOX}" style="width:100%;height:100%;display:block;" fill="currentColor" aria-hidden="true"><path d="${HANGOVER_PATH_DATA}"/></svg>`;
 }
 
 function nowTimeStr(): string {
@@ -1290,7 +1282,7 @@ function renderMiniGameSubTab(state: OtherPanelsState, host: SimHost): string {
 	}
 
 	return `
-		<div class="msim-scroll msim-enter-detail" data-scroll-key="tb-minigame" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:2px 0 6px;">
+		<div class="msim-scroll" data-scroll-key="tb-minigame" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:2px 0 6px;">
 			${topTipHtml}
 			<div style="display:flex;flex-direction:column;gap:6px;">
 				<span style="font-size:12px;line-height:16px;font-weight:600;color:var(--m3-on-surface-variant);">
@@ -1667,7 +1659,7 @@ function renderRecruitCalcSubTab(state: OtherPanelsState, host: SimHost): string
 		`;
 
 	return `
-		<div class="msim-scroll msim-enter-detail" data-scroll-key="tb-recruit" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:2px 0 6px;">
+		<div class="msim-scroll" data-scroll-key="tb-recruit" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:2px 0 6px;">
 			<div style="min-height:46px;display:flex;align-items:center;justify-content:space-between;">
 				<span style="font-size:15px;font-weight:500;color:var(--m3-on-surface);">
 					${isEn ? 'Auto-set recruit time' : '自动设置招募时间'}
@@ -1742,7 +1734,7 @@ function renderDepotSubTab(state: OtherPanelsState, host: SimHost): string {
 	const isEn = host.locale === 'en';
 	if (!state.depot.synced) {
 		return `
-			<div class="msim-empty-hint msim-enter-detail" style="flex:1;">
+			<div class="msim-empty-hint" style="flex:1;">
 				<h4 class="msim-empty-title">${isEn ? 'Depot' : '仓库识别'}</h4>
 				<div class="msim-empty-row">
 					${SIM_ICONS.info}
@@ -1765,7 +1757,7 @@ function renderDepotSubTab(state: OtherPanelsState, host: SimHost): string {
 	];
 
 	return `
-		<div class="msim-scroll msim-enter-detail" data-scroll-key="tb-depot" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:4px 0;">
+		<div class="msim-scroll" data-scroll-key="tb-depot" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:4px 0;">
 			<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--m3-on-surface-variant);">
 				<span>${isEn ? `${DEPOT_MATERIALS.length} item types` : `共 ${DEPOT_MATERIALS.length} 种物品`}</span>
 				<span style="display:inline-flex;align-items:center;gap:4px;">
@@ -1820,7 +1812,7 @@ function renderOperBoxSubTab(state: OtherPanelsState, host: SimHost): string {
 	const ob = state.operBox;
 	if (!ob.synced) {
 		return `
-			<div class="msim-empty-hint msim-enter-detail" style="flex:1;">
+			<div class="msim-empty-hint" style="flex:1;">
 				<h4 class="msim-empty-title">${isEn ? 'Operator Recognition' : '干员识别'}</h4>
 				<div class="msim-empty-row">
 					${SIM_ICONS.info}
@@ -1857,7 +1849,7 @@ function renderOperBoxSubTab(state: OtherPanelsState, host: SimHost): string {
 	];
 
 	return `
-		<div class="msim-scroll msim-enter-detail" data-scroll-key="tb-operbox" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:4px 0;">
+		<div class="msim-scroll" data-scroll-key="tb-operbox" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:4px 0;">
 			<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">
 				<div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
 					<div style="display:flex;align-items:center;gap:14px;">
@@ -1940,7 +1932,7 @@ function renderOperBoxSubTab(state: OtherPanelsState, host: SimHost): string {
 						return `
 							<button type="button" data-act="op-ob-select" data-val="${op.id}" style="border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0;">
 								<div style="position:relative;width:100%;aspect-ratio:1;border-radius:6px;background:${bg};overflow:hidden;display:flex;align-items:center;justify-content:center;">
-									<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(isEn ? op.en : op.zh)}" style="width:82%;height:82%;border-radius:5px;object-fit:cover;${op.owned ? '' : 'filter:grayscale(1) opacity(0.68);'}" />
+									<img decoding="sync" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(isEn ? op.en : op.zh)}" style="width:82%;height:82%;border-radius:5px;object-fit:cover;${op.owned ? '' : 'filter:grayscale(1) opacity(0.68);'}" />
 									<span style="position:absolute;top:2px;left:2px;padding:1px 3px;border-radius:3px;background:rgba(24,24,24,0.72);color:#fff;font-size:8px;line-height:10px;font-weight:700;">${escapeHtml(isEn ? op.roleEn.slice(0, 3).toUpperCase() : op.roleZh.slice(0, 1))}</span>
 									<span style="position:absolute;top:2px;right:3px;color:#fff;font-size:7.5px;line-height:10px;text-shadow:0 1px 2px rgba(0,0,0,0.85);">${'★'.repeat(op.rarity)}</span>
 									${
@@ -1974,7 +1966,7 @@ function renderGachaSubTab(state: OtherPanelsState, host: SimHost): string {
 
 	if (!g.disclaimerAccepted) {
 		return `
-			<div class="msim-scroll msim-enter-detail" data-scroll-key="tb-gacha-warn" style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 6px;text-align:center;">
+			<div class="msim-scroll" data-scroll-key="tb-gacha-warn" style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 6px;text-align:center;">
 				<div style="width:100%;text-align:left;font-size:15px;font-weight:600;color:var(--m3-on-surface);margin-bottom:2px;">
 					${isEn ? 'Gacha' : '牛牛抽卡'}
 				</div>
@@ -2003,7 +1995,7 @@ function renderGachaSubTab(state: OtherPanelsState, host: SimHost): string {
 		g.quoteIdx >= 0 && g.quoteIdx < GACHA_RUNNING_TIPS.length ? GACHA_RUNNING_TIPS[g.quoteIdx] : GACHA_INIT_TIP;
 
 	return `
-		<div class="msim-scroll msim-enter-detail" data-scroll-key="tb-gacha" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:6px 2px;">
+		<div class="msim-scroll" data-scroll-key="tb-gacha" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:6px 2px;">
 			<div style="display:flex;align-items:center;justify-content:space-between;">
 				<span style="font-size:15px;font-weight:600;color:var(--m3-on-surface);">${isEn ? 'Gacha' : '牛牛抽卡'}</span>
 				${
@@ -2230,7 +2222,7 @@ export function renderCopilotResultsListOnly(state: OtherPanelsState, host: SimH
 			const avatars = item.opers
 				.map(
 					(idx) =>
-						`<img class="msim-oper-av" src="${escapeHtml(host.assets.opers[idx - 1] || host.assets.appIcon)}" alt="Operator" />`,
+						`<img decoding="sync" class="msim-oper-av" src="${escapeHtml(host.assets.opers[idx - 1] || host.assets.appIcon)}" alt="Operator" />`,
 				)
 				.join('');
 			const group = item.groupZh
@@ -2399,7 +2391,7 @@ export function renderAutoBattlePanel(
 							${loadedSpec.opers
 								.map(
 									(idx) =>
-										`<img class="msim-oper-av" src="${escapeHtml(host.assets.opers[idx - 1] || host.assets.appIcon)}" alt="Operator" />`,
+										`<img decoding="sync" class="msim-oper-av" src="${escapeHtml(host.assets.opers[idx - 1] || host.assets.appIcon)}" alt="Operator" />`,
 								)
 								.join('')}
 							${
@@ -2534,7 +2526,7 @@ export function renderAutoBattlePanel(
 												(uo) => `
 												<div style="border-radius:6px;background:var(--m3-surface-variant);padding:5px 6px;display:flex;align-items:center;gap:5px;">
 													<span style="color:var(--m3-on-surface-variant);display:inline-flex;">${SIM_ICONS.dragIndicator}</span>
-													<img src="${escapeHtml(host.assets.opers[uo.operAssetIdx] || host.assets.appIcon)}" alt="" style="width:26px;height:26px;border-radius:4px;object-fit:cover;flex-shrink:0;" />
+													<img decoding="sync" src="${escapeHtml(host.assets.opers[uo.operAssetIdx] || host.assets.appIcon)}" alt="" style="width:26px;height:26px;border-radius:4px;object-fit:cover;flex-shrink:0;" />
 													<span style="font-size:12.5px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(isEn ? uo.nameEn : uo.nameZh)}</span>
 													<div style="display:flex;gap:3px;">
 														${([0, 1, 2, 3] as const)
@@ -2665,7 +2657,7 @@ export function renderAutoBattlePanel(
 		: '';
 
 	return `
-		<div class="msim-scroll msim-enter-detail" data-scroll-key="autobattle" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:2px 0 6px;">
+		<div class="msim-scroll" data-scroll-key="autobattle" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:2px 0 6px;">
 			<button
 				type="button"
 				data-act="op-ab-toggle-tabs"
@@ -2892,19 +2884,26 @@ export function renderLogPanel(state: OtherPanelsState, host: SimHost): string {
 	const headerHtml = `
 		<div style="height:36px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;margin-bottom:2px;">
 			<div style="display:flex;align-items:center;gap:8px;">
-				<span style="color:var(--m3-primary);display:inline-flex;">${SIM_ICONS.list}</span>
-				<strong style="font-size:16px;font-weight:700;color:var(--m3-on-surface);">${isEn ? 'Execution Logs' : '运行日志'}</strong>
+				<span style="color:var(--m3-primary);display:inline-flex;line-height:0;">${SIM_ICONS.list}</span>
+				<strong style="font-size:16px;font-weight:700;color:var(--m3-on-surface);">${isEn ? 'Task Logs' : '任务日志'}</strong>
 			</div>
-			<div style="display:flex;align-items:center;gap:2px;">
-				<button type="button" class="msim-filter-chip" style="height:26px;padding:0 8px;" data-selected="${lg.filterWarnOnly}" data-act="op-log-filter">
-					${isEn ? 'Alerts' : '仅异常'}
-				</button>
-				<button type="button" class="msim-icon-btn" style="width:32px;height:32px;color:var(--m3-on-surface-variant);" data-act="op-log-copy" title="${isEn ? 'Copy logs' : '复制日志'}">
-					${SIM_ICONS.copy}
-				</button>
-				<button type="button" class="msim-icon-btn" style="width:32px;height:32px;color:var(--m3-on-surface-variant);" data-act="op-log-clear" title="${isEn ? 'Clear logs' : '清空日志'}">
-					${SIM_ICONS.deleteSweep}
-				</button>
+			<div style="display:flex;align-items:center;gap:0;">
+				<button
+					type="button"
+					class="msim-icon-btn"
+					style="color:var(--m3-on-surface-variant);"
+					data-act="op-log-export"
+					data-sim-tip="${isEn ? 'Export Log Archive' : '导出日志压缩包'}"
+					aria-label="${isEn ? 'Export Log Archive' : '导出日志压缩包'}"
+				>${SIM_ICONS.folderZipRounded}</button>
+				<button
+					type="button"
+					class="msim-icon-btn is-tip-end"
+					style="color:var(--m3-on-surface-variant);"
+					data-act="op-log-clear"
+					data-sim-tip="${isEn ? 'Clear' : '清除'}"
+					aria-label="${isEn ? 'Clear' : '清除'}"
+				>${SIM_ICONS.deleteRounded}</button>
 			</div>
 		</div>
 	`;
@@ -3174,7 +3173,7 @@ function renderCollapsibleSettingsSection(
 			${
 				collapsed
 					? ''
-					: `<div class="msim-set-card msim-enter-detail">${innerCardHtml}</div>`
+					: `<div class="msim-set-card">${innerCardHtml}</div>`
 			}
 		</div>
 	`;
@@ -3300,7 +3299,7 @@ function renderSettingsBodySectionsOnly(state: OtherPanelsState, host: SimHost):
 		}
 
 		return `
-			<div class="msim-set-card msim-enter-detail">
+			<div class="msim-set-card">
 				${matches
 					.map((m) =>
 						renderSettingClickRow({
@@ -3492,21 +3491,28 @@ function renderSettingsBodySectionsOnly(state: OtherPanelsState, host: SimHost):
 						? `<div style="padding-left:34px;font-size:12.5px;color:var(--m3-on-surface-variant);">${isEn ? 'Adjust global UI scale across MaaMeow screens' : '调整应用内文字与控件的全局显示比例'}</div>`
 						: ''
 				}
-				<div style="display:flex;flex-direction:column;gap:3px;">
-					<input type="range" class="msim-slider" min="80" max="110" step="1" value="${st.pageScale}" data-field-id="page-scale" data-input-act="opi-page-scale" />
-					<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--m3-on-surface-variant);">
-						<span>80</span><span>90</span><span>100</span><span>110</span>
-					</div>
-				</div>
 				${
 					st.pageScaleManual
 						? `<div>
-							<button type="button" class="msim-btn-outlined" style="height:30px;font-size:12px;" data-act="op-set-scale-auto">
-								${isEn ? 'Use auto (recommended)' : '使用自动（推荐）'}
+							<button type="button" class="msim-btn-outlined" style="width:100%;height:32px;font-size:13px;" data-act="op-set-scale-auto">
+								${isEn ? 'Use recommended' : '使用推荐'}
 							</button>
 						</div>`
 						: ''
 				}
+				<div style="display:flex;flex-direction:column;gap:2px;">
+					${renderM3Slider({
+						fieldId: 'page-scale',
+						inputAct: 'opi-page-scale',
+						min: 80,
+						max: 110,
+						step: 1,
+						value: st.pageScale,
+					})}
+					<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--m3-on-surface-variant);opacity:0.75;">
+						<span>80</span><span>90</span><span>100</span><span>110</span>
+					</div>
+				</div>
 				<div style="border-radius:12px;background:color-mix(in srgb, var(--m3-surface-variant) 52%, transparent);padding:12px 14px;">
 					<span data-op-scale-preview style="font-size:${previewFontSize}px;line-height:1.45;color:var(--m3-on-surface);">
 						${isEn ? "Who are you? Please support Pallas! ('- ' )" : "你是谁？请支持牛牛！('- ' )"}
@@ -3806,15 +3812,23 @@ function renderSettingsBodySectionsOnly(state: OtherPanelsState, host: SimHost):
 		isEn ? 'Achievements' : '成就',
 		Boolean(st.collapsedSections['s10']),
 		`
-			<div style="padding:14px 0 8px;display:flex;justify-content:center;border-bottom:0.5px solid var(--m3-outline-variant-50);">
+			<div style="padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:8px;border-bottom:0.5px solid var(--m3-outline-variant-50);">
 				<button
 					type="button"
 					data-act="op-set-pallas-medal"
-					title="${isEn ? 'Pallas Medal' : '牛牛徽章'}"
-					style="width:96px;height:96px;border-radius:50%;background:color-mix(in srgb, var(--m3-surface-variant) 50%, transparent);border:1.5px solid ${goldenRim ? '#FFD700' : 'var(--m3-on-surface-variant)'};color:${goldenRim ? '#FFD700' : 'var(--m3-on-surface-variant)'};display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;"
+					title="${isEn ? 'Tap Pallas Medal' : '点击牛牛勋章'}"
+					style="width:128px;height:128px;border-radius:50%;background:color-mix(in srgb, var(--m3-surface-variant) 45%, transparent);border:1.5px solid ${goldenRim ? '#FFD700' : 'var(--m3-on-surface-variant)'};color:${goldenRim ? '#FFD700' : 'var(--m3-on-surface-variant)'};display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px;overflow:hidden;transition:border-color 180ms ease,color 180ms ease;"
 				>
 					${renderPallasSilhouetteSvg()}
 				</button>
+				${
+					goldenRim
+						? `<div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+							<button type="button" class="msim-start-btn is-idle" style="flex:none;height:32px;padding:0 12px;font-size:12.5px;" data-act="op-ach-unlock-all">${isEn ? 'Unlock All Achievements' : '一键获得所有成就'}</button>
+							<button type="button" class="msim-btn-outlined" style="height:32px;padding:0 12px;font-size:12.5px;" data-act="op-ach-clear-all">${isEn ? 'Delete All Achievement Records' : '删除所有成就记录'}</button>
+						</div>`
+						: ''
+				}
 			</div>
 			${renderSettingClickRow({
 				icon: SIM_ICONS.trophy,
@@ -3840,7 +3854,7 @@ function renderSettingsBodySectionsOnly(state: OtherPanelsState, host: SimHost):
 		`
 			<div style="padding:14px 0;display:flex;align-items:center;gap:16px;border-bottom:0.5px solid var(--m3-outline-variant-50);">
 				<div style="width:56px;height:56px;border-radius:16px;background:#BEAAA0;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-					<img src="${escapeHtml(host.assets.appIcon)}" alt="MaaMeow" style="width:100%;height:100%;object-fit:cover;" />
+					<img decoding="sync" src="${escapeHtml(host.assets.appIcon)}" alt="MaaMeow" style="width:100%;height:100%;object-fit:cover;" />
 				</div>
 				<div style="display:flex;flex-direction:column;gap:6px;">
 					<strong style="font-size:17px;line-height:22px;font-weight:600;color:var(--m3-on-surface);">MaaMeow</strong>
@@ -3883,14 +3897,14 @@ function renderSettingsBodySectionsOnly(state: OtherPanelsState, host: SimHost):
 				act: 'op-set-toast-onboard',
 				trailing: 'chevron',
 			})}
-			<button
-				type="button"
-				data-act="op-about-star"
-				style="width:100%;border:0;background:transparent;padding:12px 0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;color:var(--m3-on-surface);cursor:pointer;"
+			<a
+				href="https://github.com/Aliothmoon/MAA-Meow"
+				target="_blank"
+				rel="noopener noreferrer"
+				style="width:100%;padding:12px 0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;color:var(--m3-on-surface);text-decoration:none;cursor:pointer;"
 			>
-				<span style="color:#f5b400;display:inline-flex;">${SIM_ICONS.star}</span>
-				<span>${isEn ? 'Star us if you like it' : '喜欢就给个 Star 吧'}</span>
-			</button>
+				<span>${isEn ? '⭐ Star us if you like it' : '⭐ 喜欢就给个 Star 吧'}</span>
+			</a>
 		`,
 	);
 
@@ -3907,12 +3921,25 @@ function renderSettingsSubPage(state: OtherPanelsState, host: SimHost): string {
 		const seedIdx = host.getSeedIdx();
 		const curMode = host.getThemeMode();
 		const isDarkPreview = curMode === 'dark' || curMode === 'pure';
+		const hsv = host.getCustomSeedHsv();
+		const subtitleText =
+			src === 'custom'
+				? hsv.hex.toUpperCase()
+				: src === 'system'
+					? isEn
+						? 'System'
+						: '系统取色'
+					: isEn
+						? 'Built-in'
+						: '内置';
 
 		const sources: Array<{ id: 'builtin' | 'system' | 'custom'; zh: string; en: string; color: string }> = [
 			{ id: 'builtin', zh: '内置', en: 'Built-in', color: '#2B6BCA' },
 			{ id: 'system', zh: '系统取色', en: 'System', color: '#3F8FC0' },
-			{ id: 'custom', zh: '自定义', en: 'Custom', color: THEME_SEEDS[seedIdx]?.seed || '#2B6BCA' },
+			{ id: 'custom', zh: '自定义', en: 'Custom', color: hsv.hex },
 		];
+
+		const briRatio = Math.max(0, Math.min(1, (hsv.v - 0.18) / 0.82));
 
 		return `
 			<div class="msim-topbar">
@@ -3921,37 +3948,64 @@ function renderSettingsSubPage(state: OtherPanelsState, host: SimHost): string {
 					<h3 class="msim-topbar-title">${isEn ? 'Theme color' : '主题色'}</h3>
 				</div>
 			</div>
-			<div class="msim-settings-scroll msim-scroll msim-enter-sheet" data-scroll-key="set-themecolor">
-				<div class="msim-set-card" style="padding:14px;gap:10px;">
-					<div style="display:flex;align-items:center;justify-content:space-between;">
-						<strong style="font-size:14.5px;">${isEn ? 'Live Preview' : '实时预览'}</strong>
+			<div class="msim-settings-scroll msim-scroll" data-scroll-key="set-themecolor">
+				<div style="border-radius:12px;background:var(--m3-bg);border:1px solid var(--m3-outline-variant);padding:12px;display:flex;flex-direction:column;gap:10px;">
+					<div style="display:flex;align-items:center;gap:8px;">
+						<span style="width:8px;height:8px;border-radius:50%;background:var(--m3-primary);"></span>
+						<strong style="font-size:13px;font-weight:600;color:var(--m3-on-bg);">MaaMeow</strong>
+						<span data-tc-hex-out style="font-size:11.5px;color:var(--m3-on-surface-variant);${src === 'custom' ? 'font-family:ui-monospace,Consolas,monospace;' : ''}">${escapeHtml(subtitleText)}</span>
+						<span style="flex:1;"></span>
 						<button
 							type="button"
 							data-act="op-tc-toggle-preview-mode"
 							style="width:28px;height:28px;border-radius:50%;border:0;background:var(--m3-surface-high);color:var(--m3-on-surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"
 						>${isDarkPreview ? SIM_ICONS.lightMode : SIM_ICONS.darkMode}</button>
 					</div>
-					<div style="border-radius:10px;background:var(--m3-bg);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-						<span class="msim-primary-badge">${isEn ? 'Primary Accent' : '主色调胶囊'}</span>
-						<span style="padding:4px 10px;border-radius:8px;background:var(--m3-primary-container);color:var(--m3-on-primary-container);font-size:12px;font-weight:600;">MaaMeow</span>
+					<div style="border-radius:10px;background:var(--m3-surface);padding:9px 10px;display:flex;align-items:center;gap:10px;">
+						<span style="width:28px;height:28px;border-radius:8px;background:var(--m3-primary-container);color:var(--m3-on-primary-container);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${SIM_ICONS.colorLens.replace('width="21" height="21"', 'width="16" height="16"')}</span>
+						<div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+							<span style="width:55%;height:6px;border-radius:3px;background:var(--m3-on-surface);opacity:0.85;"></span>
+							<span style="width:82%;height:4.5px;border-radius:2.5px;background:var(--m3-on-surface-variant);opacity:0.5;"></span>
+						</div>
+						<span style="width:34px;height:20px;border-radius:10px;background:var(--m3-primary);padding:3px;display:inline-flex;justify-content:flex-end;align-items:center;">
+							<span style="width:14px;height:14px;border-radius:50%;background:var(--m3-on-primary);"></span>
+						</span>
+					</div>
+					<div style="display:flex;align-items:center;gap:8px;height:26px;">
+						<span style="height:26px;border-radius:10px;background:var(--m3-primary);color:var(--m3-on-primary);padding:0 11px;display:inline-flex;align-items:center;gap:5px;">
+							${SIM_ICONS.checkFill}
+							<span style="width:24px;height:4.5px;border-radius:2.5px;background:currentColor;"></span>
+						</span>
+						<span style="height:26px;border-radius:999px;background:var(--m3-secondary-container);padding:0 12px;display:inline-flex;align-items:center;">
+							<span style="width:26px;height:4.5px;border-radius:2.5px;background:var(--m3-on-secondary-container);opacity:0.85;"></span>
+						</span>
+						<span style="height:26px;border-radius:999px;background:var(--m3-tertiary-container);padding:0 10px;display:inline-flex;align-items:center;gap:5px;">
+							<span style="width:8px;height:8px;border-radius:50%;background:var(--m3-tertiary);"></span>
+							<span style="width:16px;height:4.5px;border-radius:2.5px;background:var(--m3-on-tertiary-container);opacity:0.85;"></span>
+						</span>
 					</div>
 				</div>
 
-				<div>
-					<div class="msim-sec-head">${isEn ? 'Color source' : '色彩来源'}</div>
+				<div class="msim-set-card" style="padding:10px;">
 					<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
 						${sources
 							.map((item) => {
 								const sel = src === item.id;
+								const swatchHtml =
+									item.id === 'custom'
+										? `<span style="width:24px;height:24px;border-radius:50%;padding:2.5px;background:conic-gradient(#ff4d4d,#ffa64d,#ffff4d,#4dff4d,#4dffff,#4d4dff,#ff4dff,#ff4d4d);display:inline-flex;align-items:center;justify-content:center;">
+											<span data-tc-custom-dot style="width:19px;height:19px;border-radius:50%;background:${item.color};display:inline-flex;align-items:center;justify-content:center;color:#fff;">${sel ? SIM_ICONS.checkFill : ''}</span>
+										</span>`
+										: `<span style="width:24px;height:24px;border-radius:50%;background:${item.color};border:1px solid var(--m3-outline-variant);display:inline-flex;align-items:center;justify-content:center;color:#fff;">${sel ? SIM_ICONS.checkFill : ''}</span>`;
 								return `
 									<button
 										type="button"
 										data-act="op-tc-source"
 										data-val="${item.id}"
-										style="border-radius:10px;border:1.5px solid ${sel ? 'var(--m3-primary)' : 'var(--m3-outline-variant)'};background:${sel ? 'var(--m3-primary-container)' : 'var(--m3-surface)'};color:${sel ? 'var(--m3-on-primary-container)' : 'var(--m3-on-surface)'};padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;"
+										style="border-radius:10px;border:${sel ? '1.5px solid var(--m3-primary)' : '1px solid var(--m3-outline-variant)'};background:${sel ? 'color-mix(in srgb, var(--m3-primary-container) 65%, transparent)' : 'var(--m3-surface-container)'};color:${sel ? 'var(--m3-on-primary-container)' : 'var(--m3-on-surface)'};padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;"
 									>
-										<span style="width:24px;height:24px;border-radius:50%;background:${item.color};border:1px solid rgba(255,255,255,0.28);"></span>
-										<span style="font-size:12px;font-weight:${sel ? '700' : '500'};">${escapeHtml(isEn ? item.en : item.zh)}</span>
+										${swatchHtml}
+										<span style="font-size:12px;font-weight:${sel ? '600' : '400'};">${escapeHtml(isEn ? item.en : item.zh)}</span>
 									</button>
 								`;
 							})
@@ -3959,26 +4013,44 @@ function renderSettingsSubPage(state: OtherPanelsState, host: SimHost): string {
 					</div>
 				</div>
 
-				<div>
-					<div class="msim-sec-head">${isEn ? 'Preset palettes' : '预设色板'}</div>
-					<div class="msim-set-card" style="padding:14px;">
-						<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;justify-items:center;">
-							${THEME_SEEDS.map(
-								(seed, idx) => `
-								<button
-									type="button"
-									class="msim-seed-dot"
-									style="width:30px;height:30px;background:${seed.seed};"
-									data-active="${idx === seedIdx}"
-									data-act="op-tc-seed"
-									data-val="${idx}"
-									aria-label="${escapeHtml(seed.id)}"
-								></button>
-							`,
-							).join('')}
-						</div>
-					</div>
-				</div>
+				${
+					src === 'system'
+						? `<div style="font-size:12.5px;color:var(--m3-on-surface-variant);padding:2px 4px;">${isEn ? 'Follows your system wallpaper colors (Material You)' : '跟随系统壁纸动态取色（Material You）'}</div>`
+						: ''
+				}
+
+				${
+					src === 'custom'
+						? `<div class="msim-set-card" style="padding:14px;display:flex;flex-direction:column;align-items:center;gap:14px;">
+							<canvas data-tc-wheel width="448" height="448" style="width:224px;height:224px;touch-action:none;cursor:crosshair;display:block;"></canvas>
+							<div style="width:100%;display:flex;align-items:center;gap:10px;">
+								<span style="color:var(--m3-on-surface-variant);display:inline-flex;">${SIM_ICONS.lightMode}</span>
+								<div data-tc-bri-bar style="position:relative;flex:1;height:32px;display:flex;align-items:center;cursor:pointer;touch-action:none;">
+									<div data-tc-bri-track style="width:100%;height:12px;border-radius:999px;border:0.5px solid var(--m3-outline-variant);background:linear-gradient(90deg, #111, ${hsv.hex});"></div>
+									<span data-tc-bri-thumb style="position:absolute;left:calc(${(briRatio * 100).toFixed(2)}% - ${(briRatio * 22).toFixed(2)}px);width:22px;height:22px;border-radius:50%;background:#ffffff;border:0.5px solid rgba(0,0,0,0.18);box-shadow:0 1px 4px rgba(0,0,0,0.25);padding:2.5px;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;">
+										<span data-tc-bri-core style="width:100%;height:100%;border-radius:50%;background:${hsv.hex};"></span>
+									</span>
+								</div>
+								<span data-tc-bri-out style="width:34px;text-align:right;font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:var(--m3-on-surface-variant);">${Math.round(hsv.v * 100)}%</span>
+							</div>
+							<div style="width:100%;border-top:0.5px solid var(--m3-outline-variant-50);"></div>
+							<div style="width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-items:center;">
+								${THEME_SEEDS.map((seed, idx) => {
+									const active = hsv.hex.toUpperCase() === seed.seed.toUpperCase() || (idx === seedIdx && hsv.hex.toUpperCase() === seed.seed.toUpperCase());
+									return `<button
+										type="button"
+										data-act="op-tc-seed"
+										data-val="${idx}"
+										aria-label="${escapeHtml(seed.id)}"
+										style="width:38px;height:38px;border-radius:50%;border:${active ? `2px solid ${seed.seed}` : '0'};padding:${active ? '3px' : '3px'};background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;"
+									>
+										<span style="width:100%;height:100%;border-radius:50%;background:${seed.seed};border:1px solid var(--m3-outline-variant);display:inline-flex;align-items:center;justify-content:center;color:#ffffff;">${active ? SIM_ICONS.checkFill : ''}</span>
+									</button>`;
+								}).join('')}
+							</div>
+						</div>`
+						: ''
+				}
 			</div>
 		`;
 	}
@@ -4005,7 +4077,7 @@ function renderSettingsSubPage(state: OtherPanelsState, host: SimHost): string {
 					<h3 class="msim-topbar-title">${isEn ? 'Notifications' : '通知设置'}</h3>
 				</div>
 			</div>
-			<div class="msim-settings-scroll msim-scroll msim-enter-sheet" data-scroll-key="set-notifs">
+			<div class="msim-settings-scroll msim-scroll" data-scroll-key="set-notifs">
 				<div>
 					<div class="msim-sec-head">${isEn ? 'Running notifications' : '运行通知'}</div>
 					<div class="msim-set-card" style="padding:12px 14px;gap:10px;">
@@ -4151,7 +4223,7 @@ function renderSettingsSubPage(state: OtherPanelsState, host: SimHost): string {
 					<h3 class="msim-topbar-title">${isEn ? 'Running Notification Style' : '运行通知样式'}</h3>
 				</div>
 			</div>
-			<div class="msim-settings-scroll msim-scroll msim-enter-sheet" data-scroll-key="set-liveupdate">
+			<div class="msim-settings-scroll msim-scroll" data-scroll-key="set-liveupdate">
 				<div>
 					<div class="msim-sec-head">
 						${isAosp ? (isEn ? 'Status bar content' : '状态栏显示内容') : isEn ? 'Dynamic Island content' : '超级岛显示内容'}
@@ -4229,7 +4301,7 @@ function renderSettingsSubPage(state: OtherPanelsState, host: SimHost): string {
 				<h3 class="msim-topbar-title">${isEn ? 'Yituliu' : '一图流'}</h3>
 			</div>
 		</div>
-		<div class="msim-settings-scroll msim-scroll msim-enter-sheet" data-scroll-key="set-yituliu">
+		<div class="msim-settings-scroll msim-scroll" data-scroll-key="set-yituliu">
 			<div>
 				<div class="msim-sec-head">${isEn ? 'Operator data' : '干员数据'}</div>
 				<div class="msim-set-card">
@@ -4766,18 +4838,13 @@ export function handleOtherPanelsAction(
 			host.requestRender();
 			return true;
 
-		// Execution Logs
-		case 'op-log-filter':
-			state.logs.filterWarnOnly = !state.logs.filterWarnOnly;
-			host.requestRender();
-			return true;
-		case 'op-log-copy':
-			host.showToast('已复制日志', 'Log copied');
+		// Task Logs (LogPanel.kt + LogExportBottomSheet.kt)
+		case 'op-log-export':
+			host.openLogExportSheet();
 			return true;
 		case 'op-log-clear':
 			state.logs.groups = [];
 			state.logs.showSummary = false;
-			host.showToast('已清除运行日志', 'Execution logs cleared');
 			host.requestRender();
 			return true;
 		case 'op-log-toggle': {
@@ -4808,11 +4875,11 @@ export function handleOtherPanelsAction(
 		case 'op-set-subpage':
 			state.settings.searchQuery = '';
 			state.settings.subPage = val as SettingsSubPage;
-			host.requestRender();
+			host.requestRender('page-fwd');
 			return true;
 		case 'op-set-back':
 			state.settings.subPage = null;
-			host.requestRender();
+			host.requestRender('page-back');
 			return true;
 		case 'op-set-bool': {
 			const stRec = state.settings as unknown as Record<string, boolean>;
@@ -4858,16 +4925,23 @@ export function handleOtherPanelsAction(
 			host.requestRender();
 			return true;
 		case 'op-set-pallas-medal':
+			host.spawnPallasCheer(_el);
 			state.settings.pallasTaps += 1;
 			if (state.settings.pallasTaps === 5) {
-				host.showToast('愿胜利的英雄祝福你！牛牛金框已解锁', 'May victorious heroes bless you! Gold medal unlocked');
-			} else {
-				host.showToast('请支持牛牛！', 'Please support Pallas!');
+				host.showToast('呃……咳嗯 · 呀，博士，怎么看着摇摇晃晃的？', 'Ugh… cough · Why are you walking unsteadily, Doctor?');
+			} else if (state.settings.pallasTaps > 6) {
+				state.settings.pallasTaps = 0;
+				host.showToast('下次不能喝、喝这么多了……', "I won't drink so much next time…");
 			}
 			host.requestRender();
 			return true;
-		case 'op-about-star':
-			host.showToast('感谢给 MaaMeow 点亮 Star', 'Thanks for starring MaaMeow');
+		case 'op-ach-unlock-all':
+			host.showToast('已解锁全部成就 (24 / 24)', 'Unlocked all achievements (24 / 24)');
+			return true;
+		case 'op-ach-clear-all':
+			state.settings.pallasTaps = 0;
+			host.showToast('已删除所有成就记录', 'All achievement records deleted');
+			host.requestRender();
 			return true;
 
 		// Theme Color Sub-Page
@@ -4880,14 +4954,21 @@ export function handleOtherPanelsAction(
 		}
 		case 'op-tc-source':
 			host.setThemeColorSource(val as 'builtin' | 'system' | 'custom');
-			if (val === 'builtin') host.setSeedIdx(0);
+			if (val === 'builtin') {
+				host.setCustomSeedHex(null);
+				host.setSeedIdx(0);
+			}
 			host.requestRender();
 			return true;
-		case 'op-tc-seed':
+		case 'op-tc-seed': {
+			const idx = Number(val);
+			const picked = THEME_SEEDS[idx];
 			host.setThemeColorSource('custom');
-			host.setSeedIdx(Number(val));
+			host.setCustomSeedHex(picked ? picked.seed : null);
+			host.setSeedIdx(idx);
 			host.requestRender();
 			return true;
+		}
 
 		// Notification Settings Sub-Page
 		case 'op-notif-style':
@@ -5086,8 +5167,14 @@ export function handleOtherPanelsInput(
 
 		case 'opi-page-scale': {
 			const num = Math.max(80, Math.min(110, parseInt(value, 10) || 100));
+			const wasManual = state.settings.pageScaleManual;
 			state.settings.pageScale = num;
 			state.settings.pageScaleManual = true;
+			updateM3SliderVisual(el);
+			if (!wasManual) {
+				host.requestRender();
+				return true;
+			}
 			const valOut = root.querySelector<HTMLElement>('[data-op-scale-val]');
 			const prevOut = root.querySelector<HTMLElement>('[data-op-scale-preview]');
 			if (valOut && prevOut) {

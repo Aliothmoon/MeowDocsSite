@@ -2,80 +2,41 @@
 import MaaPhoneSim from './MaaPhoneSim.astro';
 
 interface Props {
-	locale: 'zh' | 'en';
+	locale?: 'zh' | 'en';
 }
-
-const { locale } = Astro.props;
-const isEn = locale === 'en';
+let routeLang: string | undefined = Astro.props.locale;
+if (!routeLang) {
+	try {
+		routeLang = Astro.locals.starlightRoute?.lang;
+	} catch {
+		routeLang = Astro.url.pathname.startsWith('/en') ? 'en' : 'zh';
+	}
+}
+const isEn = routeLang === 'en';
 const prefix = isEn ? '/en' : '';
-
-const features = isEn
-	? [
-			{
-				icon: 'cpu',
-				title: 'Hands-free dailies and endgame',
-				body: 'Auto recruitment, base rotation, sanity farming, Auto I.S., Reclamation Algorithm, and Stronghold Protocol in one app.',
-			},
-			{
-				icon: 'display',
-				title: 'Runs quietly without taking over',
-				body: 'Keep messaging, watching videos, or locking your screen while tasks run, and tap the preview anytime to take control.',
-			},
-			{
-				icon: 'shield',
-				title: 'Safe to use, zero root required',
-				body: 'No bootloader unlock or root needed. Pure image recognition with zero game file modification across all server regions.',
-			},
-			{
-				icon: 'layers',
-				title: 'Built to stay alive overnight',
-				body: 'Tailored keep-alive guides for nine major Android brands plus built-in one-tap app and resource updates.',
-			},
-		]
-	: [
-			{
-				icon: 'cpu',
-				title: '日常长草与肉鸽，全自动托管',
-				body: '公招、基建换班、理智作战、自动肉鸽、生息演算与卫戍协议全覆盖，点一下就能放下手机。',
-			},
-			{
-				icon: 'display',
-				title: '后台安静跑，不抢你的屏幕',
-				body: '挂着《明日方舟》照常刷视频、回消息或熄屏待机，点开预览窗随时可以亲手接管。',
-			},
-			{
-				icon: 'shield',
-				title: '免 Root 不改游戏，安心使用',
-				body: '无需解锁手机或 Root，纯画面识别模拟操作，不注入也不篡改游戏文件，官服外服全支持。',
-			},
-			{
-				icon: 'layers',
-				title: '主流机型深度适配，久挂不掉',
-				body: '针对小米、OPPO、vivo、华为、荣耀、三星等九大品牌整理保活指南，软件内支持双源一键更新。',
-			},
-		];
+const loc = isEn ? 'en' : 'zh';
 
 const steps = isEn
 	? [
 			{
 				num: '1',
-				title: 'Install and pick your server',
-				body: 'Grab MaaMeow from GitHub or MirrorChyan. Supports CN, Bilibili, YoStar EN, JP, KR, and TW clients.',
-				linkLabel: 'Downloads and requirements',
+				title: 'Install & works on every server',
+				body: 'Download MaaMeow from GitHub or MirrorChyan. Works out of the box across CN, Bilibili, YoStar EN, JP, KR, and TW clients.',
+				linkLabel: 'Getting Started',
 				href: `${prefix}/faq/getting-started/`,
 			},
 			{
 				num: '2',
-				title: 'Quick wireless authorization',
-				body: 'Complete one-time wireless pairing directly on your phone with no USB cable and no root.',
-				linkLabel: 'Installation and auth guide',
+				title: 'Pair wirelessly on your phone',
+				body: 'Turn on Wireless Debugging once with Shizuku. No USB cable, no PC required, and no bootloader unlock or Root.',
+				linkLabel: 'Setup & Authorization',
 				href: `${prefix}/faq/setup/`,
 			},
 			{
 				num: '3',
-				title: 'Pick tasks and let it run',
-				body: 'Apply your brand keep-alive checklist, select dailies or event copilots, and press start.',
-				linkLabel: 'ROM keep-alive checklist',
+				title: 'Pick tasks and put your phone down',
+				body: 'Follow the brand keep-alive checklist, check your dailies, Auto I.S., or event copilots, and let it run quietly in the background.',
+				linkLabel: 'Keep-Alive Checklist',
 				href: `${prefix}/faq/keepalive/`,
 			},
 		]
@@ -90,60 +51,90 @@ const steps = isEn
 			{
 				num: '2',
 				title: '手机内无线授权，免插电脑',
-				body: '按品牌开启开关后几步完成无线配对，全程不用连数据线，也不需要 Root。',
+				body: '按品牌开启无线调试开关，几步完成单次配对，全程不用连数据线，也不需要解锁或 Root。',
 				linkLabel: '查看安装与授权',
 				href: `${prefix}/faq/setup/`,
 			},
 			{
 				num: '3',
-				title: '选好任务，挂机开跑',
-				body: '按机型完成后台保活设置，勾选想刷的日常、肉鸽或活动作业，点一下就能放下手机。',
+				title: '选好任务，后台开跑',
+				body: '对照机型清单设好无限制后台，勾选想刷的日常、肉鸽或活动作业，点一下就能放下手机。',
 				linkLabel: '查看后台保活',
 				href: `${prefix}/faq/keepalive/`,
 			},
 		];
 
-const docsList = isEn
-	? [
-			{ title: 'Getting Started', desc: 'How it works, requirements, updates, and debug logs.', href: `${prefix}/faq/getting-started/` },
-			{ title: 'Installation & Auth', desc: 'One-time wireless pairing and brand settings.', href: `${prefix}/faq/setup/` },
-			{ title: 'Background Keep-Alive', desc: 'Prevent background kills across nine Android brands.', href: `${prefix}/faq/keepalive/` },
-			{ title: 'Farming', desc: 'Startup, Recruitment, Base, Sanity, and Rewards.', href: `${prefix}/faq/daily/` },
-			{ title: 'Scheduled Tasks', desc: 'Auto wake-up, schedules, and screen-off farming.', href: `${prefix}/faq/schedule/` },
-			{ title: 'Auto I.S.', desc: 'Recommended squads, Monthly Squad, and theme tips.', href: `${prefix}/faq/roguelike/` },
-			{ title: 'Reclamation Algorithm', desc: 'Entry screens, RA-4 vs RA-15, and common fixes.', href: `${prefix}/faq/reclamation/` },
-			{ title: 'Auto Combat', desc: 'Built-in copilot search, codes, and queued stages.', href: `${prefix}/faq/copilot/` },
-			{ title: 'Tools & Advanced Tasks', desc: 'Stronghold Protocol, Depot Maintain, and Weekly Schedules.', href: `${prefix}/faq/tools/` },
-			{ title: 'Notifications & Settings', desc: '12 push channels, Super Island, backup, and PiP.', href: `${prefix}/faq/settings-and-notifications/` },
-			{ title: 'Troubleshooting', desc: 'Fixes for black screens, background kills, and audio.', href: `${prefix}/faq/troubleshooting/` },
-			{ title: 'External Automation', desc: 'Trigger runs from MacroDroid, Tasker, or automation apps.', href: `${prefix}/faq/automation/` },
-		]
-	: [
-			{ title: '入门须知', desc: '工作原理、系统要求、下载更新与日志反馈。', href: `${prefix}/faq/getting-started/` },
-			{ title: '安装与授权', desc: 'Shizuku 无线配对与各品牌前置设置。', href: `${prefix}/faq/setup/` },
-			{ title: '后台保活', desc: '9 大品牌后台保活设置与退出原因排查。', href: `${prefix}/faq/keepalive/` },
-			{ title: '一键长草', desc: '公招、基建换班、一图流配置与理智刷图。', href: `${prefix}/faq/daily/` },
-			{ title: '定时任务', desc: '定时上线、锁屏唤醒测试与熄屏挂机。', href: `${prefix}/faq/schedule/` },
-			{ title: '自动肉鸽', desc: '集成战略推荐开局、月度小队与黑流树海。', href: `${prefix}/faq/roguelike/` },
-			{ title: '生息演算', desc: '重启锚点 RA-4 / RA-15 选关与不下基站排查。', href: `${prefix}/faq/reclamation/` },
-			{ title: '自动战斗', desc: '内置作业搜索、神秘代码与多作业连打。', href: `${prefix}/faq/copilot/` },
-			{ title: '小工具与进阶任务', desc: '卫戍协议模拟、仓库识别、库存保持与周计划。', href: `${prefix}/faq/tools/` },
-			{ title: '通知、备份与实用设置', desc: '12 种外部推送、超级岛样式与配置备份。', href: `${prefix}/faq/settings-and-notifications/` },
-			{ title: '故障排查', desc: '黑屏杀后台、截屏异常、低帧率与无声修复。', href: `${prefix}/faq/troubleshooting/` },
-			{ title: '外部自动化集成', desc: '联动 MacroDroid、Tasker 自动触发指定配置。', href: `${prefix}/faq/automation/` },
-		];
-
-const qaList = isEn
+const docGroups = isEn
 	? [
 			{
-				q: 'Do I need Root, an unlocked bootloader, or a PC USB cable to set it up?',
-				a: 'No. On Android 11+, Shizuku pairs once directly on your phone over Wireless Debugging—no USB cable, no PC, and no bootloader unlock required. Rooted devices can also switch directly to built-in Root mode.',
-				linkLabel: 'Installation & wireless pairing',
+				heading: 'Setup & Keep-Alive',
+				items: [
+					{ title: 'Getting Started', desc: 'How it works, Android requirements, updates, and logs.', href: `${prefix}/faq/getting-started/` },
+					{ title: 'Setup & Authorization', desc: 'Shizuku wireless pairing and brand-specific toggles.', href: `${prefix}/faq/setup/` },
+					{ title: 'Background Keep-Alive', desc: 'Battery whitelists and Game Space fixes for 9 ROMs.', href: `${prefix}/faq/keepalive/` },
+					{ title: 'Troubleshooting', desc: 'Black screens, capture stalls, FPS drops, and audio.', href: `${prefix}/faq/troubleshooting/` },
+				],
+			},
+			{
+				heading: 'Daily & Schedules',
+				items: [
+					{ title: 'One-Click Farming', desc: 'Recruitment, Base shifts, Yituliu sync, and Sanity runs.', href: `${prefix}/faq/daily/` },
+					{ title: 'Scheduled Tasks', desc: 'Wake & unlock gestures, screen-off runs, and auto-close.', href: `${prefix}/faq/schedule/` },
+					{ title: 'Notifications & Settings', desc: '12 push channels, Super Island styles, and backups.', href: `${prefix}/faq/settings-and-notifications/` },
+					{ title: 'External Automation', desc: 'Trigger specific profiles via MacroDroid or Tasker.', href: `${prefix}/faq/automation/` },
+				],
+			},
+			{
+				heading: 'Copilot & Endgame',
+				items: [
+					{ title: 'Auto Combat', desc: 'In-app PRTS Plus search, copilot codes, and multi-stage queues.', href: `${prefix}/faq/copilot/` },
+					{ title: 'Auto I.S. (Roguelike)', desc: 'Recommended starts across all 6 themes and BlackFlow.', href: `${prefix}/faq/roguelike/` },
+					{ title: 'Reclamation Algorithm', desc: 'Relaunch Anchor RA-4 / RA-15 loops and save tips.', href: `${prefix}/faq/reclamation/` },
+					{ title: 'Toolbox & Extra Tasks', desc: 'Stronghold Protocol, Depot/Operator scan, and Depot Maintain.', href: `${prefix}/faq/toolbox/` },
+				],
+			},
+		]
+	: [
+			{
+				heading: '安装与后台保活',
+				items: [
+					{ title: '入门须知', desc: '工作原理、系统要求、双源更新与日志反馈。', href: `${prefix}/faq/getting-started/` },
+					{ title: '安装与授权', desc: 'Shizuku 手机内无线配对与各品牌前置开关。', href: `${prefix}/faq/setup/` },
+					{ title: '后台保活', desc: '9 大品牌省电白名单与移出游戏管家清单。', href: `${prefix}/faq/keepalive/` },
+					{ title: '故障排查', desc: '黑屏杀后台、截屏异常、低帧率与静音修复。', href: `${prefix}/faq/troubleshooting/` },
+				],
+			},
+			{
+				heading: '日常托管与定时',
+				items: [
+					{ title: '一键长草', desc: '公招、基建换班、一图流联动与理智刷图。', href: `${prefix}/faq/daily/` },
+					{ title: '定时任务', desc: '定时亮屏唤醒、解锁手势与熄屏挂机。', href: `${prefix}/faq/schedule/` },
+					{ title: '通知、备份与实用设置', desc: '12 种外部推送、超级岛实况样式与配置备份。', href: `${prefix}/faq/settings-and-notifications/` },
+					{ title: '外部自动化集成', desc: '联动 MacroDroid、Tasker 自动触发指定配置。', href: `${prefix}/faq/automation/` },
+				],
+			},
+			{
+				heading: '抄作业与高难玩法',
+				items: [
+					{ title: '自动战斗', desc: '内置作业站搜索、神秘代码与多作业连打。', href: `${prefix}/faq/copilot/` },
+					{ title: '自动肉鸽', desc: '六大主题推荐开局、月度小队与黑流树海。', href: `${prefix}/faq/roguelike/` },
+					{ title: '生息演算', desc: '重启锚点 RA-4 / RA-15 循环与存档注意事项。', href: `${prefix}/faq/reclamation/` },
+					{ title: '小工具与进阶任务', desc: '卫戍协议、仓库/干员识别、库存保持与周计划。', href: `${prefix}/faq/toolbox/` },
+				],
+			},
+		];
+
+const faqs = isEn
+	? [
+			{
+				q: 'Do I need Root, an unlocked bootloader, or a PC USB cable?',
+				a: 'No. On Android 11 and above, pair Shizuku once via on-device Wireless Debugging for full background virtual-display and touch support (rooted devices can also switch directly to the built-in Root backend).',
+				linkLabel: 'Wireless setup steps',
 				href: `${prefix}/faq/setup/`,
 			},
 			{
-				q: 'How does background farming work? Does it modify any game files?',
-				a: 'Like desktop MAA, MaaMeow runs Arknights on a native Android virtual display and operates purely through screen-capture recognition and simulated touch—zero memory reading, zero process injection, and zero APK modification.',
+				q: 'Is background farming safe? How does MaaMeow interact with Arknights?',
+				a: 'Like desktop MAA, MaaMeow runs Arknights on a native Android virtual display and operates purely through screen-capture recognition and simulated touch: zero memory reading, zero process injection, and zero APK modification.',
 				linkLabel: 'How MaaMeow works',
 				href: `${prefix}/faq/getting-started/`,
 			},
@@ -155,19 +146,19 @@ const qaList = isEn
 			},
 			{
 				q: 'Why do tasks pause or turn black a few minutes after switching apps or locking?',
-				a: 'Android vendor ROMs (HyperOS, ColorOS, OriginOS, HarmonyOS, One UI) aggressively freeze background apps or let built-in Game Boosters throttle virtual displays. Set battery usage to Unrestricted and remove Arknights from Game Space / Game Turbo.',
+				a: 'Android vendor ROMs (HyperOS, ColorOS, OriginOS, HarmonyOS 4, One UI; note that HarmonyOS 5/6/7 are not supported) aggressively freeze background apps or let built-in Game Boosters throttle virtual displays. Set battery usage to Unrestricted and remove Arknights from Game Space / Game Turbo.',
 				linkLabel: '9-brand ROM keep-alive checklist',
 				href: `${prefix}/faq/keepalive/`,
 			},
 			{
 				q: 'Do I need to re-pair after rebooting, and can it wake my phone overnight?',
-				a: 'No re-pairing needed—after a reboot, connect to Wi-Fi and tap Start once inside Shizuku. With Scheduled Tasks and a recorded lock-screen unlock gesture, MaaMeow can wake the device at set times, clear dailies, close the game, and turn the screen back off.',
+				a: 'No re-pairing needed: after a reboot, connect to Wi-Fi and tap Start once inside Shizuku. With Scheduled Tasks and a recorded lock-screen unlock gesture, MaaMeow can wake the device at set times, clear dailies, close the game, and turn the screen back off.',
 				linkLabel: 'Scheduled runs & screen-off farming',
 				href: `${prefix}/faq/schedule/`,
 			},
 			{
 				q: 'Can I mute Arknights audio separately or take manual control mid-run?',
-				a: 'Yes—tap Options → Mute Game (or enable Mute game audio on launch) to silence Arknights on the virtual display without affecting your music or videos. Tap the live preview anytime to touch and control the game directly.',
+				a: 'Yes: tap Options -> Mute Game (or enable Mute game audio on launch) to silence Arknights on the virtual display without affecting your music or videos. Tap the live preview anytime to touch and control the game directly.',
 				linkLabel: 'Troubleshooting & tips',
 				href: `${prefix}/faq/troubleshooting/`,
 			},
@@ -181,7 +172,7 @@ const qaList = isEn
 			},
 			{
 				q: '挂在后台自动刷图安全吗？工作原理是什么？',
-				a: 'MaaMeow 与电脑端 MAA 核心一致，仅在安卓系统原生的独立虚拟显示屏上通过画面截图识别与模拟点击完成操作——不注入游戏进程、不读写内存，也不修改任何安装包或本地游戏文件。',
+				a: 'MaaMeow 与电脑端 MAA 核心一致，仅在安卓系统原生的独立虚拟显示屏上通过画面截图识别与模拟点击完成操作，不注入游戏进程、不读写内存，也不修改任何安装包或本地游戏文件。',
 				linkLabel: '了解工作原理与系统要求',
 				href: `${prefix}/faq/getting-started/`,
 			},
@@ -193,7 +184,7 @@ const qaList = isEn
 			},
 			{
 				q: '为什么切到后台或锁屏几分钟后，任务就停了或画面变黑？',
-				a: '多半是国产定制系统（HyperOS、ColorOS、OriginOS、HarmonyOS 等）省电策略冻结了后台，或系统「游戏管家 / 游戏助手」接管了虚拟屏里的《明日方舟》。将 MaaMeow 设为无限制后台，并把《明日方舟》移出游戏管家即可稳定长挂。',
+				a: '多半是国产定制系统（HyperOS、ColorOS、OriginOS、HarmonyOS 4 等；注：不支持 HarmonyOS 5 / 6 / 7）省电策略冻结了后台，或系统「游戏管家 / 游戏助手」接管了虚拟屏里的《明日方舟》。将 MaaMeow 设为无限制后台，并把《明日方舟》移出游戏管家即可稳定长挂。',
 				linkLabel: '对照 9 大品牌后台保活清单',
 				href: `${prefix}/faq/keepalive/`,
 			},
@@ -217,21 +208,28 @@ const mirrorHref = isEn
 
 const copy = isEn
 	? {
-			featH2: 'Full desktop MAA, right in your pocket',
-			featSub: 'Commuting, at work, or asleep, clear dailies, events, and endgame modes straight from your Android phone.',
+			featH2: 'Full desktop MAA, engineered for Android',
+			featSub: 'Commuting, at work, or asleep: clear dailies, events, and endgame modes straight from your phone without giving up your screen.',
+			b1Title: 'Runs quietly on an isolated virtual display',
+			b1Body: 'Arknights renders on a dedicated 60 FPS Android virtual screen with independent audio mute. Keep chatting, watching videos, or locking your phone, and tap the live preview anytime to take over.',
+			b2Title: 'Complete upstream MAA Core inside',
+			b2Body: 'Recruitment, Base shifts, Sanity stages, Auto I.S., Reclamation Algorithm, Stronghold Protocol, and Depot Maintain in one app.',
+			b3Title: 'Zero Root, zero file modification',
+			b3Body: 'Pure image recognition and simulated touch across all six regional clients, with zero memory reading or APK patching.',
+			b4Title: 'Tuned for vendor ROMs and one-tap updates',
+			b4Body: 'Step-by-step keep-alive checklists for HyperOS, ColorOS, OriginOS, HarmonyOS 4, One UI, and more (HarmonyOS 5/6/7 are not supported), plus built-in GitHub & MirrorChyan OTA.',
 			setupH2: 'Up and running in three minutes',
-			setupSub: 'Authorize once; after that, dailies take one tap or run automatically on your schedule.',
-			readyAlt: 'MaaMeow home screen showing ready status and built-in update sources',
-			readyCap: 'Ready to run with built-in one-tap updates',
+			setupSub: 'Pair once on your phone; after that, dailies take a single tap or run unattended on your schedule.',
 			dirH2: 'Guides and troubleshooting',
-			dirSub: 'Jump straight to setup walkthroughs, feature tips, or fixes for common issues.',
+			dirSub: 'Grouped by task so you can jump straight to setup steps, mode configs, or ROM keep-alive fixes.',
 			qaH2: 'Frequently asked questions',
-			qaSub: 'Quick answers to common questions before installing or during daily background farming.',
+			qaSub: 'Direct answers to the questions players ask most before installing or while tuning background keep-alive.',
+			qaMore: 'Full troubleshooting guide',
 			closeH2: 'Let your phone handle the grind',
-			closeSub: 'Free and open source for Android 9+ devices (Android 11+ recommended for full background mode).',
+			closeSub: 'Free and open source for Android 9+ devices (Android 11+ recommended for full background virtual display mode; HarmonyOS 5/6/7 not supported).',
 			closeCta: 'Download from GitHub Releases',
 			mirrorQ: 'Have a MirrorChyan CDK?',
-			mirrorAction: 'High-speed download via MirrorChyan',
+			mirrorAction: 'High-speed mirror download',
 			joinLabel: 'QQ Community Groups',
 			guideLabel: 'Getting Started',
 			maaLabel: 'Official MAA Docs',
@@ -239,17 +237,24 @@ const copy = isEn
 		}
 	: {
 			featH2: '把电脑上的 MAA，完整装进口袋',
-			featSub: '外出通勤、躺床睡觉、上班忙不过来，掏出安卓手机就能把日常和活动全清干净。',
+			featSub: '外出通勤、躺床睡觉、上班忙不过来，不用占着屏幕，掏出安卓手机就能把日常和活动全清干净。',
+			b1Title: '独立虚拟屏后台运行，不抢你的主屏幕',
+			b1Body: '方舟在系统原生的独立 60 FPS 虚拟屏内运行并支持单独静音，主屏幕照常聊天、刷视频或熄屏待机；点开预览窗随时可以亲手接管。',
+			b2Title: '完整上游 MAA Core 能力',
+			b2Body: '公招、基建换班、理智刷图、自动肉鸽、生息演算、卫戍协议与库存保持一站配齐。',
+			b3Title: '免 Root 纯图像识别，全服通用',
+			b3Body: '无需解锁或 Root，不注入进程也不修改游戏文件，官服、B 服及国际 / 日 / 韩 / 繁中服开箱即用。',
+			b4Title: '九大品牌深度保活，双源一键更新',
+			b4Body: '针对 HyperOS、ColorOS、OriginOS、HarmonyOS 4、One UI 等系统整理保活清单（注：HarmonyOS 5 / 6 / 7 不支持），内置 GitHub 与 Mirror酱 双源热更。',
 			setupH2: '第一次用？三分钟就能跑起来',
-			setupSub: '跟着图文走一遍配对和保活，以后清体力只要点一下，或彻底交给定时任务。',
-			readyAlt: 'MaaMeow 首页就绪状态截图，展示后台模式已开启、Shizuku 已授权与双下载源',
-			readyCap: '一次配好，首页随时查看状态与一键更新',
+			setupSub: '跟着走一遍手机内无线配对和后台保活，以后清体力只要点一下，或彻底交给定时任务。',
 			dirH2: '功能指南与问题速查',
-			dirSub: '想深挖某项功能，或遇到杀后台与报错？直接翻对应章节。',
+			dirSub: '按上手阶段、日常托管与高难玩法归类，遇到杀后台或配置疑问可直接定位对应章节。',
 			qaH2: '常见问题解答',
-			qaSub: '下载前或刚上手时最常问到的几个问题，点开即可查看结论与处理方式。',
+			qaSub: '下载前或刚上手时最常问到的几个核心问题，展开即可查看结论与处理方式。',
+			qaMore: '查看完整故障排查手册',
 			closeH2: '解放双手，今天就在手机上开刷',
-			closeSub: '完全开源免费，支持 Android 9 及以上机型（推荐 Android 11+ 体验完整后台挂机）。',
+			closeSub: '完全开源免费，支持 Android 9 及以上机型（推荐 Android 11+ 体验完整后台虚拟屏挂机；不支持 HarmonyOS 5 / 6 / 7）。',
 			closeCta: '前往 GitHub 下载最新版本',
 			mirrorQ: '已有 Mirror酱 CDK？',
 			mirrorAction: '前往 Mirror酱 高速下载',
@@ -267,42 +272,62 @@ const copy = isEn
 			<p class="mm-section-sub">{copy.featSub}</p>
 		</div>
 
-		<div class="mm-matrix">
-			{
-				features.map((item) => (
-					<div class="mm-matrix-cell">
-						{item.icon === 'display' && (
-							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<rect x="6" y="2" width="12" height="20" rx="2.5" />
-								<rect x="8.5" y="5.5" width="7" height="5" rx="1" />
-								<line x1="10.5" y1="18.5" x2="13.5" y2="18.5" />
-							</svg>
-						)}
-						{item.icon === 'shield' && (
-							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-								<path d="m9 12 2 2 4-4" />
-							</svg>
-						)}
-						{item.icon === 'layers' && (
-							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<polygon points="12 2 2 7 12 12 22 7 12 2" />
-								<polyline points="2 12 12 17 22 12" />
-								<polyline points="2 17 12 22 22 17" />
-							</svg>
-						)}
-						{item.icon === 'cpu' && (
-							<svg class="mm-matrix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<rect x="4" y="4" width="16" height="16" rx="2" />
-								<rect x="9" y="9" width="6" height="6" />
-								<path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-							</svg>
-						)}
-						<h3 class="mm-h3">{item.title}</h3>
-						<p class="mm-body">{item.body}</p>
-					</div>
-				))
-			}
+		<div class="mm-bento">
+			<div class="mm-bento-card is-wide">
+				<div class="mm-bento-copy">
+					<h3 class="mm-h3">{copy.b1Title}</h3>
+					<p class="mm-body">{copy.b1Body}</p>
+				</div>
+				<canvas
+					class="mm-bento-canvas is-wide"
+					data-mm-bento-canvas="dual-display"
+					data-locale={loc}
+					role="img"
+					aria-label={isEn ? 'Parallel architecture: Foreground screen for daily apps alongside isolated 60 FPS virtual display for Arknights' : '双通道并行动态示意图：主屏幕正常使用聊天与视频，独立虚拟屏后台 60 FPS 运行明日方舟'}
+				></canvas>
+			</div>
+
+			<div class="mm-bento-card">
+				<div class="mm-bento-copy">
+					<h3 class="mm-h3">{copy.b2Title}</h3>
+					<p class="mm-body">{copy.b2Body}</p>
+				</div>
+				<canvas
+					class="mm-bento-canvas"
+					data-mm-bento-canvas="maa-core"
+					data-locale={loc}
+					role="img"
+					aria-label={isEn ? 'MAA Core task queue pipeline' : 'MAA Core 全流程任务队列动态示意图'}
+				></canvas>
+			</div>
+
+			<div class="mm-bento-card">
+				<div class="mm-bento-copy">
+					<h3 class="mm-h3">{copy.b3Title}</h3>
+					<p class="mm-body">{copy.b3Body}</p>
+				</div>
+				<canvas
+					class="mm-bento-canvas"
+					data-mm-bento-canvas="cv-servers"
+					data-locale={loc}
+					role="img"
+					aria-label={isEn ? 'All 6 regional Arknights servers supported via pure screen recognition' : '六大服务器支持与纯视觉识别动态示意图'}
+				></canvas>
+			</div>
+
+			<div class="mm-bento-card is-wide">
+				<div class="mm-bento-copy">
+					<h3 class="mm-h3">{copy.b4Title}</h3>
+					<p class="mm-body">{copy.b4Body}</p>
+				</div>
+				<canvas
+					class="mm-bento-canvas is-wide"
+					data-mm-bento-canvas="rom-ota"
+					data-locale={loc}
+					role="img"
+					aria-label={isEn ? 'Vendor ROM keep-alive coverage including HarmonyOS 4 (HarmonyOS 5/6/7 not supported) and dual update channels' : '主流安卓系统（含 HarmonyOS 4，不支持 HarmonyOS 5/6/7）保活适配与双下载源热更新动态示意图'}
+				></canvas>
+			</div>
 		</div>
 	</section>
 
@@ -334,9 +359,8 @@ const copy = isEn
 				}
 			</ol>
 
-			<div class="mm-ready-frame">
-				<MaaPhoneSim locale={isEn ? 'en' : 'zh'} preset="home" compact={true} id="mm-setup-sim" />
-				<span class="mm-ready-caption">{copy.readyCap}</span>
+			<div class="mm-setup-visual">
+				<MaaPhoneSim locale={loc} preset="home" compact={true} id="mm-home-sim" />
 			</div>
 		</div>
 	</section>
@@ -347,66 +371,79 @@ const copy = isEn
 			<p class="mm-section-sub">{copy.dirSub}</p>
 		</div>
 
-		<div class="mm-dir-grid">
+		<div class="mm-dir-columns">
 			{
-				docsList.map((doc) => (
-					<a class="mm-dir-item" href={doc.href}>
-						<div class="mm-dir-text">
-							<span class="mm-h3">{doc.title}</span>
-							<span class="mm-sm">{doc.desc}</span>
-						</div>
-						<svg class="mm-dir-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<path d="M5 12h14" />
-							<path d="m12 5 7 7-7 7" />
-						</svg>
-					</a>
+				docGroups.map((group) => (
+					<div class="mm-dir-col">
+						<h3 class="mm-dir-group-title">{group.heading}</h3>
+						<ul class="mm-dir-list">
+							{group.items.map((item) => (
+								<li>
+									<a class="mm-dir-item" href={item.href}>
+										<div class="mm-dir-item-text">
+											<span class="mm-dir-title">{item.title}</span>
+											<span class="mm-sm">{item.desc}</span>
+										</div>
+										<svg class="mm-dir-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
 				))
 			}
 		</div>
 	</section>
 
 	<section aria-labelledby="mm-qa-heading">
-		<div class="mm-section-head">
-			<h2 id="mm-qa-heading" class="mm-h2">{copy.qaH2}</h2>
-			<p class="mm-section-sub">{copy.qaSub}</p>
-		</div>
+		<div class="mm-qa-split">
+			<div class="mm-qa-aside">
+				<h2 id="mm-qa-heading" class="mm-h2">{copy.qaH2}</h2>
+				<p class="mm-section-sub">{copy.qaSub}</p>
+				<a class="mm-link-inline mm-qa-more" href={`${prefix}/faq/troubleshooting/`}>
+					<span>{copy.qaMore}</span>
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
 
-		<div class="mm-qa-list">
-			{
-				qaList.map((item, idx) => (
-					<details class="mm-qa-item" open={idx === 0}>
-						<summary class="mm-qa-q">
-							<span>{item.q}</span>
-							<svg class="mm-qa-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<polyline points="6 9 12 15 18 9" />
-							</svg>
-						</summary>
-						<div class="mm-qa-a">
-							<p>{item.a}</p>
-							<a class="mm-step-link" href={item.href}>
-								<span>{item.linkLabel}</span>
-								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-									<path d="M5 12h14" />
-									<path d="m12 5 7 7-7 7" />
+			<div class="mm-qa-list">
+				{
+					faqs.map((item) => (
+						<details class="mm-qa-item">
+							<summary class="mm-qa-q">
+								<span>{item.q}</span>
+								<svg class="mm-qa-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<polyline points="6 9 12 15 18 9" />
 								</svg>
-							</a>
-						</div>
-					</details>
-				))
-			}
+							</summary>
+							<div class="mm-qa-a">
+								<p class="mm-body">{item.a}</p>
+								<a class="mm-step-link" href={item.href}>
+									<span>{item.linkLabel}</span>
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M5 12h14" />
+										<path d="m12 5 7 7-7 7" />
+									</svg>
+								</a>
+							</div>
+						</details>
+					))
+				}
+			</div>
 		</div>
 	</section>
 
 	<section class="mm-closing" aria-labelledby="mm-close-heading">
 		<h2 id="mm-close-heading" class="mm-h2">{copy.closeH2}</h2>
-		<p class="mm-body">{copy.closeSub}</p>
-		<div class="mm-closing-cta-row">
-			<a
-				class="mm-btn-primary"
-				href="https://github.com/Aliothmoon/MAA-Meow/releases/latest"
-				target="_blank"
-				rel="noopener"
-			>
+		<p class="mm-section-sub mm-closing-sub">{copy.closeSub}</p>
+		<div class="mm-closing-cta">
+			<a class="mm-btn-primary" href="https://github.com/Aliothmoon/MAA-Meow/releases/latest" target="_blank" rel="noopener">
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
 					<polyline points="7 10 12 15 17 10" />
@@ -414,17 +451,17 @@ const copy = isEn
 				</svg>
 				<span>{copy.closeCta}</span>
 			</a>
-			<a class="mm-mirror-card" href={mirrorHref} target="_blank" rel="noopener">
-				<span class="mm-mirror-card-q">{copy.mirrorQ}</span>
-				<span class="mm-mirror-card-act">
-					<span>{copy.mirrorAction}</span>
-					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M7 17 17 7" />
-						<path d="M7 7h10v10" />
-					</svg>
-				</span>
-			</a>
 		</div>
+		<p class="mm-mirror-note">
+			<span class="mm-mirror-q">{copy.mirrorQ}</span>
+			<a class="mm-mirror-link" href={mirrorHref} target="_blank" rel="noopener">
+				<span>{copy.mirrorAction}</span>
+				<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M7 17 17 7" />
+					<path d="M7 7h10v10" />
+				</svg>
+			</a>
+		</p>
 		<div class="mm-closing-links">
 			<a class="mm-closing-link" href="https://join.maameow.com/" target="_blank" rel="noopener">{copy.joinLabel}</a>
 			<a class="mm-closing-link" href={`${prefix}/faq/getting-started/`}>{copy.guideLabel}</a>

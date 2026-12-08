@@ -1,40 +1,50 @@
 ---
 import MaaPhoneSim from './MaaPhoneSim.astro';
 
-const isEn = Astro.locals.starlightRoute.lang === 'en';
+let routeLang: string | undefined;
+try {
+	routeLang = Astro.locals.starlightRoute?.lang;
+} catch {
+	routeLang = Astro.url.pathname.startsWith('/en') ? 'en' : 'zh';
+}
+const isEn = routeLang === 'en';
 const prefix = isEn ? '/en' : '';
 
 const tabs = isEn
 	? [
 			{
 				id: 'virtual-display',
+				icon: 'display',
 				title: 'Farm while you use your phone',
-				desc: 'Arknights runs quietly in the background while you chat, browse, or lock your screen.',
-				hint: 'Keep using other apps freely',
+				desc: 'Arknights runs quietly on an isolated virtual display while you chat, browse, or lock your screen.',
+				hint: 'Scroll down or tap any tab — controls inside the phone are live',
 				docLabel: 'Keep-Alive guide',
 				docHref: `${prefix}/faq/keepalive/`,
 			},
 			{
 				id: 'copilot-search',
+				icon: 'search',
 				title: 'Find and run copilots in one tap',
-				desc: 'Browse PRTS Plus strategies by stage inside the app and start clearing immediately.',
-				hint: 'Roster matching & queued stages',
+				desc: 'Search PRTS Plus strategies by stage inside the app, filter by roster, and load immediately.',
+				hint: 'Auto-matches operator promotion & queues multi-stage runs',
 				docLabel: 'Auto Combat docs',
 				docHref: `${prefix}/faq/copilot/`,
 			},
 			{
 				id: 'scheduled-runs',
+				icon: 'clock',
 				title: 'Wake up to finished dailies',
-				desc: 'Schedule automatic runs at set times with screen-off farming and auto-close.',
-				hint: 'Fixed schedules & interval runs',
+				desc: 'Schedule unattended runs at fixed times or intervals with screen-off farming and auto-close.',
+				hint: 'Supports lock-screen wake, hardware screen-off & auto sleep',
 				docLabel: 'Scheduling guide',
 				docHref: `${prefix}/faq/schedule/`,
 			},
 			{
 				id: 'live-updates',
+				icon: 'island',
 				title: 'Live progress and instant alerts',
-				desc: 'Track progress in Super Island or a 60 FPS floating window, and get alerts across 12 channels.',
-				hint: 'Super Island, floating preview & 12 alerts',
+				desc: 'Track runs from HyperOS Super Island or a draggable 60 FPS window, with push alerts on 12 channels.',
+				hint: 'Tap the top Super Island or drag the floating window on screen',
 				docLabel: 'Notifications guide',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
 			},
@@ -42,33 +52,37 @@ const tabs = isEn
 	: [
 			{
 				id: 'virtual-display',
+				icon: 'display',
 				title: '后台挂机，不耽误玩手机',
-				desc: '游戏在后台默默刷图打肉鸽，你照常回消息刷视频。',
-				hint: '边挂机边用其他 App 互不干扰',
+				desc: '游戏在独立虚拟屏默默刷图打肉鸽，前台照常回消息、看视频或熄屏待机。',
+				hint: '向下滚动可自动演进四大场景，右侧手机所有控件均可直接点击体验',
 				docLabel: '查看后台保活',
 				docHref: `${prefix}/faq/keepalive/`,
 			},
 			{
 				id: 'copilot-search',
+				icon: 'search',
 				title: '活动抄作业，软件内一键搞定',
-				desc: '不用切浏览器找攻略，按关卡直接搜热门作业，选好一键载入开打。',
-				hint: '自动匹配干员练度，支持连续多关',
+				desc: '不用切浏览器找攻略，按关卡直搜热门作业，选好一键载入开打。',
+				hint: '自动匹配干员练度，支持多作业连续挂机',
 				docLabel: '查看自动战斗说明',
 				docHref: `${prefix}/faq/copilot/`,
 			},
 			{
 				id: 'scheduled-runs',
+				icon: 'clock',
 				title: '定好时间，醒来体力已清完',
-				desc: '到点自动清日常、换基建，支持熄屏与自动关游戏。',
-				hint: '支持固定时间与间隔循环执行',
+				desc: '到点自动唤醒清日常、换基建，跑完自动关游戏并重新熄屏。',
+				hint: '支持固定时刻与按小时间隔循环触发',
 				docLabel: '查看定时任务说明',
 				docHref: `${prefix}/faq/schedule/`,
 			},
 			{
 				id: 'live-updates',
+				icon: 'island',
 				title: '进度一眼可见，跑完主动通知',
-				desc: '超级岛与桌面小窗直显进度，跑完自动推送提醒。',
-				hint: '支持超级岛、60 FPS 桌面小窗与 12 种推送',
+				desc: 'HyperOS 超级岛与桌面悬浮小窗直显进度，完成后主动推送提醒。',
+				hint: '点击手机顶部超级岛可展开，按住悬浮小窗可自由拖拽',
 				docLabel: '查看通知与实用设置',
 				docHref: `${prefix}/faq/settings-and-notifications/`,
 			},
@@ -80,37 +94,40 @@ const mirrorHref = isEn
 
 const copy = isEn
 	? {
-			sub: 'No PC left running, no cloud phone bills. Farm dailies, Auto I.S., and event copilots right on Android while you use your phone.',
+			sub: 'No PC left running, no cloud phone bills. Clear Arknights dailies, Auto I.S., and event copilots natively on Android while your screen stays yours.',
 			cta: 'Download latest APK',
 			secondary: 'Quick start guide',
 			secondaryHref: '/en/faq/getting-started/',
-			joinLabel: 'Join QQ group',
+			joinLabel: 'Community',
 			mirrorQ: 'Have a MirrorChyan CDK?',
-			mirrorAction: 'High-speed download via MirrorChyan',
-			tablistLabel: 'MaaMeow core features',
+			mirrorAction: 'High-speed mirror download',
+			tablistLabel: 'MaaMeow core workflows',
 		}
 	: {
-			sub: '不用开电脑，也不用租云手机。挂在后台自动清日常、刷肉鸽、抄作业，照常聊天刷视频。',
+			sub: '不用开着电脑，也不用租云手机。挂在安卓后台自动清日常、刷肉鸽、抄作业，手机照常聊天刷视频。',
 			cta: '下载最新版本',
 			secondary: '快速上手指南',
 			secondaryHref: '/faq/getting-started/',
 			joinLabel: '加入交流群',
 			mirrorQ: '已有 Mirror酱 CDK？',
 			mirrorAction: '前往 Mirror酱 高速下载',
-			tablistLabel: 'MaaMeow 核心功能展示',
+			tablistLabel: 'MaaMeow 核心工作流展示',
 		};
 ---
 
 <section class="not-content mm-hero" aria-labelledby="_top">
+	<canvas class="mm-hero-canvas" data-mm-hero-canvas aria-hidden="true"></canvas>
+
 	<div class="mm-hero-head">
 		<h1 id="_top" data-page-title class="mm-hero-title">
 			{isEn ? (
-				'Run MAA right on your phone'
+				<>Run <span class="mm-hero-highlight">MAA</span> right on your phone</>
 			) : (
-				<>直接在<span class="mm-nowrap">手机上</span>运行 MAA</>
+				<>直接在<span class="mm-nowrap">手机上</span>运行 <span class="mm-hero-highlight">MAA</span></>
 			)}
 		</h1>
 		<p class="mm-hero-sub">{copy.sub}</p>
+
 		<div class="mm-hero-actions">
 			<a
 				class="mm-btn-primary"
@@ -125,6 +142,7 @@ const copy = isEn
 				</svg>
 				<span>{copy.cta}</span>
 			</a>
+
 			<div class="mm-hero-links">
 				<a class="mm-link-inline" href={copy.secondaryHref}>
 					<span>{copy.secondary}</span>
@@ -133,117 +151,154 @@ const copy = isEn
 						<path d="m12 5 7 7-7 7" />
 					</svg>
 				</a>
-				<span class="mm-link-sep" aria-hidden="true">·</span>
+				<span class="mm-link-sep" aria-hidden="true">/</span>
 				<a class="mm-link-inline" href="https://join.maameow.com/" target="_blank" rel="noopener">
 					<span>{copy.joinLabel}</span>
-					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 						<path d="M7 17 17 7" />
 						<path d="M7 7h10v10" />
 					</svg>
 				</a>
 			</div>
 		</div>
-		<a class="mm-mirror-bar" href={mirrorHref} target="_blank" rel="noopener">
+
+		<p class="mm-mirror-note">
 			<span class="mm-mirror-q">{copy.mirrorQ}</span>
-			<span class="mm-mirror-act">
+			<a class="mm-mirror-link" href={mirrorHref} target="_blank" rel="noopener">
 				<span>{copy.mirrorAction}</span>
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M7 17 17 7" />
 					<path d="M7 7h10v10" />
 				</svg>
-			</span>
-		</a>
+			</a>
+		</p>
 	</div>
 
-	<div class="mm-workbench" data-mm-workbench>
-		<div class="mm-wb-rail">
-			<div class="mm-wb-tabs" role="tablist" aria-label={copy.tablistLabel} aria-orientation="vertical">
-				{
-					tabs.map((tab, idx) => (
+	<div class="mm-workbench-track" data-mm-wb-track>
+		<div class="mm-workbench" data-mm-workbench>
+			<div class="mm-wb-rail">
+				<div class="mm-wb-tabs" role="tablist" aria-label={copy.tablistLabel} aria-orientation="vertical">
+					{
+						tabs.map((tab, idx) => (
+							<button
+								type="button"
+								role="tab"
+								class="mm-wb-tab"
+								id={`mm-tab-${tab.id}`}
+								aria-selected={idx === 0 ? 'true' : 'false'}
+								aria-controls="mm-hero-sim"
+								data-mm-tab={idx}
+								data-mm-hint={tab.hint}
+								data-mm-doc-label={tab.docLabel}
+								data-mm-doc-href={tab.docHref}
+							>
+								<span class="mm-wb-tab-head">
+									<span class="mm-wb-tab-ico" aria-hidden="true">
+										{tab.icon === 'display' && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+												<rect x="3" y="4" width="13" height="16" rx="2.5" />
+												<path d="M16 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-1" />
+											</svg>
+										)}
+										{tab.icon === 'search' && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+												<circle cx="11" cy="11" r="7" />
+												<path d="m20 20-3.5-3.5" />
+												<path d="M8.5 11h5M11 8.5v5" />
+											</svg>
+										)}
+										{tab.icon === 'clock' && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+												<circle cx="12" cy="12" r="8.5" />
+												<polyline points="12 7.5 12 12 15.5 14" />
+											</svg>
+										)}
+										{tab.icon === 'island' && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+												<rect x="4" y="5" width="16" height="5" rx="2.5" />
+												<rect x="5" y="13" width="14" height="6" rx="2" />
+											</svg>
+										)}
+									</span>
+									<span class="mm-wb-tab-title">{tab.title}</span>
+								</span>
+								<span class="mm-wb-tab-desc">{tab.desc}</span>
+							</button>
+						))
+					}
+				</div>
+
+				<div class="mm-wb-footer">
+					<span class="mm-wb-hint" data-mm-hint-out>{tabs[0].hint}</span>
+					<a class="mm-wb-doclink" href={tabs[0].docHref} data-mm-doc-out>
+						<span data-mm-doc-text>{tabs[0].docLabel}</span>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+				</div>
+			</div>
+
+			<div class="mm-wb-stage" data-mm-wb-stage data-locale={isEn ? 'en' : 'zh'}>
+				<canvas class="mm-stage-canvas" data-mm-stage-canvas aria-hidden="true"></canvas>
+
+				<div class="mm-sim-stage-head" data-mm-sim-head>
+					<div class="mm-sim-badge-row">
+						<div class="mm-sim-live-pill">
+							<span class="mm-sim-live-dot" aria-hidden="true"></span>
+							<svg class="mm-sim-live-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12" />
+								<path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12" />
+								<path d="M14 10.5a1.5 1.5 0 0 1 3 0V12" />
+								<path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .208a6 6 0 0 1-5.012-2.7L5 16.5a1.5 1.5 0 0 1 2.31-1.91L8 15.5" />
+							</svg>
+							<span
+								class="mm-sim-live-text"
+								data-mm-sim-status
+								data-idle-text={isEn ? 'Live Interactive UI · Click screen' : '实时可交互真机 · 屏幕内按钮均可点击'}
+								data-active-text={isEn ? 'Interactive UI · Click freely' : '正在体验实时交互界面 · 可自由点按'}
+							>
+								{isEn ? 'Live Interactive UI · Click screen' : '实时可交互真机 · 屏幕内按钮均可点击'}
+							</span>
+						</div>
+
 						<button
 							type="button"
-							role="tab"
-							class="mm-wb-tab"
-							id={`mm-tab-${tab.id}`}
-							aria-selected={idx === 0 ? 'true' : 'false'}
-							aria-controls={`mm-panel-${tab.id}`}
-							data-mm-tab={idx}
-							data-mm-hint={tab.hint}
-							data-mm-doc-label={tab.docLabel}
-							data-mm-doc-href={tab.docHref}
+							class="mm-sim-reset-btn"
+							data-mm-sim-reset
+							aria-label={isEn ? 'Reset simulator screen' : '复位模拟器当前界面'}
 						>
-							<span class="mm-wb-tab-title">{tab.title}</span>
-							<span class="mm-wb-tab-desc">{tab.desc}</span>
+							<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+								<path d="M3 3v5h5" />
+							</svg>
+							<span>{isEn ? 'Reset' : '复位'}</span>
 						</button>
-					))
-				}
-			</div>
+					</div>
 
-			<div class="mm-wb-footer">
-				<span class="mm-wb-hint" data-mm-hint-out>{tabs[0].hint}</span>
-				<a class="mm-wb-doclink" href={tabs[0].docHref} data-mm-doc-out>
-					<span data-mm-doc-text>{tabs[0].docLabel}</span>
-					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M5 12h14" />
-						<path d="m12 5 7 7-7 7" />
-					</svg>
-				</a>
+					<div class="mm-sim-try-strip" role="group" aria-label={isEn ? 'Quick interactive actions' : '快捷交互试玩'}>
+						<span class="mm-sim-try-lbl">{isEn ? 'Try:' : '点一下试试：'}</span>
+						<button type="button" class="mm-sim-try-chip" data-mm-try-chip="0">
+							{isEn ? 'Base Shift' : '基建换班'}
+						</button>
+						<button type="button" class="mm-sim-try-chip" data-mm-try-chip="1">
+							{isEn ? 'Task Logs' : '任务日志'}
+						</button>
+						<button type="button" class="mm-sim-try-chip" data-mm-try-chip="2">
+							{isEn ? 'Touch Game' : '点按游戏窗'}
+						</button>
+					</div>
+				</div>
+
+				<MaaPhoneSim locale={isEn ? 'en' : 'zh'} preset="tasks" id="mm-hero-sim" />
 			</div>
 		</div>
-
-		<div class="mm-wb-stage">
-			<MaaPhoneSim locale={isEn ? 'en' : 'zh'} preset="tasks" id="mm-hero-sim" />
-		</div>
+		<div class="mm-wb-runway" data-mm-wb-runway aria-hidden="true"></div>
 	</div>
 </section>
 
 <script>
-	const syncHeader = () => {
-		if (window.scrollY > 10) {
-			document.documentElement.setAttribute('data-mm-scrolled', '');
-		} else {
-			document.documentElement.removeAttribute('data-mm-scrolled');
-		}
-	};
-	syncHeader();
-	window.addEventListener('scroll', syncHeader, { passive: true });
-
-	import { setMaaPhonePreset, type SimPreset } from '../scripts/maaPhoneSim';
-
-	const PRESET_MAP: SimPreset[] = ['tasks', 'copilot-search', 'schedule-edit', 'desktop'];
-
-	document.querySelectorAll<HTMLElement>('[data-mm-workbench]').forEach((root) => {
-		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mm-tab]'));
-		const simScreen = root.querySelector<HTMLElement>('[data-maa-sim-screen]');
-		const hintOut = root.querySelector<HTMLElement>('[data-mm-hint-out]');
-		const docOut = root.querySelector<HTMLAnchorElement>('[data-mm-doc-out]');
-		const docText = root.querySelector<HTMLElement>('[data-mm-doc-text]');
-
-		const activate = (index: number) => {
-			const safe = ((index % tabs.length) + tabs.length) % tabs.length;
-			tabs.forEach((btn, i) => btn.setAttribute('aria-selected', String(i === safe)));
-			setMaaPhonePreset(simScreen, PRESET_MAP[safe] || 'tasks');
-			const active = tabs[safe];
-			if (hintOut && active.dataset.mmHint) hintOut.textContent = active.dataset.mmHint;
-			if (docOut && active.dataset.mmDocHref) docOut.href = active.dataset.mmDocHref;
-			if (docText && active.dataset.mmDocLabel) docText.textContent = active.dataset.mmDocLabel;
-		};
-
-		tabs.forEach((btn, idx) => {
-			btn.addEventListener('click', () => activate(idx));
-			btn.addEventListener('keydown', (e) => {
-				if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-					e.preventDefault();
-					const next = (idx + 1) % tabs.length;
-					activate(next);
-					tabs[next].focus();
-				} else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-					e.preventDefault();
-					const prev = (idx - 1 + tabs.length) % tabs.length;
-					activate(prev);
-					tabs[prev].focus();
-				}
-			});
-		});
-	});
+	import { initLandingExperience } from '../scripts/landingCanvas';
+	initLandingExperience();
 </script>

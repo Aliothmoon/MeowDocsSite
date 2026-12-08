@@ -9,6 +9,7 @@ import {
 	renderCheckRow,
 	renderDivider,
 	renderFilterChipBox,
+	renderM3Slider,
 	renderOutlinedField,
 	renderRadio,
 	renderRecruitTimeSelector,
@@ -18,6 +19,7 @@ import {
 	renderTipContent,
 	renderTipIcon,
 	renderWeeklyScheduleSection,
+	updateM3SliderVisual,
 } from './simPrimitives';
 import type { SimHost, SimLocale } from './simTypes';
 
@@ -1147,15 +1149,13 @@ function renderBasePanel(state: BasicTasksState, host: SimHost): string {
 									: '若启用自定义换班，该字段仅针对 autofill 和使用工员编组的房间有效',
 								dormTipOpen,
 							)}
-							<input
-								type="range"
-								min="0"
-								max="100"
-								value="${b.dormThreshold}"
-								class="msim-slider"
-								data-field-id="base-dorm-slider"
-								data-input-act="bti-dorm-slider"
-							/>
+							${renderM3Slider({
+								fieldId: 'base-dorm-slider',
+								inputAct: 'bti-dorm-slider',
+								min: 0,
+								max: 100,
+								value: b.dormThreshold,
+							})}
 						</div>`
 						: ''
 				}
@@ -2742,6 +2742,7 @@ export function handleBasicTaskInput(
 
 		case 'bti-dorm-slider': {
 			state.base.dormThreshold = clampInt(value, 0, 100, 30);
+			updateM3SliderVisual(el);
 			const pctEl = root?.querySelector<HTMLElement>('[data-dorm-pct]');
 			if (pctEl) pctEl.textContent = `${state.base.dormThreshold}%`;
 			return true;

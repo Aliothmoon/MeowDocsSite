@@ -16,8 +16,8 @@ MaaMeow obtains system privileges through Shizuku (or Root). The Shizuku setup h
 
 :::caution[Special devices & OS limits]
 - **MediaTek Dimensity devices**: use the dedicated Shizuku build from the QQ group files if the standard one fails.
-- **Android 10 and below / Android-based HarmonyOS**: Wireless debugging is unavailable, so Shizuku must be started via USB ADB from a computer. Also, **background mode is not supported on Android 10 and below** (foreground mode only).
-- **HarmonyOS NEXT**: not supported.
+- **Android 10 and below / HarmonyOS 4 (and earlier)**: Wireless debugging is unavailable, so Shizuku must be started via USB ADB from a computer. Also, **background mode is not supported on Android 10 and below** (foreground mode only).
+- **HarmonyOS 5 / 6 / 7 (HarmonyOS NEXT)**: not supported.
 :::
 
 ## Prerequisite settings
@@ -37,7 +37,7 @@ Finish these Developer options and notification settings before pairing; skippin
 | --- | --- |
 | Xiaomi / Redmi (MIUI, HyperOS) | 1. Enable **USB debugging (Security settings)** — a separate toggle from "USB debugging" that requires a SIM card and a Xiaomi account.<br />2. Settings → Notifications → Notification style: switch to **Android (native)** style (can be skipped on HyperOS 3).<br />3. Avoid using the Security app's one-tap scan, which disables Developer options. |
 | OPPO / OnePlus (ColorOS), realme (realme UI) | 1. In **Developer options**, enable **Disable permission monitoring** (MaaMeow now checks this before starting tasks and warns if it is off).<br />2. On ColorOS 16.0.7+, it was renamed to **Disable system optimization** and hidden; see the fold-out below. |
-| Huawei (EMUI, Android-based HarmonyOS) | 1. In **Developer options**, enable **Allow ADB debugging in charge only mode**.<br />2. Turn off **Smart resolution** in display settings. |
+| Huawei (EMUI, HarmonyOS 4) | 1. In **Developer options**, enable **Allow ADB debugging in charge only mode**.<br />2. Turn off **Smart resolution** in display settings. |
 | Honor (MagicOS) | Turn off **Smart resolution** in display settings. |
 | Meizu (Flyme) | In **Developer options**, disable **Flyme payment protection**. |
 

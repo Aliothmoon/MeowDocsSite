@@ -47,7 +47,7 @@ export interface SimHost {
 	toggleTip(key: string): void;
 	showToast(zh: string, en: string): void;
 	startTaskRun(zhToast?: string, enToast?: string): void;
-	requestRender(): void;
+	requestRender(motion?: 'none' | 'page-fwd' | 'page-back' | 'detail'): void;
 	setThemeMode(mode: 'system' | 'white' | 'dark' | 'pure'): void;
 	getThemeMode(): 'system' | 'white' | 'dark' | 'pure';
 	setSeedIdx(idx: number): void;
@@ -59,4 +59,8 @@ export interface SimHost {
 	setLocaleOverride(loc: SimLocale | null): void;
 	openCopilotSearch(): void;
 	setAutoBattleCode(code: string, titleZh: string, titleEn: string): void;
+	spawnPallasCheer(originEl: HTMLElement): void;
+	openLogExportSheet(): void;
+	setCustomSeedHex(hex: string | null, hsv?: { h: number; s: number; v: number }): void;
+	getCustomSeedHsv(): { hex: string; h: number; s: number; v: number };
 }

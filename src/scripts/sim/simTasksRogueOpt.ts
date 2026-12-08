@@ -1639,7 +1639,7 @@ function renderCoreCharFeedback(
 									data-val="${index}:${escapeHtml(name)}"
 									style="width:100%;border:0;background:transparent;padding:5px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;"
 								>
-									${av ? `<img src="${escapeHtml(av)}" alt="" style="width:26px;height:26px;border-radius:4px;object-fit:cover;flex-shrink:0;" />` : ''}
+									${av ? `<img decoding="sync" src="${escapeHtml(av)}" alt="" style="width:26px;height:26px;border-radius:4px;object-fit:cover;flex-shrink:0;" />` : ''}
 									<span style="font-size:13px;line-height:18px;color:${isRec ? 'var(--m3-primary)' : 'var(--m3-on-surface)'};">${escapeHtml(name)}</span>
 								</button>
 							`;
@@ -1704,7 +1704,7 @@ function renderCoreCharSelector(
 
 	const avUrl = val.trim() !== '' ? getOperAvatar(val.trim(), host) : '';
 	const avHtml = avUrl
-		? `<img src="${escapeHtml(avUrl)}" alt="" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0;" />`
+		? `<img decoding="sync" src="${escapeHtml(avUrl)}" alt="" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0;" />`
 		: '';
 
 	return `
@@ -3363,7 +3363,7 @@ function renderOperPickerRows(op: OperProgressPanelState, host: SimHost): string
 					${isAdded ? 'disabled' : `data-act="ro-op-pick" data-val="${escapeHtml(entry.id)}"`}
 					style="width:100%;min-height:46px;border:0;border-bottom:0.5px solid var(--m3-outline-variant);background:transparent;padding:6px 4px;display:flex;align-items:center;gap:8px;text-align:left;cursor:${isAdded ? 'default' : 'pointer'};${isAdded ? 'opacity:0.55;' : ''}"
 				>
-					${av ? `<img src="${escapeHtml(av)}" alt="" style="width:32px;height:32px;border-radius:6px;object-fit:cover;flex-shrink:0;" />` : ''}
+					${av ? `<img decoding="sync" src="${escapeHtml(av)}" alt="" style="width:32px;height:32px;border-radius:6px;object-fit:cover;flex-shrink:0;" />` : ''}
 					<div style="flex:1;min-width:0;display:flex;flex-direction:column;">
 						<span style="font-size:14.5px;line-height:19px;color:var(--m3-on-surface);">${escapeHtml(name)}</span>
 						<span style="font-size:11px;line-height:14px;color:var(--m3-on-surface-variant);">${stars}</span>
@@ -3609,7 +3609,7 @@ function renderOperProgressCard(
 					data-val="${escapeHtml(plan.operId)}"
 					style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer;"
 				>
-					${av ? `<img src="${escapeHtml(av)}" alt="" style="width:34px;height:34px;border-radius:6px;object-fit:cover;flex-shrink:0;" />` : ''}
+					${av ? `<img decoding="sync" src="${escapeHtml(av)}" alt="" style="width:34px;height:34px;border-radius:6px;object-fit:cover;flex-shrink:0;" />` : ''}
 					<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;">
 						<span style="font-size:14.5px;font-weight:600;color:var(--m3-on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
 							${escapeHtml(operName)}
@@ -4850,7 +4850,7 @@ export function handleRogueOptInput(
 			if (avSlot) {
 				const avUrl = nowFilled ? getOperAvatar(value.trim(), host) : '';
 				avSlot.innerHTML = avUrl
-					? `<img src="${escapeHtml(avUrl)}" alt="" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0;" />`
+					? `<img decoding="sync" src="${escapeHtml(avUrl)}" alt="" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0;" />`
 					: '';
 			}
 			const clearSlot = box.querySelector<HTMLElement>('[data-core-clear]');

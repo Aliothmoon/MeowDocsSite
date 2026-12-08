@@ -1,41 +1,41 @@
 /* 主题色与全站阅读排版系统（暗亮双色自适应） */
 :root {
-	--sl-color-accent-low: #2a1e3d;
-	--sl-color-accent: #8b5cf6;
-	--sl-color-accent-high: #d6c4ff;
+	--sl-color-accent-low: #192b48;
+	--sl-color-accent: #5b93e6;
+	--sl-color-accent-high: #c8dfff;
 	--sl-font: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
 		'Microsoft YaHei', sans-serif;
 	--sl-nav-gap: 0.75rem;
 
-	/* 文档内页专用柔和层次变量（暗色） */
-	--doc-bg: #0b0b10;
-	--doc-surface: #12121a;
-	--doc-surface-hover: #181824;
-	--doc-table-head: #15151f;
-	--doc-hairline: rgba(255, 255, 255, 0.085);
-	--doc-hairline-strong: rgba(255, 255, 255, 0.14);
-	--doc-text: #c9c9d8;
-	--doc-heading: #f4f4f8;
-	--doc-muted: #9494a8;
+	/* 文档内页专用柔和层次变量（暗色 · 对齐 MaaMeow 暖黑与钴蓝体系） */
+	--doc-bg: #0e0e11;
+	--doc-surface: #151519;
+	--doc-surface-hover: #1c1c22;
+	--doc-table-head: #18181d;
+	--doc-hairline: rgba(244, 241, 236, 0.085);
+	--doc-hairline-strong: rgba(244, 241, 236, 0.15);
+	--doc-text: #cfcdc8;
+	--doc-heading: #f3f1ed;
+	--doc-muted: #9a9791;
 	--doc-img-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
 }
 
 :root[data-theme='light'] {
-	--sl-color-accent-low: #ede4ff;
-	--sl-color-accent: #6d3ff0;
-	--sl-color-accent-high: #2e1a6b;
+	--sl-color-accent-low: #e3ecf8;
+	--sl-color-accent: #2563c2;
+	--sl-color-accent-high: #133978;
 
-	/* 文档内页专用柔和层次变量（亮色） */
-	--doc-bg: #ffffff;
-	--doc-surface: #f8f8fb;
-	--doc-surface-hover: #f0f0f7;
-	--doc-table-head: #f4f4f9;
-	--doc-hairline: rgba(15, 15, 24, 0.085);
-	--doc-hairline-strong: rgba(15, 15, 24, 0.15);
-	--doc-text: #353545;
-	--doc-heading: #111118;
-	--doc-muted: #5e5e72;
-	--doc-img-shadow: 0 10px 28px -12px rgba(15, 15, 24, 0.16);
+	/* 文档内页专用柔和层次变量（亮色 · 暖白纸感与钴蓝体系） */
+	--doc-bg: #fcfbf9;
+	--doc-surface: #f5f3ee;
+	--doc-surface-hover: #ece9e1;
+	--doc-table-head: #f0ede7;
+	--doc-hairline: rgba(28, 27, 24, 0.09);
+	--doc-hairline-strong: rgba(28, 27, 24, 0.16);
+	--doc-text: #33312d;
+	--doc-heading: #181715;
+	--doc-muted: #605d56;
+	--doc-img-shadow: 0 10px 28px -12px rgba(24, 23, 21, 0.14);
 }
 
 /* =========================================================
@@ -269,9 +269,8 @@ html:not([data-has-hero]) starlight-toc a {
 	margin-block: 1.75rem;
 	padding: 1.15rem 1.35rem;
 	border-radius: 0.75rem;
-	border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 55%, transparent);
-	border-inline-start: 3px solid var(--sl-color-asides-text-accent);
-	background: color-mix(in srgb, var(--sl-color-asides-text-accent) 7%, var(--doc-surface));
+	border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 48%, var(--doc-hairline));
+	background: color-mix(in srgb, var(--sl-color-asides-text-accent) 6%, var(--doc-surface));
 }
 
 .sl-markdown-content .starlight-aside__title {

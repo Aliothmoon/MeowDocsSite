@@ -335,6 +335,7 @@
 }
 
 .msim-icon-btn {
+	position: relative;
 	width: 36px;
 	height: 36px;
 	border-radius: 18px;
@@ -344,15 +345,62 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	line-height: 0;
 	cursor: pointer;
 	padding: 0;
+	flex-shrink: 0;
 	transition: background-color 120ms ease;
+}
+.msim-icon-btn svg {
+	display: block;
+	flex-shrink: 0;
 }
 .msim-icon-btn:hover {
 	background: var(--m3-primary-alpha-08);
 }
 .msim-icon-btn.is-primary {
 	color: var(--m3-primary);
+}
+
+/* Crisp Material 3 PlainTooltip on Web Hover / Focus (smart edge-clamping inside 395px phone) */
+.msim-icon-btn[data-sim-tip]::after {
+	content: attr(data-sim-tip);
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 50%;
+	transform: translate(-50%, -2px);
+	padding: 4px 8px;
+	border-radius: 5px;
+	background: var(--m3-on-surface);
+	color: var(--m3-surface);
+	font-size: 11.5px;
+	line-height: 15px;
+	font-weight: 500;
+	white-space: nowrap;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	z-index: 65;
+	transition: opacity 110ms ease, transform 110ms cubic-bezier(0.22, 1, 0.36, 1), visibility 110ms;
+}
+.msim-icon-btn.is-tip-end[data-sim-tip]::after,
+.msim-topbar-actions > .msim-icon-btn:last-child[data-sim-tip]::after {
+	left: auto;
+	right: 0;
+	transform: translate(0, -2px);
+}
+.msim-icon-btn[data-sim-tip]:hover::after,
+.msim-icon-btn[data-sim-tip]:focus-visible::after {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+}
+.msim-icon-btn.is-tip-end[data-sim-tip]:hover::after,
+.msim-icon-btn.is-tip-end[data-sim-tip]:focus-visible::after,
+.msim-topbar-actions > .msim-icon-btn:last-child[data-sim-tip]:hover::after,
+.msim-topbar-actions > .msim-icon-btn:last-child[data-sim-tip]:focus-visible::after {
+	transform: translate(0, 0);
 }
 
 /* Material 3 Switch (52x32dp) */
@@ -1045,6 +1093,7 @@
 	flex-shrink: 0;
 	white-space: nowrap;
 	overflow: hidden;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .msim-task-action-btn.has-border {
@@ -1089,6 +1138,7 @@
 	gap: 6px;
 	cursor: pointer;
 	flex-shrink: 0;
+	transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .msim-task-row[data-selected='true'] {
@@ -1112,6 +1162,8 @@
 
 /* Right ConfigurationPanel Card */
 .msim-config-card {
+	position: relative;
+	overflow: hidden;
 	flex: 1;
 	min-width: 0;
 	min-height: 0;
@@ -1120,6 +1172,44 @@
 	padding: 8px 10px 10px;
 	display: flex;
 	flex-direction: column;
+}
+
+.msim-config-slot {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--m3-surface);
+}
+
+.msim-config-ghost {
+	position: absolute !important;
+	top: 8px !important;
+	right: 10px !important;
+	bottom: 10px !important;
+	left: 10px !important;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--m3-surface);
+	pointer-events: none !important;
+}
+
+.msim-config-dissolve {
+	position: relative;
+	z-index: 2;
+	animation: msim-config-dissolve-in 120ms linear both;
+}
+
+@keyframes msim-config-dissolve-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
 }
 
 .msim-cfg-tabs {
@@ -2260,6 +2350,7 @@
 	flex-direction: column;
 	width: 100%;
 	height: 100%;
+	background: var(--m3-bg);
 }
 
 .msim-panel-body-host {
@@ -2278,6 +2369,7 @@
 	flex-direction: column;
 	width: 100%;
 	height: 100%;
+	background: var(--m3-bg);
 }
 
 .msim-ghost-layer {
@@ -2341,8 +2433,9 @@
 }
 
 .msim-tip-box,
+.msim-tip-surface,
 .msim-cdk-drawer {
-	animation: msim-expand-in 200ms cubic-bezier(0.32, 0.72, 0, 1);
+	animation: msim-expand-in 180ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 @keyframes msim-expand-in {
 	from {
@@ -2974,13 +3067,152 @@
 	}
 }
 
-/* Material3 Slider */
-.msim-slider {
+/* Jetpack Compose Material 3 Expressive Slider (composeBom 2026.11.01: 16dp track + 4x44dp vertical handle + 6dp gap + 4dp stop dot) */
+.msim-m3-slider {
+	position: relative;
 	width: 100%;
-	height: 22px;
-	accent-color: var(--m3-primary);
-	cursor: pointer;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	user-select: none;
+}
+
+.msim-m3-slider-track-active {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	transform: translateY(-50%);
+	height: 16px;
+	width: max(0px, calc(2px + var(--p, 0) * (100% - 4px) - 8px));
+	background: var(--m3-primary);
+	border-radius: 8px 2px 2px 8px;
+	pointer-events: none;
+}
+
+.msim-m3-slider-track-inactive {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	left: min(100%, calc(2px + var(--p, 0) * (100% - 4px) + 8px));
+	transform: translateY(-50%);
+	height: 16px;
+	background: var(--m3-secondary-container);
+	border-radius: 2px 8px 8px 2px;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.msim-m3-slider-stop {
+	position: absolute;
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--m3-primary);
+}
+
+.msim-m3-slider-thumb {
+	position: absolute;
+	top: 50%;
+	left: calc(2px + var(--p, 0) * (100% - 4px));
+	transform: translate(-50%, -50%);
+	width: 4px;
+	height: 44px;
+	border-radius: 2px;
+	background: var(--m3-primary);
+	pointer-events: none;
+	transition: width 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msim-m3-slider:has(.msim-m3-slider-input:active) .msim-m3-slider-thumb {
+	width: 2px;
+}
+
+.msim-m3-slider-input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
 	margin: 0;
+	cursor: pointer;
+	z-index: 3;
+}
+
+/* Floating PallasSpeak Cheers Layer & LogExport ModalBottomSheet */
+.msim-pallas-cheer {
+	position: absolute;
+	pointer-events: none;
+	z-index: 80;
+	font-size: 15px;
+	line-height: 1;
+	white-space: nowrap;
+	animation: msim-pallas-cheer-float 900ms linear forwards;
+}
+
+@keyframes msim-pallas-cheer-float {
+	0% {
+		opacity: 1;
+		transform: translate(-50%, -50%);
+	}
+	50% {
+		opacity: 0.75;
+		transform: translate(calc(-50% + var(--cheer-dx, 0px) * 0.5), calc(-50% - 40px));
+	}
+	100% {
+		opacity: 0;
+		transform: translate(calc(-50% + var(--cheer-dx, 0px)), calc(-50% - 80px));
+	}
+}
+
+.msim-sheet-scrim {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.42);
+	z-index: 48;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	animation: msim-fade-in 150ms linear;
+}
+
+.msim-bottom-sheet {
+	display: flex;
+	flex-direction: column;
+	background: var(--m3-surface-low);
+	border-radius: 24px 24px 0 0;
+	padding: 10px 0 14px;
+	box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.32);
+	animation: msim-sheet-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.msim-sheet-handle {
+	width: 32px;
+	height: 4px;
+	border-radius: 2px;
+	background: var(--m3-on-surface-variant);
+	opacity: 0.4;
+	margin: 2px auto 10px;
+}
+
+.msim-sheet-item {
+	width: 100%;
+	border: 0;
+	background: transparent;
+	color: var(--m3-on-surface);
+	padding: 14px 20px;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-size: 15.5px;
+	cursor: pointer;
+	text-align: left;
+	transition: background-color 120ms ease;
+}
+.msim-sheet-item:hover {
+	background: var(--m3-primary-alpha-08);
 }
 
 /* Infrast Facility List & Mall Priority / Blacklist Boxes */
@@ -3138,4 +3370,162 @@
 	opacity: 0.65;
 	flex-shrink: 0;
 	margin-top: 2px;
+}
+
+/* ==========================================================================
+   Interactive Touch Guide Overlay, Android Tap Ripple & Desktop Hover States
+   ========================================================================== */
+@keyframes msim-guide-breathe {
+	0%,
+	100% {
+		transform: scale(0.92);
+		opacity: 0.72;
+	}
+	50% {
+		transform: scale(1.42);
+		opacity: 0.14;
+	}
+}
+
+@keyframes msim-user-tap-out {
+	0% {
+		transform: translate(-50%, -50%) scale(0.35);
+		opacity: 0.75;
+	}
+	100% {
+		transform: translate(-50%, -50%) scale(1.55);
+		opacity: 0;
+	}
+}
+
+.msim-touch-guide {
+	position: absolute;
+	left: 72px;
+	top: 268px;
+	z-index: 60;
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	opacity: 0;
+	transform: translate(-13px, -13px);
+	transition: left 310ms cubic-bezier(0.22, 1, 0.36, 1),
+		top 310ms cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msim-touch-guide[data-visible='true'] {
+	opacity: 1;
+}
+
+.msim-touch-guide[data-label-side='left'] {
+	flex-direction: row-reverse;
+	transform: translate(calc(-100% + 13px), -13px);
+}
+
+.msim-touch-guide[data-pressing='true'] .msim-touch-guide-ring {
+	transform: scale(0.84);
+}
+
+.msim-touch-guide-ring {
+	position: relative;
+	width: 26px;
+	height: 26px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.msim-touch-guide-pulse {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1.5px solid #84b3f7;
+	background: rgba(91, 147, 230, 0.22);
+	animation: msim-guide-breathe 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.msim-touch-guide-core {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #ffffff;
+	border: 2px solid #2b6bca;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+
+.msim-touch-guide-hand {
+	position: absolute;
+	right: -5px;
+	bottom: -6px;
+	color: #ffffff;
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
+}
+
+.msim-touch-guide-pill {
+	padding: 4px 9px;
+	border-radius: 999px;
+	background: rgba(20, 22, 28, 0.9);
+	border: 1px solid rgba(132, 179, 247, 0.46);
+	color: #f4f6fb;
+	font-size: 11.5px;
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+	box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.52);
+}
+
+:root[data-theme='light'] .msim-touch-guide-pill {
+	background: rgba(25, 28, 35, 0.9);
+	border-color: rgba(132, 179, 247, 0.5);
+	color: #ffffff;
+}
+
+.msim-user-tap {
+	position: absolute;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border: 1.5px solid rgba(132, 179, 247, 0.85);
+	background: rgba(132, 179, 247, 0.24);
+	pointer-events: none;
+	z-index: 62;
+	animation: msim-user-tap-out 390ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.msim-touch-guide-pulse {
+		animation: none;
+	}
+}
+
+/* Crisp Desktop Hover State-Layers Inside Phone Screen */
+@media (hover: hover) {
+	.msim-task-row:hover:not([data-selected='true']) {
+		background: var(--m3-surface-high);
+		border-color: var(--m3-outline-30);
+	}
+
+	.msim-subtab:hover:not([data-active='true']) {
+		color: var(--m3-on-surface);
+		background: var(--m3-primary-alpha-08);
+		border-radius: 6px;
+	}
+
+	.msim-nav-item:hover:not([data-active='true']) {
+		color: var(--m3-on-surface);
+	}
+
+	.msim-fchip:hover:not([data-selected='true']),
+	.msim-seg-btn:hover:not([data-active='true']),
+	.msim-task-action-btn:hover:not([data-active='true']) {
+		background: var(--m3-primary-alpha-08);
+	}
+
+	.msim-vd-expanded:hover {
+		box-shadow: 0 0 0 1.5px var(--m3-primary-alpha-50), 0 4px 12px rgba(0, 0, 0, 0.3);
+	}
 }

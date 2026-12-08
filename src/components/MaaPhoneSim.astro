@@ -23,7 +23,20 @@ const mirrorHref = isEn
 	: 'https://mirrorchyan.com/zh/projects?rid=MAA&os=android&channel=stable&source=maameow-web';
 ---
 
-<div class={`mm-phone${compact ? ' mm-phone-compact' : ''}`}>
+<div class={`mm-phone-unit${compact ? ' is-compact' : ''}`}>
+	{compact && (
+		<div class="mm-sim-mini-pill">
+			<span class="mm-sim-live-dot" aria-hidden="true"></span>
+			<svg class="mm-sim-live-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12" />
+				<path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12" />
+				<path d="M14 10.5a1.5 1.5 0 0 1 3 0V12" />
+				<path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2 .208a6 6 0 0 1-5.012-2.7L5 16.5a1.5 1.5 0 0 1 2.31-1.91L8 15.5" />
+			</svg>
+			<span>{isEn ? 'Live UI · Click switches & update sources' : '实时可交互 · 可点击切换开关与下载源'}</span>
+		</div>
+	)}
+<div class={`mm-phone${compact ? ' mm-phone-compact' : ''}`} data-mm-phone-frame>
 	<div
 		class="mm-phone-screen"
 		id={id}
@@ -51,44 +64,67 @@ const mirrorHref = isEn
 			{
 				preset === 'home' ? (
 					<div class="msim-app-body">
-						<div class="msim-topbar">
-							<h3 class="msim-topbar-title">MAA</h3>
-						</div>
-						<div class="msim-home-list">
-							<div class="msim-card msim-home-info-card">
-								<div class="msim-kv-row">
-									<span class="msim-kv-key">{isEn ? 'Screen Resolution' : '屏幕分辨率'}</span>
-									<span class="msim-kv-val is-lg">1220 × 2712</span>
+						<div class="msim-page-host" data-page-host>
+							<div class="msim-page-inner">
+								<div class="msim-topbar">
+									<h3 class="msim-topbar-title">MAA</h3>
 								</div>
-								<div class="msim-kv-row">
-									<span class="msim-kv-key">{isEn ? 'Service Status' : '服务状态'}</span>
-									<span class="msim-kv-val" style="color:var(--m3-primary);">
-										<span class="msim-status-dot" />
-										<span>{isEn ? 'Ready' : '就绪'}</span>
-									</span>
+								<div class="msim-home-list">
+									<div class="msim-card msim-home-info-card">
+										<div class="msim-kv-row">
+											<span class="msim-kv-key">{isEn ? 'Screen Resolution' : '屏幕分辨率'}</span>
+											<span class="msim-kv-val is-lg">1220 × 2712</span>
+										</div>
+										<div class="msim-kv-row">
+											<span class="msim-kv-key">{isEn ? 'Service Status' : '服务状态'}</span>
+											<span class="msim-kv-val" style="color:var(--m3-primary);">
+												<span class="msim-status-dot" />
+												<span>{isEn ? 'Ready' : '就绪'}</span>
+											</span>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>
+						<div data-overlay-host />
 					</div>
 				) : (
 					<div class="msim-app-body">
-						<div class="msim-tasks-shell">
-							<div class="msim-vd-wrap" data-collapsed="false">
-								<div class="msim-vd-expanded">
-									<img class="msim-vd-img" src={vdBattle1Asset.src} alt="Arknights virtual display" />
-									<span class="msim-vd-fps">60 FPS</span>
-									<span class="msim-vd-status">
-										<span class="msim-vd-dot" />
-										<span>{isEn ? 'Task running' : '任务运行中'}</span>
-									</span>
+						<div class="msim-page-host" data-page-host>
+							<div class="msim-page-inner">
+								<div class="msim-tasks-shell">
+									<div class="msim-vd-wrap" data-collapsed="false">
+										<div class="msim-vd-expanded" data-act="vd-touch">
+											<img decoding="sync" class="msim-vd-img" src={vdBattle1Asset.src} alt="Arknights virtual display" />
+											<span class="msim-vd-fps">60 FPS</span>
+											<span class="msim-vd-status">
+												<span class="msim-vd-dot" />
+												<span>{isEn ? 'Task running' : '任务运行中'}</span>
+											</span>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>
+						<div data-overlay-host />
 					</div>
 				)
 			}
 		</div>
+		<div class="msim-touch-guide" data-msim-guide data-label-side="right" aria-hidden="true">
+			<span class="msim-touch-guide-ring">
+				<span class="msim-touch-guide-pulse"></span>
+				<span class="msim-touch-guide-core"></span>
+				<svg class="msim-touch-guide-hand" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="rgba(12,14,18,0.72)" stroke-width="1.35" stroke-linejoin="round">
+					<path d="M9.5 3.5a1.75 1.75 0 0 1 3.5 0v6.2l.85-.28a1.65 1.65 0 0 1 2.1.95l.32-.08a1.65 1.65 0 0 1 2.02 1.15l.25-.04A1.65 1.65 0 0 1 20.5 13v3.2A5.3 5.3 0 0 1 15.2 21.5h-2.55a5.3 5.3 0 0 1-4.45-2.42l-2.32-3.58a1.6 1.6 0 0 1 2.42-2.06l1.2 1.1V3.5Z" />
+				</svg>
+			</span>
+			<span class="msim-touch-guide-pill" data-msim-guide-text>
+				{isEn ? 'Click to interact' : '可直接点击操作'}
+			</span>
+		</div>
 	</div>
+</div>
 </div>
 
 <script>

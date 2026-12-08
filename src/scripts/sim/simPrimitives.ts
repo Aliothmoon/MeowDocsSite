@@ -260,3 +260,45 @@ export function renderWeeklyScheduleSection(opts: {
 export function renderStageBadge(text: string): string {
 	return `<span class="msim-primary-badge">${escapeHtml(text)}</span>`;
 }
+
+export function renderM3Slider(opts: {
+	fieldId: string;
+	inputAct: string;
+	min: number;
+	max: number;
+	step?: number;
+	value: number;
+}): string {
+	const span = Math.max(0.0001, opts.max - opts.min);
+	const ratio = Math.max(0, Math.min(1, (opts.value - opts.min) / span));
+	const step = opts.step ?? 1;
+	return `
+		<div class="msim-m3-slider" style="--p:${ratio.toFixed(4)};">
+			<div class="msim-m3-slider-track-active"></div>
+			<div class="msim-m3-slider-thumb"></div>
+			<div class="msim-m3-slider-track-inactive">
+				<span class="msim-m3-slider-stop"></span>
+			</div>
+			<input
+				type="range"
+				class="msim-m3-slider-input"
+				min="${opts.min}"
+				max="${opts.max}"
+				step="${step}"
+				value="${opts.value}"
+				data-field-id="${escapeHtml(opts.fieldId)}"
+				data-input-act="${escapeHtml(opts.inputAct)}"
+			/>
+		</div>
+	`;
+}
+
+export function updateM3SliderVisual(inputEl: HTMLInputElement): void {
+	const wrap = inputEl.closest<HTMLElement>('.msim-m3-slider');
+	if (!wrap) return;
+	const min = parseFloat(inputEl.min || '0');
+	const max = parseFloat(inputEl.max || '100');
+	const val = parseFloat(inputEl.value || String(min));
+	const ratio = Math.max(0, Math.min(1, (val - min) / Math.max(0.0001, max - min)));
+	wrap.style.setProperty('--p', ratio.toFixed(4));
+}

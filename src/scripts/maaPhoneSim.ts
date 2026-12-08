@@ -85,6 +85,30 @@ interface ScheduleItem {
 	exitApp: boolean;
 }
 
+type ScheduleSubView = null | 'wake' | 'blacklist' | 'triglog';
+
+interface BlacklistAppItem {
+	pkg: string;
+	zh: string;
+	en: string;
+	color: string;
+	abbr: string;
+	checked: boolean;
+}
+
+interface TriggerLogEntry {
+	id: string;
+	strategyZh: string;
+	strategyEn: string;
+	status: 'started' | 'skipped_lock' | 'skipped_blacklist';
+	scheduledAt: string;
+	triggeredAt: string;
+	modeZh: string;
+	modeEn: string;
+	linesZh: string[];
+	linesEn: string[];
+}
+
 interface InternalAssets extends SimAssets {
 	mirrorHref: string;
 }
@@ -99,6 +123,7 @@ interface SimState {
 	themeMode: 'system' | 'white' | 'dark' | 'pure';
 	seedIdx: number;
 	themeColorSource: 'builtin' | 'system' | 'custom';
+	customSeedHsv: { h: number; s: number; v: number; hex: string };
 	liveStyle: 'island' | 'aosp' | 'plain';
 
 	serviceActive: boolean;
@@ -135,12 +160,29 @@ interface SimState {
 	otherPanels: OtherPanelsState;
 
 	scheduleEditingId: string | null;
+	scheduleSubView: ScheduleSubView;
 	schedules: ScheduleItem[];
 	draftSchedule: ScheduleItem;
 	schedAdvTab: 'trigger' | 'running' | 'finish';
 	timePickerOpen: boolean;
 	pickerHour: number;
 	pickerMin: number;
+	wakeUnlock: {
+		mode: 'swipe' | 'gesture' | 'pin';
+		stepsExpanded: boolean;
+		recording: boolean;
+		pin: string;
+		pinVisible: boolean;
+		useAlarmClock: boolean;
+	};
+	appBlacklist: {
+		query: string;
+		apps: BlacklistAppItem[];
+	};
+	triggerLogs: {
+		selectedId: string | null;
+		items: TriggerLogEntry[];
+	};
 
 	islandExpanded: boolean;
 	islandStepIdx: number;
@@ -149,6 +191,7 @@ interface SimState {
 	pipControlsOpen: boolean;
 	pipClosed: boolean;
 
+	logExportSheetOpen: boolean;
 	infoDialog: { title: string; body: string; linkUrl?: string; linkLabel?: string } | null;
 	toastMsg: string | null;
 }
@@ -160,6 +203,311 @@ function hexToRgba(hex: string, alpha: number): string {
 	const g = (num >> 8) & 255;
 	const b = num & 255;
 	return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+const TRANSIENT_MOTION_CLASSES = [
+	'msim-enter-fwd',
+	'msim-enter-back',
+	'msim-enter-sheet',
+	'msim-enter-desktop',
+	'msim-enter-launch',
+	'msim-config-dissolve',
+];
+
+const PERSISTENT_TRANSIENT_NODES = [
+	'msim-ghost-layer',
+	'msim-config-ghost',
+	'msim-touch-ripple',
+	'msim-pallas-cheer',
+];
+
+const PALLAS_CHEER_CHARS = ['💃', '🕺', '🍷', '🍸', '🍺', '🍻', '🥃', '🍶'];
+
+function hsvToRgb(h: number, s: number, v: number): [number, number, number] {
+	const hue = ((h % 360) + 360) % 360;
+	const sat = Math.max(0, Math.min(1, s));
+	const val = Math.max(0, Math.min(1, v));
+	const c = val * sat;
+	const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+	const m = val - c;
+	let r1 = 0;
+	let g1 = 0;
+	let b1 = 0;
+	if (hue < 60) [r1, g1, b1] = [c, x, 0];
+	else if (hue < 120) [r1, g1, b1] = [x, c, 0];
+	else if (hue < 180) [r1, g1, b1] = [0, c, x];
+	else if (hue < 240) [r1, g1, b1] = [0, x, c];
+	else if (hue < 300) [r1, g1, b1] = [x, 0, c];
+	else [r1, g1, b1] = [c, 0, x];
+	return [Math.round((r1 + m) * 255), Math.round((g1 + m) * 255), Math.round((b1 + m) * 255)];
+}
+
+function hsvToHex(h: number, s: number, v: number): string {
+	const [r, g, b] = hsvToRgb(h, s, v);
+	return `#${[r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+}
+
+function hexToHsv(hex: string): { h: number; s: number; v: number } {
+	const clean = hex.replace('#', '');
+	const num = parseInt(clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean, 16);
+	const r = ((num >> 16) & 255) / 255;
+	const g = ((num >> 8) & 255) / 255;
+	const b = (num & 255) / 255;
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	const d = max - min;
+	let h = 0;
+	if (d > 0.00001) {
+		if (max === r) h = 60 * (((g - b) / d) % 6);
+		else if (max === g) h = 60 * ((b - r) / d + 2);
+		else h = 60 * ((r - g) / d + 4);
+	}
+	if (h < 0) h += 360;
+	const s = max === 0 ? 0 : d / max;
+	return { h, s, v: max };
+}
+
+function deriveCustomM3Palette(
+	hsv: { h: number; s: number; v: number; hex: string },
+	isLight: boolean,
+): { primary: string; onPrimary: string; primaryContainer: string; onPrimaryContainer: string } {
+	const matched = THEME_SEEDS.find((sd) => sd.seed.toUpperCase() === hsv.hex.toUpperCase());
+	if (matched) {
+		return isLight ? matched.light : matched.dark;
+	}
+	const { h, s, v } = hsv;
+	if (isLight) {
+		return {
+			primary: hsvToHex(h, Math.max(0.45, Math.min(0.92, s * 0.95)), Math.min(0.74, Math.max(0.32, v * 0.82))),
+			onPrimary: '#FFFFFF',
+			primaryContainer: hsvToHex(h, Math.min(0.26, s * 0.34), 0.96),
+			onPrimaryContainer: hsvToHex(h, Math.min(0.88, Math.max(0.4, s)), 0.25),
+		};
+	}
+	return {
+		primary: hsvToHex(h, Math.min(0.48, Math.max(0.22, s * 0.58)), Math.max(0.82, Math.min(0.98, 0.72 + v * 0.26))),
+		onPrimary: hsvToHex(h, Math.min(0.84, Math.max(0.4, s)), 0.28),
+		primaryContainer: hsvToHex(h, Math.min(0.78, Math.max(0.35, s * 0.88)), 0.44),
+		onPrimaryContainer: hsvToHex(h, Math.min(0.24, s * 0.3), 0.96),
+	};
+}
+
+let cachedHueWheelCanvas: HTMLCanvasElement | null = null;
+
+function getHueWheelBaseCanvas(): HTMLCanvasElement | null {
+	if (typeof document === 'undefined') return null;
+	if (cachedHueWheelCanvas) return cachedHueWheelCanvas;
+	const size = 448;
+	const cx = size / 2;
+	const cy = size / 2;
+	const radius = 200;
+	const c = document.createElement('canvas');
+	c.width = size;
+	c.height = size;
+	const ctx = c.getContext('2d');
+	if (!ctx) return null;
+	const img = ctx.createImageData(size, size);
+	const data = img.data;
+	for (let y = 0; y < size; y++) {
+		const dy = y + 0.5 - cy;
+		for (let x = 0; x < size; x++) {
+			const dx = x + 0.5 - cx;
+			const dist = Math.hypot(dx, dy);
+			if (dist > radius + 1.5) continue;
+			const alpha = dist <= radius - 0.5 ? 255 : Math.max(0, Math.min(255, Math.round(((radius + 1.5 - dist) / 2) * 255)));
+			let angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+			if (angle < 0) angle += 360;
+			const sat = Math.min(1, dist / radius);
+			const [r, g, b] = hsvToRgb(angle, sat, 1);
+			const idx = (y * size + x) * 4;
+			data[idx] = r;
+			data[idx + 1] = g;
+			data[idx + 2] = b;
+			data[idx + 3] = alpha;
+		}
+	}
+	ctx.putImageData(img, 0, 0);
+	cachedHueWheelCanvas = c;
+	return c;
+}
+
+let sharedMorphTemplate: HTMLTemplateElement | null = null;
+
+function getMorphNodeKey(node: Node): string | null {
+	if (node.nodeType !== 1) return null;
+	const el = node as Element;
+	const mk = el.getAttribute('data-morph-key');
+	if (mk) return `mk:${mk}`;
+	const sk = el.getAttribute('data-scroll-key');
+	if (sk) return `sk:${sk}`;
+	const fid = el.getAttribute('data-field-id');
+	if (fid) return `fid:${fid}`;
+	const act = el.getAttribute('data-act');
+	const val = el.getAttribute('data-val');
+	if (act) return `act:${el.tagName}:${act}:${val ?? ''}`;
+	return null;
+}
+
+function canMorphElement(a: Element, b: Element): boolean {
+	if (a.tagName !== b.tagName || a.namespaceURI !== b.namespaceURI) return false;
+	if ((a.getAttribute('data-morph-key') || '') !== (b.getAttribute('data-morph-key') || '')) return false;
+	if ((a.getAttribute('data-scroll-key') || '') !== (b.getAttribute('data-scroll-key') || '')) return false;
+	if ((a.getAttribute('data-field-id') || '') !== (b.getAttribute('data-field-id') || '')) return false;
+	if ((a.getAttribute('data-act') || '') !== (b.getAttribute('data-act') || '')) return false;
+	if ((a.getAttribute('data-val') || '') !== (b.getAttribute('data-val') || '')) return false;
+	return true;
+}
+
+function syncElementAttrsAndProps(liveEl: Element, nextEl: Element): void {
+	const keepMotion = TRANSIENT_MOTION_CLASSES.filter((c) => liveEl.classList.contains(c));
+	const liveAttrs = liveEl.attributes;
+	for (let i = liveAttrs.length - 1; i >= 0; i--) {
+		const name = liveAttrs[i].name;
+		if (!nextEl.hasAttribute(name)) {
+			liveEl.removeAttribute(name);
+		}
+	}
+	const nextAttrs = nextEl.attributes;
+	for (let i = 0; i < nextAttrs.length; i++) {
+		const { name, value } = nextAttrs[i];
+		if (liveEl.getAttribute(name) !== value) {
+			liveEl.setAttribute(name, value);
+		}
+	}
+	if (keepMotion.length > 0) {
+		liveEl.classList.add(...keepMotion);
+	}
+	if (liveEl instanceof HTMLInputElement && nextEl instanceof HTMLInputElement) {
+		if (liveEl.disabled !== nextEl.disabled) liveEl.disabled = nextEl.disabled;
+		if (liveEl.type === 'checkbox' || liveEl.type === 'radio') {
+			if (liveEl.checked !== nextEl.checked) liveEl.checked = nextEl.checked;
+		}
+		if (document.activeElement !== liveEl) {
+			if (liveEl.value !== nextEl.value) liveEl.value = nextEl.value;
+		} else if (nextEl.value === '' && liveEl.value !== '') {
+			liveEl.value = '';
+		}
+	}
+}
+
+function morphChildren(liveParent: Element, nextParent: ParentNode): void {
+	const rawLive = Array.from(liveParent.childNodes);
+	const liveNodes = rawLive.filter(
+		(n) => !(n instanceof Element && PERSISTENT_TRANSIENT_NODES.some((cls) => n.classList.contains(cls))),
+	);
+	const nextNodes = Array.from(nextParent.childNodes);
+
+	const liveKeyCounts = new Map<string, number>();
+	for (const n of liveNodes) {
+		const k = getMorphNodeKey(n);
+		if (k) liveKeyCounts.set(k, (liveKeyCounts.get(k) || 0) + 1);
+	}
+	const nextKeyCounts = new Map<string, number>();
+	for (const n of nextNodes) {
+		const k = getMorphNodeKey(n);
+		if (k) nextKeyCounts.set(k, (nextKeyCounts.get(k) || 0) + 1);
+	}
+
+	const keyedLive = new Map<string, Element>();
+	for (const n of liveNodes) {
+		const k = getMorphNodeKey(n);
+		if (k && liveKeyCounts.get(k) === 1 && nextKeyCounts.get(k) === 1) {
+			keyedLive.set(k, n as Element);
+		}
+	}
+
+	const usedLive = new Set<Node>();
+	let unkeyedCursor = 0;
+
+	for (let i = 0; i < nextNodes.length; i++) {
+		const nextNode = nextNodes[i];
+		const nextKey = getMorphNodeKey(nextNode);
+		let matched: Node | null = null;
+
+		if (nextKey && keyedLive.has(nextKey)) {
+			const cand = keyedLive.get(nextKey)!;
+			if (canMorphElement(cand, nextNode as Element)) {
+				matched = cand;
+			}
+		} else {
+			while (unkeyedCursor < liveNodes.length) {
+				const cand = liveNodes[unkeyedCursor++];
+				if (usedLive.has(cand)) continue;
+				const candKey = getMorphNodeKey(cand);
+				if (candKey && keyedLive.has(candKey)) continue;
+				if (cand.nodeType === nextNode.nodeType) {
+					if (cand.nodeType === 3 || cand.nodeType === 8) {
+						matched = cand;
+					} else if (cand.nodeType === 1 && canMorphElement(cand as Element, nextNode as Element)) {
+						matched = cand;
+					}
+				}
+				break;
+			}
+		}
+
+		let refNode: Node | null = liveParent.childNodes[i] || null;
+		while (
+			refNode instanceof Element &&
+			PERSISTENT_TRANSIENT_NODES.some((cls) => refNode instanceof Element && refNode.classList.contains(cls))
+		) {
+			refNode = refNode.nextSibling;
+		}
+
+		if (matched) {
+			usedLive.add(matched);
+			if (matched !== refNode) {
+				liveParent.insertBefore(matched, refNode);
+			}
+			if (matched.nodeType === 3 || matched.nodeType === 8) {
+				if (matched.nodeValue !== nextNode.nodeValue) {
+					matched.nodeValue = nextNode.nodeValue;
+				}
+			} else if (matched.nodeType === 1) {
+				syncElementAttrsAndProps(matched as Element, nextNode as Element);
+				morphChildren(matched as Element, nextNode as Element);
+			}
+		} else {
+			liveParent.insertBefore(nextNode, refNode);
+			usedLive.add(nextNode);
+		}
+	}
+
+	for (const ch of liveNodes) {
+		if (!usedLive.has(ch)) {
+			ch.remove();
+		}
+	}
+}
+
+function patchElementInnerHtml(container: Element, html: string): void {
+	if (!sharedMorphTemplate) {
+		sharedMorphTemplate = document.createElement('template');
+	}
+	sharedMorphTemplate.innerHTML = html;
+	morphChildren(container, sharedMorphTemplate.content);
+}
+
+function cloneWithLiveScrollAndInputs(source: HTMLElement): HTMLElement {
+	const clone = source.cloneNode(true) as HTMLElement;
+	const srcScrolls = source.querySelectorAll<HTMLElement>('[data-scroll-key]');
+	const dstScrolls = clone.querySelectorAll<HTMLElement>('[data-scroll-key]');
+	srcScrolls.forEach((sEl, idx) => {
+		if (dstScrolls[idx] && sEl.scrollTop > 0) {
+			dstScrolls[idx].scrollTop = sEl.scrollTop;
+		}
+	});
+	if (source.dataset.scrollKey && source.scrollTop > 0) {
+		clone.scrollTop = source.scrollTop;
+	}
+	const srcInputs = source.querySelectorAll<HTMLInputElement>('input');
+	const dstInputs = clone.querySelectorAll<HTMLInputElement>('input');
+	srcInputs.forEach((sIn, idx) => {
+		if (dstInputs[idx]) {
+			dstInputs[idx].value = sIn.value;
+		}
+	});
+	return clone;
 }
 
 function createInitialTaskChain(): TaskChainItem[] {
@@ -183,6 +531,12 @@ export class MaaPhoneSimulator {
 	private state: SimState;
 	private host: SimHost;
 	private toastTimer: number | null = null;
+	private configGhostTimer: number | null = null;
+	private guideEl: HTMLElement | null = null;
+	private guideTextEl: HTMLElement | null = null;
+	private userInteracted = false;
+	private pointerInside = false;
+	private guideBusy = false;
 	private scale = 0.8;
 
 	constructor(screenEl: HTMLElement) {
@@ -190,6 +544,8 @@ export class MaaPhoneSimulator {
 		const vp = screenEl.querySelector<HTMLElement>('.msim-viewport');
 		if (!vp) throw new Error('Missing .msim-viewport');
 		this.viewportEl = vp;
+		this.guideEl = screenEl.querySelector<HTMLElement>('[data-msim-guide]');
+		this.guideTextEl = screenEl.querySelector<HTMLElement>('[data-msim-guide-text]');
 
 		const locale: SimLocale = screenEl.dataset.locale === 'en' ? 'en' : 'zh';
 		const preset = (screenEl.dataset.preset as SimPreset) || 'tasks';
@@ -243,6 +599,7 @@ export class MaaPhoneSimulator {
 			themeMode: 'system',
 			seedIdx: 0,
 			themeColorSource: 'builtin',
+			customSeedHsv: { h: 215.8, s: 0.788, v: 0.792, hex: '#2B6BCA' },
 			liveStyle: 'island',
 
 			serviceActive: true,
@@ -279,12 +636,80 @@ export class MaaPhoneSimulator {
 			otherPanels: createDefaultOtherPanelsState(),
 
 			scheduleEditingId: null,
+			scheduleSubView: null,
 			schedules: [{ ...defaultDraft }],
 			draftSchedule: { ...defaultDraft },
 			schedAdvTab: 'trigger',
 			timePickerOpen: false,
 			pickerHour: 8,
 			pickerMin: 30,
+			wakeUnlock: {
+				mode: 'swipe',
+				stepsExpanded: false,
+				recording: false,
+				pin: '2077',
+				pinVisible: false,
+				useAlarmClock: false,
+			},
+			appBlacklist: {
+				query: '',
+				apps: [
+					{ pkg: 'com.hypergryph.arknights', zh: '明日方舟', en: 'Arknights', color: '#2B6BCA', abbr: 'AK', checked: false },
+					{ pkg: 'com.tencent.mm', zh: '微信', en: 'WeChat', color: '#07C160', abbr: 'WX', checked: true },
+					{ pkg: 'tv.danmaku.bili', zh: '哔哩哔哩', en: 'Bilibili', color: '#FB7299', abbr: 'BL', checked: false },
+					{ pkg: 'com.miHoYo.Yuanshen', zh: '原神', en: 'Genshin Impact', color: '#4E74F6', abbr: 'GS', checked: true },
+					{ pkg: 'com.android.incallui', zh: '电话', en: 'Phone Call', color: '#388E3C', abbr: 'TEL', checked: true },
+				],
+			},
+			triggerLogs: {
+				selectedId: null,
+				items: [
+					{
+						id: 'tlog-1',
+						strategyZh: '定时任务-1',
+						strategyEn: 'Schedule-1',
+						status: 'started',
+						scheduledAt: '12-08 04:00:00',
+						triggeredAt: '12-08 04:00:01',
+						modeZh: '后台模式',
+						modeEn: 'Background mode',
+						linesZh: [
+							'[04:00:00.102] ExactAlarm 唤醒成功 (SCHEDULE_EXACT_ALARM)',
+							'[04:00:00.284] 屏幕当前处于熄屏状态，应用无密码上滑唤醒策略',
+							'[04:00:00.612] 前台黑名单检测通过（命中 0 项）',
+							'[04:00:01.045] 虚拟屏 VirtualDisplay #3 已连接 (1280×720@60fps)',
+							'[04:00:01.320] 已载入「配置-1」并启动一键长草队列',
+						],
+						linesEn: [
+							'[04:00:00.102] ExactAlarm fired (SCHEDULE_EXACT_ALARM)',
+							'[04:00:00.284] Screen off detected; applying swipe wake strategy',
+							'[04:00:00.612] Foreground app blacklist check passed (0 matched)',
+							'[04:00:01.045] VirtualDisplay #3 attached (1280×720@60fps)',
+							'[04:00:01.320] Loaded "Profile 1" and started task queue',
+						],
+					},
+					{
+						id: 'tlog-2',
+						strategyZh: '定时任务-1',
+						strategyEn: 'Schedule-1',
+						status: 'skipped_blacklist',
+						scheduledAt: '12-07 16:00:00',
+						triggeredAt: '12-07 16:00:00',
+						modeZh: '后台模式',
+						modeEn: 'Background mode',
+						linesZh: [
+							'[16:00:00.088] ExactAlarm 准时触发',
+							'[16:00:00.215] 检测到前台活动包名 com.tencent.mm 位于应用黑名单中',
+							'[16:00:00.219] 本次定时触发已自动跳过，已注册下次闹钟 12-08 04:00:00',
+						],
+						linesEn: [
+							'[16:00:00.088] ExactAlarm triggered on time',
+							'[16:00:00.215] Foreground app com.tencent.mm matched App Blacklist',
+							'[16:00:00.219] Skipped current run; next alarm registered for 12-08 04:00:00',
+						],
+					},
+				],
+			},
 
 			islandExpanded: false,
 			islandStepIdx: 0,
@@ -293,6 +718,7 @@ export class MaaPhoneSimulator {
 			pipControlsOpen: false,
 			pipClosed: false,
 
+			logExportSheetOpen: false,
 			infoDialog: null,
 			toastMsg: null,
 		};
@@ -329,8 +755,8 @@ export class MaaPhoneSimulator {
 					self.showToast(zhToast || enToast || '', enToast || zhToast || '');
 				}
 			},
-			requestRender(): void {
-				self.render('none');
+			requestRender(motion: 'none' | 'page-fwd' | 'page-back' | 'detail' = 'none'): void {
+				self.render(motion);
 			},
 			setThemeMode(mode: 'system' | 'white' | 'dark' | 'pure'): void {
 				self.state.themeMode = mode;
@@ -387,12 +813,57 @@ export class MaaPhoneSimulator {
 					self.showToast(`已载入作业：${titleZh || code}`, `Loaded copilot: ${titleEn || code}`);
 				}
 			},
+			spawnPallasCheer(originEl: HTMLElement): void {
+				self.spawnPallasCheer(originEl);
+			},
+			openLogExportSheet(): void {
+				self.state.logExportSheetOpen = true;
+				self.syncOverlayLayer();
+			},
+			setCustomSeedHex(hex: string | null, hsv?: { h: number; s: number; v: number }): void {
+				if (hsv) {
+					const computedHex = hex || hsvToHex(hsv.h, hsv.s, hsv.v);
+					self.state.customSeedHsv = { h: hsv.h, s: hsv.s, v: hsv.v, hex: computedHex.toUpperCase() };
+					self.state.themeColorSource = 'custom';
+				} else if (hex) {
+					const parsed = hexToHsv(hex);
+					self.state.customSeedHsv = { ...parsed, hex: hex.toUpperCase() };
+					self.state.themeColorSource = 'custom';
+				}
+				self.render('none');
+			},
+			getCustomSeedHsv(): { hex: string; h: number; s: number; v: number } {
+				return self.state.customSeedHsv;
+			},
 		};
 
 		this.applyPreset(preset, false);
 		this.setupScaleObserver();
 		this.bindEvents();
 		this.render('none');
+		this.preloadAssets();
+	}
+
+	private preloadAssets(): void {
+		const urls = [
+			this.assets.appIcon,
+			this.assets.vdBattle,
+			this.assets.vdBattle2,
+			this.assets.vdPipSquad,
+			...this.assets.opers,
+		].filter(Boolean);
+		const run = () => {
+			for (const u of urls) {
+				const img = new Image();
+				img.decoding = 'sync';
+				img.src = u;
+			}
+		};
+		if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+			(window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(run);
+		} else {
+			setTimeout(run, 60);
+		}
 	}
 
 	private get effectiveLocale(): SimLocale {
@@ -414,6 +885,8 @@ export class MaaPhoneSimulator {
 		this.state.quickOptionsOpen = false;
 		this.state.infoDialog = null;
 		this.state.timePickerOpen = false;
+		this.state.logExportSheetOpen = false;
+		this.state.scheduleSubView = null;
 
 		if (preset === 'home') {
 			this.state.view = 'app';
@@ -486,6 +959,7 @@ export class MaaPhoneSimulator {
 			if (w > 0) {
 				this.scale = w / 395;
 				this.viewportEl.style.setProperty('--mm-sim-scale', this.scale.toFixed(5));
+				this.syncTouchGuideIdlePosition();
 			}
 		};
 		update();
@@ -510,8 +984,14 @@ export class MaaPhoneSimulator {
 		this.viewportEl.setAttribute('data-view', this.state.view);
 		this.viewportEl.setAttribute('data-locale', this.effectiveLocale);
 
-		const seed = THEME_SEEDS[this.state.seedIdx] || THEME_SEEDS[0];
-		const pal = this.isEffectiveLight() ? seed.light : seed.dark;
+		const isLight = this.isEffectiveLight();
+		let pal: { primary: string; onPrimary: string; primaryContainer: string; onPrimaryContainer: string };
+		if (this.state.themeColorSource === 'custom') {
+			pal = deriveCustomM3Palette(this.state.customSeedHsv, isLight);
+		} else {
+			const seed = THEME_SEEDS[this.state.seedIdx] || THEME_SEEDS[0];
+			pal = isLight ? seed.light : seed.dark;
+		}
 		this.viewportEl.style.setProperty('--m3-primary', pal.primary);
 		this.viewportEl.style.setProperty('--m3-on-primary', pal.onPrimary);
 		this.viewportEl.style.setProperty('--m3-primary-container', pal.primaryContainer);
@@ -532,7 +1012,164 @@ export class MaaPhoneSimulator {
 		}, 1900);
 	}
 
+	private spawnScreenTapFeedback(x: number, y: number): void {
+		const tap = document.createElement('span');
+		tap.className = 'msim-user-tap';
+		tap.style.left = `${x.toFixed(1)}px`;
+		tap.style.top = `${y.toFixed(1)}px`;
+		this.screenEl.appendChild(tap);
+		window.setTimeout(() => tap.remove(), 420);
+	}
+
+	private updateGuideVisibility(): void {
+		if (!this.guideEl) return;
+		if (this.guideBusy) {
+			this.guideEl.setAttribute('data-visible', 'true');
+			return;
+		}
+		if (this.userInteracted || this.pointerInside) {
+			this.guideEl.setAttribute('data-visible', 'false');
+		} else {
+			this.guideEl.setAttribute('data-visible', 'true');
+		}
+	}
+
+	private getIdleGuideSelector(): string {
+		const s = this.state;
+		if (s.view === 'desktop') return '.msim-island';
+		if (s.bottomTab === 'home') return '[data-act="toggle-bgmode"]';
+		if (s.bottomTab === 'schedule') {
+			return s.scheduleEditingId ? '[data-act="sched-type"][data-val="interval"]' : '[data-act="sched-open-sub"][data-val="wake"]';
+		}
+		if (s.bottomTab === 'tasks') {
+			if (s.panelSubTab === 'autobattle' && s.copilotSearchOpen) {
+				return '[data-act="op-cs-sort"][data-val="latest"]';
+			}
+			return '[data-act="select-task"][data-val="base"]';
+		}
+		return '[data-act="nav"][data-val="tasks"]';
+	}
+
+	public syncTouchGuideIdlePosition(): void {
+		if (!this.guideEl || this.guideBusy) return;
+		if (this.userInteracted || this.pointerInside) {
+			this.guideEl.setAttribute('data-visible', 'false');
+			return;
+		}
+		const target = this.viewportEl.querySelector<HTMLElement>(this.getIdleGuideSelector());
+		const sr = this.screenEl.getBoundingClientRect();
+		if (!target || sr.width <= 0 || sr.height <= 0) {
+			this.guideEl.setAttribute('data-visible', 'false');
+			return;
+		}
+		const tr = target.getBoundingClientRect();
+		const x = Math.max(24, Math.min(sr.width - 24, tr.left + tr.width * 0.62 - sr.left));
+		const y = Math.max(30, Math.min(sr.height - 30, tr.top + tr.height * 0.54 - sr.top));
+		this.guideEl.style.left = `${x.toFixed(1)}px`;
+		this.guideEl.style.top = `${y.toFixed(1)}px`;
+		this.guideEl.setAttribute('data-label-side', x < sr.width * 0.52 ? 'right' : 'left');
+		this.guideEl.setAttribute('data-visible', 'true');
+	}
+
+	public async guideTap(selector: string, label?: string): Promise<boolean> {
+		const target = this.viewportEl.querySelector<HTMLElement>(selector);
+		const sr = this.screenEl.getBoundingClientRect();
+		if (!target || sr.width <= 0 || sr.height <= 0) return false;
+
+		this.guideBusy = true;
+		const prevText = this.guideTextEl?.textContent || '';
+		if (label && this.guideTextEl) {
+			this.guideTextEl.textContent = label;
+		}
+
+		const tr = target.getBoundingClientRect();
+		const x = Math.max(20, Math.min(sr.width - 20, tr.left + tr.width * 0.5 - sr.left));
+		const y = Math.max(24, Math.min(sr.height - 24, tr.top + tr.height * 0.5 - sr.top));
+
+		if (this.guideEl) {
+			this.guideEl.setAttribute('data-label-side', x < sr.width * 0.52 ? 'right' : 'left');
+			this.guideEl.setAttribute('data-visible', 'true');
+			this.guideEl.style.left = `${x.toFixed(1)}px`;
+			this.guideEl.style.top = `${y.toFixed(1)}px`;
+		}
+
+		await new Promise((r) => window.setTimeout(r, 270));
+		this.guideEl?.setAttribute('data-pressing', 'true');
+		this.spawnScreenTapFeedback(x, y);
+
+		const liveTarget = this.viewportEl.querySelector<HTMLElement>(selector) || target;
+		const lr = liveTarget.getBoundingClientRect();
+		liveTarget.dispatchEvent(
+			new MouseEvent('click', {
+				bubbles: true,
+				cancelable: true,
+				clientX: lr.left + lr.width * 0.5,
+				clientY: lr.top + lr.height * 0.5,
+			}),
+		);
+
+		await new Promise((r) => window.setTimeout(r, 210));
+		this.guideEl?.removeAttribute('data-pressing');
+		if (label && this.guideTextEl && prevText) {
+			this.guideTextEl.textContent = prevText;
+		}
+		this.guideBusy = false;
+
+		if (this.userInteracted || this.pointerInside) {
+			window.setTimeout(() => this.updateGuideVisibility(), 260);
+		} else {
+			this.syncTouchGuideIdlePosition();
+		}
+		return true;
+	}
+
+	public resetToPreset(preset?: SimPreset): void {
+		const targetPreset = preset || this.state.currentPreset;
+		this.state.otherPanels.settings.subPage = null;
+		this.state.scheduleEditingId = null;
+		this.state.scheduleSubView = null;
+		this.state.profileMode = false;
+		this.state.editTaskMode = false;
+		this.state.addingTaskMode = false;
+		this.state.logExportSheetOpen = false;
+		this.state.infoDialog = null;
+		this.state.timePickerOpen = false;
+		this.userInteracted = false;
+		this.screenEl.removeAttribute('data-user-interacted');
+		this.applyPreset(targetPreset, true);
+		this.syncTouchGuideIdlePosition();
+		this.showToast('模拟器界面已复位', 'Simulator reset');
+	}
+
 	private bindEvents(): void {
+		this.screenEl.addEventListener('pointerenter', () => {
+			this.pointerInside = true;
+			this.screenEl.dispatchEvent(new CustomEvent('mm:sim-hover'));
+			this.updateGuideVisibility();
+		});
+		this.screenEl.addEventListener('pointerleave', () => {
+			this.pointerInside = false;
+			this.updateGuideVisibility();
+		});
+		this.screenEl.addEventListener(
+			'pointerdown',
+			(e) => {
+				if (!e.isTrusted) return;
+				const sr = this.screenEl.getBoundingClientRect();
+				if (sr.width > 0 && sr.height > 0) {
+					this.spawnScreenTapFeedback(e.clientX - sr.left, e.clientY - sr.top);
+				}
+				const firstTime = !this.userInteracted;
+				this.userInteracted = true;
+				this.screenEl.setAttribute('data-user-interacted', 'true');
+				this.updateGuideVisibility();
+				if (firstTime) {
+					this.screenEl.dispatchEvent(new CustomEvent('mm:sim-interact', { bubbles: true }));
+				}
+			},
+			{ capture: true },
+		);
+
 		this.viewportEl.addEventListener('click', (e) => {
 			const target = e.target as HTMLElement;
 
@@ -613,6 +1250,76 @@ export class MaaPhoneSimulator {
 				this.state.draftSchedule.intervalHours = Math.min(23, Math.max(0, parseInt(input.value || '0', 10) || 0));
 			} else if (field === 'cdk-input') {
 				this.state.cdkValue = input.value;
+			} else if (field === 'sched-bl-query') {
+				this.state.appBlacklist.query = input.value;
+				this.render('none');
+			} else if (field === 'sched-pin-input') {
+				this.state.wakeUnlock.pin = input.value.replace(/[^\d]/g, '').slice(0, 12);
+				input.value = this.state.wakeUnlock.pin;
+			}
+		});
+
+		// Pointer drag for Custom Theme HSV ColorWheel & BrightnessBar (ThemeColorSettingsView.kt)
+		this.viewportEl.addEventListener('pointerdown', (e) => {
+			const wheel = (e.target as HTMLElement).closest<HTMLCanvasElement>('canvas[data-tc-wheel]');
+			if (wheel) {
+				e.preventDefault();
+				wheel.setPointerCapture(e.pointerId);
+				const pickFromWheel = (ev: PointerEvent) => {
+					const rect = wheel.getBoundingClientRect();
+					if (rect.width <= 0 || rect.height <= 0) return;
+					const nx = ((ev.clientX - rect.left) / rect.width) * 448 - 224;
+					const ny = ((ev.clientY - rect.top) / rect.height) * 448 - 224;
+					let angle = (Math.atan2(ny, nx) * 180) / Math.PI;
+					if (angle < 0) angle += 360;
+					const sat = Math.max(0, Math.min(1, Math.hypot(nx, ny) / 200));
+					const v = this.state.customSeedHsv.v;
+					const hex = hsvToHex(angle, sat, v);
+					this.state.customSeedHsv = { h: angle, s: sat, v, hex };
+					this.state.themeColorSource = 'custom';
+					this.applyThemeTokens();
+					this.syncThemeColorCanvas();
+					this.updateLiveThemeColorReadouts();
+				};
+				pickFromWheel(e);
+				const onUp = () => {
+					wheel.removeEventListener('pointermove', pickFromWheel);
+					wheel.removeEventListener('pointerup', onUp);
+					wheel.removeEventListener('pointercancel', onUp);
+				};
+				wheel.addEventListener('pointermove', pickFromWheel);
+				wheel.addEventListener('pointerup', onUp);
+				wheel.addEventListener('pointercancel', onUp);
+				return;
+			}
+
+			const briBar = (e.target as HTMLElement).closest<HTMLElement>('[data-tc-bri-bar]');
+			if (briBar) {
+				e.preventDefault();
+				briBar.setPointerCapture(e.pointerId);
+				const pickBri = (ev: PointerEvent) => {
+					const rect = briBar.getBoundingClientRect();
+					if (rect.width <= 0) return;
+					const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+					const v = 0.18 + ratio * 0.82;
+					const { h, s } = this.state.customSeedHsv;
+					const hex = hsvToHex(h, s, v);
+					this.state.customSeedHsv = { h, s, v, hex };
+					this.state.themeColorSource = 'custom';
+					this.applyThemeTokens();
+					this.syncThemeColorCanvas();
+					this.updateLiveThemeColorReadouts();
+				};
+				pickBri(e);
+				const onUp = () => {
+					briBar.removeEventListener('pointermove', pickBri);
+					briBar.removeEventListener('pointerup', onUp);
+					briBar.removeEventListener('pointercancel', onUp);
+				};
+				briBar.addEventListener('pointermove', pickBri);
+				briBar.addEventListener('pointerup', onUp);
+				briBar.addEventListener('pointercancel', onUp);
+				return;
 			}
 		});
 
@@ -705,12 +1412,15 @@ export class MaaPhoneSimulator {
 		switch (act) {
 			case 'nav': {
 				const nextTab = val as SimState['bottomTab'];
-				if (nextTab === s.bottomTab && !(nextTab === 'schedule' && s.scheduleEditingId)) return;
+				if (nextTab === s.bottomTab && !(nextTab === 'schedule' && (s.scheduleEditingId || s.scheduleSubView))) return;
 				const prevIdx = NAV_ORDER.indexOf(s.bottomTab);
 				const nextIdx = NAV_ORDER.indexOf(nextTab);
 				s.bottomTab = nextTab;
 				s.quickOptionsOpen = false;
-				if (s.bottomTab === 'schedule') s.scheduleEditingId = null;
+				if (s.bottomTab === 'schedule') {
+					s.scheduleEditingId = null;
+					s.scheduleSubView = null;
+				}
 				if (s.bottomTab === 'settings') s.otherPanels.settings.subPage = null;
 				motion = nextIdx >= prevIdx ? 'page-fwd' : 'page-back';
 				break;
@@ -883,8 +1593,74 @@ export class MaaPhoneSimulator {
 				s.globalDurationMinutes = Math.max(10, Math.min(1440, s.globalDurationMinutes + (val === '+' ? 10 : -10)));
 				break;
 
-			// Schedule Tab
+			// Schedule Tab & Sub-views (ScheduleListView.kt / WakeUnlock / AppBlacklist / TriggerLog)
+			case 'sched-exact-alarm':
+				s.infoDialog = {
+					title: isEn ? 'Alarms & reminders' : '闹钟和提醒权限',
+					body: isEn
+						? 'SCHEDULE_EXACT_ALARM is granted. MaaMeow can wake the device at the exact scheduled minute even under Doze.'
+						: '已授予「精确闹钟」(SCHEDULE_EXACT_ALARM) 权限，MaaMeow 可在深度待机下准点唤醒执行定时策略。',
+				};
+				this.syncOverlayLayer();
+				return;
+			case 'sched-open-sub':
+				s.scheduleSubView = val as ScheduleSubView;
+				s.triggerLogs.selectedId = null;
+				motion = 'page-fwd';
+				break;
+			case 'sched-sub-back':
+				if (s.scheduleSubView === 'triglog' && s.triggerLogs.selectedId) {
+					s.triggerLogs.selectedId = null;
+					motion = 'page-back';
+				} else {
+					s.scheduleSubView = null;
+					motion = 'page-back';
+				}
+				break;
+			case 'sched-wake-mode':
+				s.wakeUnlock.mode = val as 'swipe' | 'gesture' | 'pin';
+				break;
+			case 'sched-wake-toggle-steps':
+				s.wakeUnlock.stepsExpanded = !s.wakeUnlock.stepsExpanded;
+				break;
+			case 'sched-wake-record':
+				s.wakeUnlock.recording = true;
+				this.render('none');
+				window.setTimeout(() => {
+					s.wakeUnlock.recording = false;
+					this.render('none');
+					this.showToast('已更新解锁手势（共 2 步 · 1220×2712）', 'Recorded unlock gesture (2 steps · 1220×2712)');
+				}, 700);
+				return;
+			case 'sched-wake-pin-vis':
+				s.wakeUnlock.pinVisible = !s.wakeUnlock.pinVisible;
+				break;
+			case 'sched-wake-test':
+				this.showToast('唤醒与解锁测试通过（耗时 420ms）', 'Wake & unlock test passed (420ms)');
+				return;
+			case 'sched-wake-alarm':
+				s.wakeUnlock.useAlarmClock = !s.wakeUnlock.useAlarmClock;
+				break;
+			case 'sched-bl-toggle': {
+				const app = s.appBlacklist.apps.find((a) => a.pkg === val);
+				if (app) app.checked = !app.checked;
+				break;
+			}
+			case 'sched-trig-select':
+				s.triggerLogs.selectedId = val;
+				motion = 'page-fwd';
+				break;
+			case 'sched-trig-del':
+				e.stopPropagation();
+				s.triggerLogs.items = s.triggerLogs.items.filter((it) => it.id !== val);
+				break;
+			case 'sched-trig-clear':
+				s.triggerLogs.items = [];
+				s.triggerLogs.selectedId = null;
+				this.showToast('触发日志已清空', 'Trigger log cleared');
+				break;
 			case 'sched-new':
+				s.scheduleSubView = null;
 				s.scheduleEditingId = 'new';
 				motion = 'page-fwd';
 				break;
@@ -1023,6 +1799,20 @@ export class MaaPhoneSimulator {
 				s.pipControlsOpen = false;
 				break;
 
+			case 'log-export-close':
+				s.logExportSheetOpen = false;
+				this.syncOverlayLayer();
+				return;
+			case 'log-export-share':
+				s.logExportSheetOpen = false;
+				this.syncOverlayLayer();
+				this.showToast('已拉起系统分享面板 (maa_logs_20261208.zip)', 'Opened system share sheet (maa_logs_20261208.zip)');
+				return;
+			case 'log-export-save':
+				s.logExportSheetOpen = false;
+				this.syncOverlayLayer();
+				this.showToast('已保存日志压缩包至 Download/maa_logs_20261208.zip', 'Saved archive to Download/maa_logs_20261208.zip');
+				return;
 			case 'close-dialog':
 				s.infoDialog = null;
 				this.syncOverlayLayer();
@@ -1053,7 +1843,7 @@ export class MaaPhoneSimulator {
 	private syncOverlayLayer(skipAnim = false): void {
 		const host = this.viewportEl.querySelector<HTMLElement>('[data-overlay-host]');
 		if (!host) return;
-		host.innerHTML = this.renderModalsAndToast();
+		patchElementInnerHtml(host, this.renderModalsAndToast());
 		if (skipAnim) {
 			host.querySelectorAll<HTMLElement>('.msim-modal-backdrop, .msim-dialog').forEach((el) => {
 				el.style.animation = 'none';
@@ -1061,20 +1851,26 @@ export class MaaPhoneSimulator {
 		}
 	}
 
+	private getRightPaneMorphKey(): string {
+		const s = this.state;
+		if (s.profileMode) return 'profile';
+		if (s.editTaskMode && s.addingTaskMode) return 'addingTask';
+		if (s.editTaskMode) return `edit:${s.selectedTaskId ?? 'none'}`;
+		return `normal:${s.selectedTaskId ?? 'none'}`;
+	}
+
 	private spawnGhostLayer(host: HTMLElement, child: HTMLElement | null, exitClass: string, durationMs = 290): void {
 		if (!child) return;
 		host.querySelectorAll(':scope > .msim-ghost-layer').forEach((g) => g.remove());
-		const ghost = child.cloneNode(true) as HTMLElement;
-		ghost.classList.remove(
-			'msim-enter-fwd',
-			'msim-enter-back',
-			'msim-enter-sheet',
-			'msim-enter-desktop',
-			'msim-enter-launch',
-			'msim-enter-detail',
-		);
+		const ghost = cloneWithLiveScrollAndInputs(child);
+		ghost.classList.remove(...TRANSIENT_MOTION_CLASSES, 'msim-enter-detail');
 		ghost.classList.add('msim-ghost-layer', exitClass);
 		host.appendChild(ghost);
+		const srcScrolls = child.querySelectorAll<HTMLElement>('[data-scroll-key]');
+		const dstScrolls = ghost.querySelectorAll<HTMLElement>('[data-scroll-key]');
+		srcScrolls.forEach((sEl, idx) => {
+			if (dstScrolls[idx] && sEl.scrollTop > 0) dstScrolls[idx].scrollTop = sEl.scrollTop;
+		});
 		window.setTimeout(() => ghost.remove(), durationMs);
 	}
 
@@ -1130,9 +1926,10 @@ export class MaaPhoneSimulator {
 				const nextWrap = document.createElement('div');
 				nextWrap.className = `msim-panel-body-inner ${enterCls}`;
 				nextWrap.innerHTML = this.renderTasksPanelBody();
+				nextWrap.addEventListener('animationend', () => nextWrap.classList.remove(enterCls), { once: true });
 				panelHost.insertBefore(nextWrap, panelHost.firstChild);
 
-				bottomSlot.innerHTML = this.renderTasksBottomSlot();
+				patchElementInnerHtml(bottomSlot, this.renderTasksBottomSlot());
 				this.restoreScrollAndFocus(scrollMap, focusedFieldId, selStart, selEnd);
 				return;
 			}
@@ -1155,6 +1952,7 @@ export class MaaPhoneSimulator {
 			const nextPage = document.createElement('div');
 			nextPage.className = `msim-page-inner ${enterCls}`;
 			nextPage.innerHTML = this.renderCurrentAppPage();
+			nextPage.addEventListener('animationend', () => nextPage.classList.remove(enterCls), { once: true });
 			pageHost.insertBefore(nextPage, pageHost.firstChild);
 
 			this.syncBottomNavInPlace();
@@ -1184,14 +1982,58 @@ export class MaaPhoneSimulator {
 			return;
 		}
 
-		// Default full render
+		// Opaque-Over-Static zero-flicker dissolve strictly inside .msim-config-card when switching tasks/modes
+		let shouldDissolveConfig = false;
+		let configCardEl: HTMLElement | null = null;
+		if (
+			motion === 'detail' &&
+			this.state.view === 'app' &&
+			this.state.bottomTab === 'tasks' &&
+			this.state.panelSubTab === 'tasks'
+		) {
+			configCardEl = this.viewportEl.querySelector<HTMLElement>('.msim-config-card');
+			const oldSlot = configCardEl?.querySelector<HTMLElement>(':scope > .msim-config-slot') || null;
+			const nextKey = this.getRightPaneMorphKey();
+			if (configCardEl && oldSlot && oldSlot.getAttribute('data-morph-key') !== nextKey) {
+				shouldDissolveConfig = true;
+				if (this.configGhostTimer) {
+					window.clearTimeout(this.configGhostTimer);
+					this.configGhostTimer = null;
+				}
+				configCardEl.querySelectorAll(':scope > .msim-config-ghost').forEach((g) => g.remove());
+				const srcScrolls = Array.from(oldSlot.querySelectorAll<HTMLElement>('[data-scroll-key]')).map((s) => s.scrollTop);
+				const ghost = cloneWithLiveScrollAndInputs(oldSlot);
+				ghost.removeAttribute('data-morph-key');
+				ghost.className = 'msim-config-ghost';
+				configCardEl.appendChild(ghost);
+				const dstScrolls = ghost.querySelectorAll<HTMLElement>('[data-scroll-key]');
+				srcScrolls.forEach((top, idx) => {
+					if (dstScrolls[idx] && top > 0) dstScrolls[idx].scrollTop = top;
+				});
+			}
+		}
+
+		// Default in-place granular DOM reconciliation (zero outer chrome / image / backdrop-filter teardown!)
 		const html =
 			this.state.view === 'desktop'
 				? this.renderStatusBar('11:45') + this.renderDesktopView()
-				: this.renderStatusBar('11:42') + this.renderAppShell(motion === 'detail');
+				: this.renderStatusBar('11:42') + this.renderAppShell();
 
-		this.viewportEl.innerHTML = html;
+		patchElementInnerHtml(this.viewportEl, html);
 		this.restoreScrollAndFocus(scrollMap, focusedFieldId, selStart, selEnd);
+
+		if (shouldDissolveConfig && configCardEl) {
+			const newSlot = configCardEl.querySelector<HTMLElement>(':scope > .msim-config-slot');
+			if (newSlot) {
+				newSlot.classList.add('msim-config-dissolve');
+				const cleanup = () => {
+					newSlot.classList.remove('msim-config-dissolve');
+					configCardEl?.querySelectorAll(':scope > .msim-config-ghost').forEach((g) => g.remove());
+				};
+				newSlot.addEventListener('animationend', cleanup, { once: true });
+				this.configGhostTimer = window.setTimeout(cleanup, 145);
+			}
+		}
 	}
 
 	private restoreScrollAndFocus(
@@ -1221,12 +2063,15 @@ export class MaaPhoneSimulator {
 				}
 			}
 		}
+		this.syncThemeColorCanvas();
+		this.syncTouchGuideIdlePosition();
+		window.setTimeout(() => this.syncTouchGuideIdlePosition(), 310);
 	}
 
 	private syncBottomNavInPlace(): void {
 		const s = this.state;
 		const hideBottomNav =
-			(s.bottomTab === 'schedule' && s.scheduleEditingId !== null) ||
+			(s.bottomTab === 'schedule' && (s.scheduleEditingId !== null || s.scheduleSubView !== null)) ||
 			(s.bottomTab === 'settings' && s.otherPanels.settings.subPage !== null);
 		const navSlot = this.viewportEl.querySelector<HTMLElement>('[data-bottom-nav-slot]');
 		if (!navSlot) return;
@@ -1265,12 +2110,16 @@ export class MaaPhoneSimulator {
 		`;
 	}
 
-	private renderCurrentAppPage(animateDetail = false): string {
+	private renderCurrentAppPage(): string {
 		const s = this.state;
 		if (s.bottomTab === 'home') return this.renderHomeTab();
-		if (s.bottomTab === 'tasks') return this.renderTasksTab(animateDetail);
+		if (s.bottomTab === 'tasks') return this.renderTasksTab();
 		if (s.bottomTab === 'schedule') {
-			return s.scheduleEditingId ? this.renderScheduleEdit(animateDetail) : this.renderScheduleList();
+			if (s.scheduleEditingId) return this.renderScheduleEdit();
+			if (s.scheduleSubView === 'wake') return this.renderScheduleWakeUnlock();
+			if (s.scheduleSubView === 'blacklist') return this.renderScheduleBlacklist();
+			if (s.scheduleSubView === 'triglog') return this.renderScheduleTriggerLog();
+			return this.renderScheduleList();
 		}
 		return renderSettingsPanel(s.otherPanels, this.host);
 	}
@@ -1300,17 +2149,17 @@ export class MaaPhoneSimulator {
 		`;
 	}
 
-	private renderAppShell(animateDetail = false): string {
+	private renderAppShell(): string {
 		const s = this.state;
 		const hideBottomNav =
-			(s.bottomTab === 'schedule' && s.scheduleEditingId !== null) ||
+			(s.bottomTab === 'schedule' && (s.scheduleEditingId !== null || s.scheduleSubView !== null)) ||
 			(s.bottomTab === 'settings' && s.otherPanels.settings.subPage !== null);
 
 		return `
 			<div class="msim-app-body">
 				<div class="msim-page-host" data-page-host>
 					<div class="msim-page-inner">
-						${this.renderCurrentAppPage(animateDetail)}
+						${this.renderCurrentAppPage()}
 					</div>
 				</div>
 				<div data-overlay-host>${this.renderModalsAndToast()}</div>
@@ -1341,7 +2190,7 @@ export class MaaPhoneSimulator {
 
 		const extraPerms = s.permExpanded
 			? `
-				<div class="msim-enter-detail">
+				<div data-morph-key="home-extra-perms">
 					<div class="msim-perm-row">
 						<span>${isEn ? 'Overlay Permission' : '悬浮窗权限'}</span>
 						<span class="msim-perm-status">${isEn ? 'Granted' : '已授权'}</span>
@@ -1484,9 +2333,9 @@ export class MaaPhoneSimulator {
 		return this.state.panelSubTab;
 	}
 
-	private renderTasksPanelBody(animateDetail = false): string {
+	private renderTasksPanelBody(): string {
 		const s = this.state;
-		if (s.panelSubTab === 'tasks') return this.renderTaskSplitPane(animateDetail);
+		if (s.panelSubTab === 'tasks') return this.renderTaskSplitPane();
 		if (s.panelSubTab === 'autobattle') {
 			return renderAutoBattlePanel(s.otherPanels, s.copilotSearchOpen, this.host);
 		}
@@ -1591,7 +2440,7 @@ export class MaaPhoneSimulator {
 		return quickPopupHtml + bottomActionsHtml;
 	}
 
-	private renderTasksTab(animateDetail = false): string {
+	private renderTasksTab(): string {
 		const s = this.state;
 		const isEn = this.effectiveLocale === 'en';
 		const frameSrc = s.battleFrameIdx === 0 ? this.assets.vdBattle : this.assets.vdBattle2;
@@ -1614,7 +2463,7 @@ export class MaaPhoneSimulator {
 			<div class="msim-tasks-shell">
 				<div class="msim-vd-wrap" data-collapsed="${s.previewCollapsed}">
 					<div class="msim-vd-expanded" data-act="vd-touch" title="${isEn ? 'Tap game preview to test touch injection' : '点击画面可体验虚拟屏触控预览'}">
-						<img class="msim-vd-img" src="${escapeHtml(frameSrc)}" alt="Arknights virtual display" />
+						<img decoding="sync" class="msim-vd-img" src="${escapeHtml(frameSrc)}" alt="Arknights virtual display" />
 						${s.taskRunning ? '<span class="msim-vd-fps">60 FPS</span>' : ''}
 						<span class="msim-vd-status">
 							<span class="msim-vd-dot" data-state="${dotState}"></span>
@@ -1622,7 +2471,7 @@ export class MaaPhoneSimulator {
 						</span>
 					</div>
 					<div class="msim-vd-collapsed" data-act="toggle-preview">
-						<img class="msim-vd-thumb" src="${escapeHtml(frameSrc)}" alt="Preview thumbnail" />
+						<img decoding="sync" class="msim-vd-thumb" src="${escapeHtml(frameSrc)}" alt="Preview thumbnail" />
 						<div class="msim-vd-col-status">
 							<span class="msim-vd-dot" data-state="${dotState}"></span>
 							<span>${statusText}</span>
@@ -1648,7 +2497,7 @@ export class MaaPhoneSimulator {
 				<div class="msim-panel-stage">
 					<div class="msim-panel-body-host" data-panel-body-host>
 						<div class="msim-panel-body-inner">
-							${this.renderTasksPanelBody(animateDetail)}
+							${this.renderTasksPanelBody()}
 						</div>
 					</div>
 					<div data-bottom-actions-slot>${this.renderTasksBottomSlot()}</div>
@@ -1657,7 +2506,7 @@ export class MaaPhoneSimulator {
 		`;
 	}
 
-	private renderTaskSplitPane(animateDetail = false): string {
+	private renderTaskSplitPane(): string {
 		const s = this.state;
 		const isEn = this.effectiveLocale === 'en';
 
@@ -1701,7 +2550,7 @@ export class MaaPhoneSimulator {
 				</div>
 
 				<div class="msim-config-card">
-					<div class="${animateDetail ? 'msim-enter-detail' : ''}" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
+					<div class="msim-config-slot" data-morph-key="${escapeHtml(this.getRightPaneMorphKey())}">
 						${this.renderRightConfigContent()}
 					</div>
 				</div>
@@ -1785,16 +2634,326 @@ export class MaaPhoneSimulator {
 			<div class="msim-topbar">
 				<h3 class="msim-topbar-title">${isEn ? 'Schedule' : '定时任务'}</h3>
 				<div class="msim-topbar-actions">
-					<button type="button" class="msim-icon-btn is-primary" data-act="sched-new" title="${isEn ? 'Wake & Unlock' : '唤醒解锁'}">${ICONS.lockOpen}</button>
-					<button type="button" class="msim-icon-btn is-primary" data-act="sched-new" title="${isEn ? 'Trigger log' : '触发日志'}">${SIM_ICONS.history}</button>
-					<button type="button" class="msim-icon-btn is-primary" data-act="sched-new" aria-label="${isEn ? 'New schedule' : '新建策略'}">${SIM_ICONS.add}</button>
+					<button
+						type="button"
+						class="msim-icon-btn is-primary"
+						data-act="sched-exact-alarm"
+						data-sim-tip="${isEn ? 'Exact alarm settings' : '精确闹钟设置'}"
+						aria-label="${isEn ? 'Exact alarm settings' : '精确闹钟设置'}"
+					>${SIM_ICONS.alarmOutlined}</button>
+					<button
+						type="button"
+						class="msim-icon-btn is-primary"
+						data-act="sched-open-sub"
+						data-val="wake"
+						data-sim-tip="${isEn ? 'Wake & Unlock' : '唤醒解锁'}"
+						aria-label="${isEn ? 'Wake & Unlock' : '唤醒解锁'}"
+					>${SIM_ICONS.lockOpenOutlined}</button>
+					<button
+						type="button"
+						class="msim-icon-btn is-primary"
+						data-act="sched-open-sub"
+						data-val="blacklist"
+						data-sim-tip="${isEn ? 'App Blacklist' : '应用黑名单'}"
+						aria-label="${isEn ? 'App Blacklist' : '应用黑名单'}"
+					>${SIM_ICONS.blockOutlined}</button>
+					<button
+						type="button"
+						class="msim-icon-btn is-primary"
+						data-act="sched-open-sub"
+						data-val="triglog"
+						data-sim-tip="${isEn ? 'Trigger log' : '触发日志'}"
+						aria-label="${isEn ? 'Trigger log' : '触发日志'}"
+					>${SIM_ICONS.historyOutlined}</button>
+					<button
+						type="button"
+						class="msim-icon-btn is-primary is-tip-end"
+						data-act="sched-new"
+						data-sim-tip="${isEn ? 'New schedule' : '新建策略'}"
+						aria-label="${isEn ? 'New schedule' : '新建策略'}"
+					>${SIM_ICONS.addOutlined}</button>
 				</div>
 			</div>
 			${bodyHtml}
 		`;
 	}
 
-	private renderScheduleEdit(animateDetail = false): string {
+	private renderScheduleWakeUnlock(): string {
+		const s = this.state;
+		const w = s.wakeUnlock;
+		const isEn = this.effectiveLocale === 'en';
+		const modeDesc =
+			w.mode === 'swipe'
+				? isEn
+					? 'Wakes screen and swipes up directly. Best for devices without a lock-screen password.'
+					: '亮屏后直接上滑进入桌面，适用于未设置锁屏密码的设备。'
+				: w.mode === 'gesture'
+					? isEn
+						? 'Replays your recorded swipe/pattern steps after waking the screen.'
+						: '亮屏后按录制轨迹回放手势（图案密码或自定义滑动轨迹）。'
+					: isEn
+						? 'Swipes up after waking and inputs your numeric lock-screen PIN via Shizuku.'
+						: '亮屏上滑后通过 Shizuku 自动输入数字锁屏密码完成解锁。';
+
+		return `
+			<div class="msim-topbar">
+				<div class="msim-topbar-left">
+					<button type="button" class="msim-icon-btn" data-act="sched-sub-back" aria-label="Back">${SIM_ICONS.arrowBack}</button>
+					<h3 class="msim-topbar-title">${isEn ? 'Wake & Unlock' : '唤醒解锁'}</h3>
+				</div>
+			</div>
+			<div class="msim-sched-scroll msim-scroll" data-scroll-key="sched-wake">
+				<div>
+					<div class="msim-sec-head">${isEn ? 'Scheduled unlock method' : '定时任务解锁方式'}</div>
+					<div class="msim-set-card" style="padding:12px;display:flex;flex-direction:column;gap:10px;">
+						<div class="msim-seg-row is-full">
+							<button type="button" class="msim-seg-btn" data-act="sched-wake-mode" data-val="swipe" data-active="${w.mode === 'swipe'}">
+								${w.mode === 'swipe' ? SIM_ICONS.checkFill : ''}<span>${isEn ? 'No Lock' : '无密码'}</span>
+							</button>
+							<button type="button" class="msim-seg-btn" data-act="sched-wake-mode" data-val="gesture" data-active="${w.mode === 'gesture'}">
+								${w.mode === 'gesture' ? SIM_ICONS.checkFill : ''}<span>${isEn ? 'Recorded' : '手动录制'}</span>
+							</button>
+							<button type="button" class="msim-seg-btn" data-act="sched-wake-mode" data-val="pin" data-active="${w.mode === 'pin'}">
+								${w.mode === 'pin' ? SIM_ICONS.checkFill : ''}<span>PIN</span>
+							</button>
+						</div>
+						<div style="font-size:12.5px;line-height:17.5px;color:var(--m3-on-surface-variant);">${escapeHtml(modeDesc)}</div>
+
+						${
+							w.mode === 'gesture'
+								? `
+								<div style="border-radius:10px;background:var(--m3-surface-high);padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+									<button type="button" data-act="sched-wake-toggle-steps" style="border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:space-between;color:var(--m3-on-surface);font-size:13px;font-weight:500;cursor:pointer;">
+										<span>${isEn ? '2 steps · 1220×2712' : '共 2 步 · 1220×2712'}</span>
+										<span style="width:16px;height:16px;display:inline-flex;color:var(--m3-on-surface-variant);">${w.stepsExpanded ? SIM_ICONS.chevronUp : SIM_ICONS.chevronDown}</span>
+									</button>
+									${
+										w.stepsExpanded
+											? `<div style="display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:var(--m3-on-surface-variant);border-top:0.5px solid var(--m3-outline-variant-50);padding-top:6px;">
+												<span>#1 Swipe (610, 2240) → (610, 1180) · 240ms</span>
+												<span>#2 Pattern 9-node path · 580ms</span>
+											</div>`
+											: ''
+									}
+								</div>
+								<button type="button" class="msim-tonal-btn" data-act="sched-wake-record" style="width:100%;justify-content:center;">
+									<span>${w.recording ? (isEn ? 'Waiting for lock-screen gesture…' : '正在准备锁屏录制…') : isEn ? 'Re-record unlock gesture' : '重新录制解锁手势'}</span>
+								</button>
+							`
+								: ''
+						}
+
+						${
+							w.mode === 'pin'
+								? `
+								<div class="msim-float-field" style="display:flex;align-items:center;padding-right:6px;">
+									<div style="flex:1;min-width:0;">
+										<span class="msim-float-label">${isEn ? 'Lock-screen PIN' : '锁屏 PIN 码'}</span>
+										<input
+											type="${w.pinVisible ? 'text' : 'password'}"
+											inputmode="numeric"
+											class="msim-float-input"
+											data-field="sched-pin-input"
+											data-field-id="sched-pin-input"
+											value="${escapeHtml(w.pin)}"
+										/>
+									</div>
+									<button type="button" class="msim-icon-btn" data-act="sched-wake-pin-vis" aria-label="Toggle PIN visibility" style="color:var(--m3-on-surface-variant);">
+										${w.pinVisible ? SIM_ICONS.visibilityOff : SIM_ICONS.visibility}
+									</button>
+								</div>
+							`
+								: ''
+						}
+					</div>
+				</div>
+
+				<div class="msim-set-card" style="padding:2px 14px;">
+					<button type="button" class="msim-set-row" style="width:100%;border:0;background:transparent;text-align:left;" data-act="sched-wake-test">
+						<div class="msim-set-text">
+							<span class="msim-set-title">${isEn ? 'Test wake & unlock' : '测试'}</span>
+							<span class="msim-set-sub">${isEn ? 'Lock screen in 3s and verify automatic unlock' : '点击后立即测试唤醒与自动解锁流程'}</span>
+						</div>
+						<span style="color:var(--m3-primary);font-size:13px;font-weight:600;flex-shrink:0;">${isEn ? 'Run' : '执行'}</span>
+					</button>
+				</div>
+
+				<div>
+					<div class="msim-sec-head">${isEn ? 'Alarm scheduling' : '定时闹钟'}</div>
+					<div class="msim-set-card" style="padding:12px 14px;">
+						<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+							<div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
+								<span class="msim-set-title">${isEn ? 'Register as system alarm clock' : '以系统闹钟方式注册定时'}</span>
+								<span class="msim-set-sub">${isEn ? 'Uses AlarmClockInfo for highest wake priority on aggressive OEM ROMs; shows alarm icon in status bar.' : '使用 AlarmClockInfo 获得最高等级系统唤醒优先级（状态栏会显示小闹钟图标）'}</span>
+							</div>
+							<button type="button" role="switch" aria-checked="${w.useAlarmClock}" class="msim-switch" data-act="sched-wake-alarm" aria-label="AlarmClockInfo"></button>
+						</div>
+					</div>
+				</div>
+			</div>
+		`;
+	}
+
+	private renderScheduleBlacklist(): string {
+		const s = this.state;
+		const bl = s.appBlacklist;
+		const isEn = this.effectiveLocale === 'en';
+		const q = bl.query.trim().toLowerCase();
+		const selectedCount = bl.apps.filter((a) => a.checked).length;
+		const filtered = bl.apps.filter(
+			(a) => !q || a.pkg.toLowerCase().includes(q) || a.zh.toLowerCase().includes(q) || a.en.toLowerCase().includes(q),
+		);
+
+		return `
+			<div class="msim-topbar">
+				<div class="msim-topbar-left">
+					<button type="button" class="msim-icon-btn" data-act="sched-sub-back" aria-label="Back">${SIM_ICONS.arrowBack}</button>
+					<h3 class="msim-topbar-title">${isEn ? 'App Blacklist' : '应用黑名单'}</h3>
+				</div>
+			</div>
+			<div class="msim-sched-scroll msim-scroll" data-scroll-key="sched-blacklist">
+				<div style="font-size:12.5px;line-height:18px;color:var(--m3-on-surface-variant);">
+					${
+						isEn
+							? 'If any selected app is running in the foreground when a schedule triggers, MaaMeow skips that run so calls or games are never interrupted.'
+							: '定时任务触发时，若检测到以下已勾选应用处于前台，将自动跳过本次执行，避免打断通话或其他游戏。'
+					}
+				</div>
+				${
+					!s.bgMode
+						? `<div class="msim-variant-banner" style="padding:8px 10px;font-size:12px;line-height:17px;">
+							${isEn ? 'Foreground mode active: foreground game interruption protection is especially recommended.' : '当前为前台模式：建议勾选常用即时通讯与全屏游戏以防误触打断。'}
+						</div>`
+						: ''
+				}
+				<div class="msim-float-field">
+					<span class="msim-float-label">${isEn ? 'Search app name or package' : '搜索应用名或包名'}</span>
+					<input
+						type="text"
+						class="msim-float-input"
+						data-field="sched-bl-query"
+						data-field-id="sched-bl-query"
+						placeholder="${isEn ? 'e.g. com.tencent.mm' : '例如 微信 / com.tencent.mm'}"
+						value="${escapeHtml(bl.query)}"
+					/>
+				</div>
+				<div style="font-size:12px;font-weight:600;color:var(--m3-primary);">
+					${isEn ? `Selected (${selectedCount})` : `已选（${selectedCount}）`}
+				</div>
+				<div class="msim-set-card" style="overflow:hidden;">
+					${filtered
+						.map(
+							(app, idx) => `
+						<button
+							type="button"
+							data-act="sched-bl-toggle"
+							data-val="${escapeHtml(app.pkg)}"
+							style="width:100%;border:0;border-top:${idx === 0 ? '0' : '0.5px solid var(--m3-outline-variant-50)'};background:transparent;padding:10px 12px;display:flex;align-items:center;gap:11px;cursor:pointer;text-align:left;"
+						>
+							<span style="width:36px;height:36px;border-radius:10px;background:${app.color};color:#fff;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${escapeHtml(app.abbr)}</span>
+							<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+								<span style="font-size:14px;font-weight:500;color:var(--m3-on-surface);">${escapeHtml(isEn ? app.en : app.zh)}</span>
+								<span style="font-size:11.5px;color:var(--m3-on-surface-variant);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(app.pkg)}</span>
+							</div>
+							<span class="msim-checkbox" data-checked="${app.checked}" aria-hidden="true">${SIM_ICONS.check}</span>
+						</button>
+					`,
+						)
+						.join('')}
+				</div>
+			</div>
+		`;
+	}
+
+	private renderScheduleTriggerLog(): string {
+		const s = this.state;
+		const tl = s.triggerLogs;
+		const isEn = this.effectiveLocale === 'en';
+		const selected = tl.selectedId ? tl.items.find((x) => x.id === tl.selectedId) || null : null;
+
+		if (selected) {
+			const lines = isEn ? selected.linesEn : selected.linesZh;
+			return `
+				<div class="msim-topbar">
+					<div class="msim-topbar-left">
+						<button type="button" class="msim-icon-btn" data-act="sched-sub-back" aria-label="Back">${SIM_ICONS.arrowBack}</button>
+						<h3 class="msim-topbar-title">${isEn ? 'Trigger details' : '触发详情'}</h3>
+					</div>
+				</div>
+				<div class="msim-sched-scroll msim-scroll" data-scroll-key="sched-trig-detail">
+					<div class="msim-set-card" style="padding:12px;display:flex;flex-direction:column;gap:5px;">
+						<strong style="font-size:15px;color:var(--m3-on-surface);">${escapeHtml(isEn ? selected.strategyEn : selected.strategyZh)}</strong>
+						<span style="font-size:12px;color:var(--m3-on-surface-variant);">${isEn ? 'Scheduled' : '预定'}: ${escapeHtml(selected.scheduledAt)} · ${isEn ? 'Triggered' : '触发'}: ${escapeHtml(selected.triggeredAt)}</span>
+						<span style="font-size:12px;color:var(--m3-on-surface-variant);">${isEn ? 'Run mode' : '运行模式'}: ${escapeHtml(isEn ? selected.modeEn : selected.modeZh)}</span>
+					</div>
+					<div class="msim-set-card" style="padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:17px;color:var(--m3-on-surface);">
+						${lines.map((ln) => `<div style="word-break:break-all;">${escapeHtml(ln)}</div>`).join('')}
+					</div>
+				</div>
+			`;
+		}
+
+		const statusMeta = (st: TriggerLogEntry['status']) => {
+			if (st === 'started') return { zh: '已启动', en: 'Started', color: '#4CAF50' };
+			if (st === 'skipped_blacklist') return { zh: '黑名单跳过', en: 'Blacklist skipped', color: '#FFA726' };
+			return { zh: '锁屏跳过', en: 'Lock skipped', color: 'var(--m3-on-surface-variant)' };
+		};
+
+		return `
+			<div class="msim-topbar">
+				<div class="msim-topbar-left">
+					<button type="button" class="msim-icon-btn" data-act="sched-sub-back" aria-label="Back">${SIM_ICONS.arrowBack}</button>
+					<h3 class="msim-topbar-title">${isEn ? 'Trigger log' : '触发日志'}</h3>
+				</div>
+				${
+					tl.items.length > 0
+						? `<div class="msim-topbar-actions">
+							<button
+								type="button"
+								class="msim-icon-btn is-tip-end"
+								data-act="sched-trig-clear"
+								data-sim-tip="${isEn ? 'Clear logs' : '清空日志'}"
+								aria-label="${isEn ? 'Clear logs' : '清空日志'}"
+							>${SIM_ICONS.deleteRounded}</button>
+						</div>`
+						: ''
+				}
+			</div>
+			${
+				tl.items.length === 0
+					? `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--m3-on-surface-variant);padding-bottom:40px;">
+						<div style="opacity:0.45;transform:scale(1.8);">${SIM_ICONS.historyOutlined}</div>
+						<div style="font-size:15px;margin-top:8px;">${isEn ? 'No trigger records' : '暂无触发记录'}</div>
+					</div>`
+					: `<div class="msim-sched-scroll msim-scroll" data-scroll-key="sched-trig-list">
+						${tl.items
+							.map((item) => {
+								const meta = statusMeta(item.status);
+								return `
+									<div class="msim-strat-card" data-act="sched-trig-select" data-val="${escapeHtml(item.id)}" style="align-items:flex-start;">
+										<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+											<div style="display:flex;align-items:center;gap:8px;">
+												<strong style="font-size:15.5px;font-weight:600;">${escapeHtml(isEn ? item.strategyEn : item.strategyZh)}</strong>
+												<span style="font-size:12px;font-weight:600;color:${meta.color};">${escapeHtml(isEn ? meta.en : meta.zh)}</span>
+											</div>
+											<span style="font-size:12px;color:var(--m3-on-surface-variant);font-family:ui-monospace,Consolas,monospace;">
+												${isEn ? 'Sched' : '预定'}: ${escapeHtml(item.scheduledAt)}  ${isEn ? 'Trig' : '触发'}: ${escapeHtml(item.triggeredAt)}
+											</span>
+											<span style="font-size:12px;color:var(--m3-on-surface-variant);">
+												${isEn ? 'Mode' : '运行模式'}: ${escapeHtml(isEn ? item.modeEn : item.modeZh)}
+											</span>
+										</div>
+										<button type="button" class="msim-icon-btn" style="color:var(--m3-on-surface-variant);" data-act="sched-trig-del" data-val="${escapeHtml(item.id)}" aria-label="Delete">${SIM_ICONS.deleteRounded}</button>
+									</div>
+								`;
+							})
+							.join('')}
+					</div>`
+			}
+		`;
+	}
+
+	private renderScheduleEdit(): string {
 		const s = this.state;
 		const d = s.draftSchedule;
 		const isEn = this.effectiveLocale === 'en';
@@ -1839,7 +2998,7 @@ export class MaaPhoneSimulator {
 					isEn ? 'Dims screen or turns off display power while tasks run.' : '触发时设备处于待机状态自动启用屏保并将亮度降至最低',
 				) +
 				(d.screenSaver
-					? `<div class="msim-sub-opt msim-enter-detail">${this.renderSchedSwitch(
+					? `<div class="msim-sub-opt" data-morph-key="sub-hw-screenoff">${this.renderSchedSwitch(
 							'hwScreenOff',
 							isEn ? 'Turn off display power' : '关闭屏幕电源',
 							d.hwScreenOff,
@@ -1855,7 +3014,7 @@ export class MaaPhoneSimulator {
 					isEn ? 'Automatically locks screen after scheduled tasks complete.' : '定时任务执行完成后自动熄屏，节省电量',
 				) +
 				(d.autoSleep
-					? `<div class="msim-sub-opt msim-enter-detail">${this.renderSchedSwitch(
+					? `<div class="msim-sub-opt" data-morph-key="sub-skip-awake">${this.renderSchedSwitch(
 							'skipIfAwake',
 							isEn ? 'Skip if screen was on' : '启动时已亮屏则不熄屏',
 							d.skipIfAwake,
@@ -1909,7 +3068,7 @@ export class MaaPhoneSimulator {
 				${
 					d.type === 'fixed'
 						? `
-						<div class="${animateDetail ? 'msim-enter-detail' : ''}">
+						<div data-morph-key="sched-fixed-days">
 							<div class="msim-sec-head">${isEn ? 'Execution days' : '执行日期'}</div>
 							<div class="msim-fchip-flow">
 								<button type="button" class="msim-fchip" data-act="sched-day" data-val="all" data-selected="${d.days.length === 7}">${isEn ? 'Every day' : '每天'}</button>
@@ -1923,7 +3082,7 @@ export class MaaPhoneSimulator {
 							</div>
 						</div>
 
-						<div>
+						<div data-morph-key="sched-fixed-times">
 							<div class="msim-sec-head">${isEn ? 'Execution times' : '执行时间'}</div>
 							<div class="msim-fchip-flow">
 								${d.times
@@ -1944,7 +3103,7 @@ export class MaaPhoneSimulator {
 						</div>
 					`
 						: `
-						<div class="msim-enter-detail">
+						<div data-morph-key="sched-interval-box">
 							<div class="msim-sec-head">${isEn ? 'Execution interval' : '执行间隔'}</div>
 							<div style="display:flex;align-items:center;gap:10px;">
 								<div class="msim-float-field" style="width:92px;">
@@ -1984,7 +3143,7 @@ export class MaaPhoneSimulator {
 						<button type="button" class="msim-seg-btn" data-act="sched-adv-tab" data-val="running" data-active="${s.schedAdvTab === 'running'}">${isEn ? 'Running' : '运行期间'}</button>
 						<button type="button" class="msim-seg-btn" data-act="sched-adv-tab" data-val="finish" data-active="${s.schedAdvTab === 'finish'}">${isEn ? 'Finish' : '结束后'}</button>
 					</div>
-					<div class="${animateDetail ? 'msim-enter-detail' : ''}" style="margin-top:8px;display:flex;flex-direction:column;">
+					<div data-morph-key="sched-adv-${s.schedAdvTab}" style="margin-top:8px;display:flex;flex-direction:column;">
 						${advRows}
 					</div>
 				</div>
@@ -2030,7 +3189,7 @@ export class MaaPhoneSimulator {
 				<div class="msim-island" data-expanded="${s.islandExpanded}" data-act="toggle-island" title="${isEn ? 'Tap to expand HyperOS Super Island' : '点击展开或收起小米 HyperOS 超级岛'}">
 					<div class="msim-island-pill">
 						<div class="msim-island-left">
-							<img class="msim-island-av" src="${escapeHtml(this.assets.appIcon)}" alt="MaaMeow" />
+							<img decoding="sync" class="msim-island-av" src="${escapeHtml(this.assets.appIcon)}" alt="MaaMeow" />
 							<span class="msim-island-task">${taskTitle}</span>
 							<span class="msim-island-prog">${step.pct === 100 ? '2/2' : '1/2'}</span>
 						</div>
@@ -2041,7 +3200,7 @@ export class MaaPhoneSimulator {
 					<div class="msim-island-card">
 						<div class="msim-island-card-top">
 							<div style="display:flex;align-items:center;gap:10px;min-width:0;">
-								<img src="${escapeHtml(this.assets.appIcon)}" alt="MaaMeow" style="width:36px;height:36px;border-radius:10px;flex-shrink:0;" />
+								<img decoding="sync" src="${escapeHtml(this.assets.appIcon)}" alt="MaaMeow" style="width:36px;height:36px;border-radius:10px;flex-shrink:0;" />
 								<div style="min-width:0;">
 									<div style="font-size:14.5px;font-weight:700;color:#fff;">${taskTitle} · MaaMeow</div>
 									<div data-island-full style="font-size:11.5px;color:rgba(255,255,255,0.74);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(step.full)}</div>
@@ -2065,12 +3224,12 @@ export class MaaPhoneSimulator {
 
 				<div class="msim-desk-apps">
 					<button type="button" class="msim-desk-app" data-act="enter-app" title="${isEn ? 'Tap to launch MaaMeow' : '点击打开 MaaMeow 主界面'}">
-						<img class="msim-desk-app-ico" src="${escapeHtml(this.assets.appIcon)}" alt="MaaMeow" />
+						<img decoding="sync" class="msim-desk-app-ico" src="${escapeHtml(this.assets.appIcon)}" alt="MaaMeow" />
 						<span class="msim-desk-app-lbl">MaaMeow</span>
 					</button>
 					${
 						s.pipClosed
-							? `<div class="msim-enter-detail" style="margin-top:14px;">
+							? `<div data-morph-key="pip-reopen-btn" style="margin-top:14px;">
 								<button type="button" style="border:1px solid rgba(255,255,255,0.22);background:rgba(0,0,0,0.38);color:#fff;border-radius:14px;padding:5px 11px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;" data-act="reopen-pip">
 									<span style="width:13px;height:13px;display:inline-flex;">${SIM_ICONS.play}</span>
 									<span>${isEn ? 'Restore 60 FPS Floating Window' : '恢复 60 FPS 悬浮小窗'}</span>
@@ -2084,7 +3243,7 @@ export class MaaPhoneSimulator {
 					!s.pipClosed
 						? `
 						<div class="msim-pip" style="left:${s.pipX}px;top:${s.pipY}px;" data-controls="${s.pipControlsOpen}" title="${isEn ? 'Drag freely or tap for PiP controls' : '按住可自由拖拽位置，轻点呼出小窗控制'}">
-							<img src="${escapeHtml(this.assets.vdPipSquad)}" alt="60 FPS PiP Floating Window" />
+							<img decoding="sync" src="${escapeHtml(this.assets.vdPipSquad)}" alt="60 FPS PiP Floating Window" />
 							<div class="msim-pip-controls">
 								<button type="button" class="msim-pip-ctrl-btn" data-act="enter-app" title="${isEn ? 'Return to MaaMeow' : '返回 MaaMeow'}">${ICONS.expandDiag}</button>
 								<button type="button" class="msim-pip-ctrl-btn" data-act="close-pip" title="${isEn ? 'Close PiP' : '关闭小窗'}">${SIM_ICONS.close}</button>
@@ -2124,12 +3283,158 @@ export class MaaPhoneSimulator {
 		`;
 	}
 
+	private spawnPallasCheer(originEl: HTMLElement): void {
+		const activeCheers = this.viewportEl.querySelectorAll('.msim-pallas-cheer');
+		if (activeCheers.length >= 16) {
+			activeCheers[0]?.remove();
+		}
+		const vpRect = this.viewportEl.getBoundingClientRect();
+		const elRect = originEl.getBoundingClientRect();
+		const scale = vpRect.width > 0 ? vpRect.width / 395 : this.scale || 0.8;
+		const cx = (elRect.left + elRect.width * 0.5 - vpRect.left) / scale;
+		const cy = (elRect.top + elRect.height * 0.34 - vpRect.top) / scale;
+
+		const count = 1 + Math.floor(Math.random() * 9);
+		let text = '';
+		for (let i = 0; i < count; i++) {
+			text += PALLAS_CHEER_CHARS[Math.floor(Math.random() * PALLAS_CHEER_CHARS.length)];
+		}
+
+		const span = document.createElement('span');
+		span.className = 'msim-pallas-cheer';
+		span.textContent = text;
+		span.style.left = `${cx.toFixed(1)}px`;
+		span.style.top = `${cy.toFixed(1)}px`;
+		span.style.setProperty('--cheer-dx', `${(Math.random() * 56 - 28).toFixed(1)}px`);
+		this.viewportEl.appendChild(span);
+		const cleanup = () => span.remove();
+		span.addEventListener('animationend', cleanup, { once: true });
+		window.setTimeout(cleanup, 940);
+	}
+
+	private updateLiveThemeColorReadouts(): void {
+		const hsv = this.state.customSeedHsv;
+		const hexOut = this.viewportEl.querySelector<HTMLElement>('[data-tc-hex-out]');
+		if (hexOut && this.state.themeColorSource === 'custom') {
+			hexOut.textContent = hsv.hex;
+		}
+		const customDot = this.viewportEl.querySelector<HTMLElement>('[data-tc-custom-dot]');
+		if (customDot) {
+			customDot.style.background = hsv.hex;
+		}
+		const briTrack = this.viewportEl.querySelector<HTMLElement>('[data-tc-bri-track]');
+		if (briTrack) {
+			briTrack.style.background = `linear-gradient(90deg, #111, ${hsv.hex})`;
+		}
+		const briRatio = Math.max(0, Math.min(1, (hsv.v - 0.18) / 0.82));
+		const briThumb = this.viewportEl.querySelector<HTMLElement>('[data-tc-bri-thumb]');
+		if (briThumb) {
+			briThumb.style.left = `calc(${(briRatio * 100).toFixed(2)}% - ${(briRatio * 22).toFixed(2)}px)`;
+		}
+		const briCore = this.viewportEl.querySelector<HTMLElement>('[data-tc-bri-core]');
+		if (briCore) {
+			briCore.style.background = hsv.hex;
+		}
+		const briOut = this.viewportEl.querySelector<HTMLElement>('[data-tc-bri-out]');
+		if (briOut) {
+			briOut.textContent = `${Math.round(hsv.v * 100)}%`;
+		}
+	}
+
+	private syncThemeColorCanvas(): void {
+		const canvas = this.viewportEl.querySelector<HTMLCanvasElement>('canvas[data-tc-wheel]');
+		if (!canvas) return;
+		const base = getHueWheelBaseCanvas();
+		const ctx = canvas.getContext('2d');
+		if (!base || !ctx) return;
+
+		const size = 448;
+		const cx = 224;
+		const cy = 224;
+		const radius = 200;
+		const hsv = this.state.customSeedHsv;
+
+		ctx.clearRect(0, 0, size, size);
+		ctx.drawImage(base, 0, 0);
+
+		// Apply HSV Value brightness darkening inside the polar wheel
+		if (hsv.v < 0.999) {
+			ctx.save();
+			ctx.beginPath();
+			ctx.arc(cx, cy, radius + 0.5, 0, Math.PI * 2);
+			ctx.closePath();
+			ctx.fillStyle = `rgba(0, 0, 0, ${(1 - hsv.v).toFixed(4)})`;
+			ctx.fill();
+			ctx.restore();
+		}
+
+		// Subtle 0.5dp border ring matching ThemeColorSettingsView.kt
+		ctx.save();
+		ctx.beginPath();
+		ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+		ctx.strokeStyle = this.isEffectiveLight() ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.14)';
+		ctx.lineWidth = 1.5;
+		ctx.stroke();
+		ctx.restore();
+
+		// Draw 12dp (24px @ 2x) selected thumb with white outer ring + seed color core
+		const rad = (hsv.h * Math.PI) / 180;
+		const tx = cx + Math.cos(rad) * hsv.s * radius;
+		const ty = cy + Math.sin(rad) * hsv.s * radius;
+
+		ctx.save();
+		ctx.shadowColor = 'rgba(0, 0, 0, 0.34)';
+		ctx.shadowBlur = 8;
+		ctx.shadowOffsetY = 2;
+		ctx.beginPath();
+		ctx.arc(tx, ty, 22, 0, Math.PI * 2);
+		ctx.fillStyle = '#FFFFFF';
+		ctx.fill();
+		ctx.restore();
+
+		ctx.save();
+		ctx.beginPath();
+		ctx.arc(tx, ty, 16.5, 0, Math.PI * 2);
+		ctx.fillStyle = hsv.hex;
+		ctx.fill();
+		ctx.strokeStyle = 'rgba(0, 0, 0, 0.14)';
+		ctx.lineWidth = 1;
+		ctx.stroke();
+		ctx.restore();
+	}
+
 	private renderModalsAndToast(): string {
 		const s = this.state;
 		const isEn = this.effectiveLocale === 'en';
 		let modal = '';
 
-		if (s.timePickerOpen) {
+		if (s.logExportSheetOpen) {
+			modal = `
+				<div class="msim-sheet-scrim" data-act="log-export-close">
+					<div class="msim-bottom-sheet" data-act="noop-sheet">
+						<div class="msim-sheet-handle"></div>
+						<strong style="display:block;font-size:16.5px;font-weight:700;padding:2px 20px 8px;color:var(--m3-on-surface);">
+							${isEn ? 'Export Logs' : '导出日志'}
+						</strong>
+						<button type="button" class="msim-sheet-item" data-act="log-export-share">
+							<span style="color:var(--m3-primary);display:inline-flex;flex-shrink:0;">${SIM_ICONS.share}</span>
+							<div style="display:flex;flex-direction:column;gap:2px;text-align:left;">
+								<span style="font-size:14.5px;font-weight:500;color:var(--m3-on-surface);">${isEn ? 'Share with Other Apps' : '分享给其他应用'}</span>
+								<span style="font-size:12px;color:var(--m3-on-surface-variant);">${isEn ? 'Send compressed log archive via system share sheet' : '打包最近运行日志并通过系统分享发送'}</span>
+							</div>
+						</button>
+						<div style="height:0.5px;background:var(--m3-outline-variant-50);margin:0 20px;"></div>
+						<button type="button" class="msim-sheet-item" data-act="log-export-save">
+							<span style="color:var(--m3-primary);display:inline-flex;flex-shrink:0;">${SIM_ICONS.saveFilled}</span>
+							<div style="display:flex;flex-direction:column;gap:2px;text-align:left;">
+								<span style="font-size:14.5px;font-weight:500;color:var(--m3-on-surface);">${isEn ? 'Save to Device' : '保存到设备'}</span>
+								<span style="font-size:12px;color:var(--m3-on-surface-variant);">maa_logs_20261208.zip</span>
+							</div>
+						</button>
+					</div>
+				</div>
+			`;
+		} else if (s.timePickerOpen) {
 			modal = `
 				<div class="msim-modal-backdrop">
 					<div class="msim-dialog">
@@ -2180,20 +3485,38 @@ export class MaaPhoneSimulator {
 
 const instances = new WeakMap<HTMLElement, MaaPhoneSimulator>();
 
-export function initAllMaaPhoneSimulators(): void {
-	document.querySelectorAll<HTMLElement>('[data-maa-sim-screen]').forEach((el) => {
-		if (!instances.has(el)) {
-			instances.set(el, new MaaPhoneSimulator(el));
-		}
-	});
-}
-
-export function setMaaPhonePreset(screenEl: HTMLElement | null, preset: SimPreset): void {
-	if (!screenEl) return;
+function getOrCreateSim(screenEl: HTMLElement | null): MaaPhoneSimulator | null {
+	if (!screenEl) return null;
 	let inst = instances.get(screenEl);
 	if (!inst) {
 		inst = new MaaPhoneSimulator(screenEl);
 		instances.set(screenEl, inst);
 	}
-	inst.applyPreset(preset, true);
+	return inst;
+}
+
+export function initAllMaaPhoneSimulators(): void {
+	document.querySelectorAll<HTMLElement>('[data-maa-sim-screen]').forEach((el) => {
+		getOrCreateSim(el);
+	});
+}
+
+export function setMaaPhonePreset(screenEl: HTMLElement | null, preset: SimPreset): void {
+	const inst = getOrCreateSim(screenEl);
+	inst?.applyPreset(preset, true);
+}
+
+export function guideTapOnMaaPhoneSim(
+	screenEl: HTMLElement | null,
+	selector: string,
+	label?: string,
+): Promise<boolean> {
+	const inst = getOrCreateSim(screenEl);
+	if (!inst) return Promise.resolve(false);
+	return inst.guideTap(selector, label);
+}
+
+export function resetMaaPhoneSim(screenEl: HTMLElement | null, preset?: SimPreset): void {
+	const inst = getOrCreateSim(screenEl);
+	inst?.resetToPreset(preset);
 }
