@@ -152,7 +152,7 @@ const faqs = isEn
 			},
 			{
 				q: 'Do I need to re-pair after rebooting, and can it wake my phone overnight?',
-				a: 'No re-pairing needed: after a reboot, connect to Wi-Fi and tap Start once inside Shizuku. With Scheduled Tasks and a recorded lock-screen unlock gesture, MaaMeow can wake the device at set times, clear dailies, close the game, and turn the screen back off.',
+				a: 'After a phone reboot, Android automatically turns off Wireless Debugging and stops Shizuku — you will need to connect to Wi-Fi, re-enable Developer Options → Wireless Debugging, pair/start Shizuku, and re-authorize MaaMeow (Root mode does not need this). As long as the device stays powered on, Scheduled Tasks with a recorded unlock gesture can wake the screen at set times, clear dailies, close the game, and turn the screen back off.',
 				linkLabel: 'Scheduled runs & screen-off farming',
 				href: `${prefix}/faq/schedule/`,
 			},
@@ -190,7 +190,7 @@ const faqs = isEn
 			},
 			{
 				q: '重启手机后还要重新配对吗？支持半夜自动唤醒清体力吗？',
-				a: '重启手机后无需重新配对，连上 Wi-Fi 打开 Shizuku 点一次「启动」即可恢复。配合「定时任务」与锁屏解锁手势，到点可自动亮屏清完日常与基建，结束后自动关闭游戏并重新熄屏休眠。',
+				a: '需要重新启动并授权：手机重启后安卓系统会自动关闭「无线调试」，Shizuku 服务也会停止；重启后需连上 Wi-Fi，进入「开发者选项 → 无线调试」重新开启并配对 / 启动 Shizuku，再给 MaaMeow 重新授权一次（Root 模式无需此步）。日常不关机重启时，配合「定时任务」与锁屏解锁手势，到点可自动亮屏清完日常与基建，结束后自动关闭游戏并重新熄屏休眠。',
 				linkLabel: '查看定时任务与熄屏挂机',
 				href: `${prefix}/faq/schedule/`,
 			},
