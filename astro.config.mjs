@@ -103,6 +103,8 @@ export default defineConfig({
 			favicon: '/favicon.png',
 			head: [
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+				// 百度搜索资源平台站点验证
+				{ tag: 'meta', attrs: { name: 'baidu-site-verification', content: 'codeva-NmevNPIYCM' } },
 			],
 			description: 'MaaMeow 常见问题与基础使用指南',
 			defaultLocale: 'root',
