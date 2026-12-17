@@ -9,6 +9,11 @@ export default defineConfig({
 	site: 'https://docs.maameow.com',
 	// 站内链接统一带尾斜杠，避免 /en 这类地址触发 nginx 的目录跳转
 	trailingSlash: 'always',
+	// 旧链接曾指向 /faq/toolbox/，Bing 仍在抓取，跳转到实际页面
+	redirects: {
+		'/faq/toolbox/': '/faq/tools/',
+		'/en/faq/toolbox/': '/en/faq/tools/',
+	},
 	integrations: [
 		starlight({
 			plugins: [
