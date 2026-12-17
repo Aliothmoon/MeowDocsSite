@@ -1,6 +1,6 @@
 ---
 title: Shizuku Setup, Wireless Debugging Pairing & Authorization
-description: Download Shizuku, configure brand-specific Android Developer options, pair via Wireless Debugging (no root required), and authorize MaaMeow.
+description: Install Shizuku, set brand-specific Android Developer options, pair via Wireless Debugging with a pairing code (no root needed), and authorize MaaMeow.
 sidebar:
   label: Installation & Auth
   order: 2

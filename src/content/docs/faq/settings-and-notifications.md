@@ -1,6 +1,6 @@
 ---
-title: 通知推送、超级岛样式、配置备份与实用设置
-description: MaaMeow 12 种外部推送渠道、HyperOS 超级岛与 Android 16 实时通知、配置导入导出备份、自选 Shizuku 与画中画说明。
+title: 通知推送与实用设置：超级岛 / 实时更新样式、12 种外部推送渠道与配置备份迁移
+description: MaaMeow 设置指南：HyperOS 超级岛、Android 16 实时更新与标准通知样式，Telegram、钉钉、Bark、SMTP、Webhook 等 12 种外部推送渠道，配置导出导入与换机迁移，自选 Shizuku 应用、后台自动画中画与 MAA 任务覆盖说明。
 sidebar:
   label: 通知、备份与实用设置
   order: 10

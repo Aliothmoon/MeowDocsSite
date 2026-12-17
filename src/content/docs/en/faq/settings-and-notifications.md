@@ -1,6 +1,6 @@
 ---
 title: Notifications, HyperOS Island, Backup & Settings
-description: Set up 12 notification channels, Live Updates & HyperOS Island styles, config backup/restore, custom Shizuku apps, and PiP in MaaMeow.
+description: Set up 12 notification channels, HyperOS Island and Android 16 Live Updates, config backup and device migration, custom Shizuku apps, and auto PiP in MaaMeow.
 sidebar:
   label: Notifications & Settings
   order: 10

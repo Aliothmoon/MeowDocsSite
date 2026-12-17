@@ -1,6 +1,6 @@
 ---
 title: 外部自动化：通过 MacroDroid / Tasker Intent 触发 MaaMeow
-description: 使用 MacroDroid、Tasker 等外部自动化工具通过 Android Intent 或 am 命令按条件自动触发 MaaMeow 指定配置。
+description: 使用 MacroDroid、Tasker 等外部自动化工具，通过 Android Intent 与 Root 权限 am start 命令，按定时、充电、NFC 等条件触发 MaaMeow 指定配置：获取 Profile ID、强制启动参数说明、宏配置示例与 Webhook 回调联动。
 sidebar:
   label: 外部自动化集成
   order: 12

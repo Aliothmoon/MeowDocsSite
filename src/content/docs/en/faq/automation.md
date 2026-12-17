@@ -1,6 +1,6 @@
 ---
 title: "External Automation: Trigger MaaMeow via MacroDroid & Tasker"
-description: Trigger specific MaaMeow automation profiles from MacroDroid, Tasker, or adb/am shell commands using Android Intents.
+description: "Trigger MaaMeow profiles from MacroDroid, Tasker, or root am start commands via Android Intents: Profile ID lookup, force-start options, and Webhook callbacks."
 sidebar:
   label: External Automation
   order: 12

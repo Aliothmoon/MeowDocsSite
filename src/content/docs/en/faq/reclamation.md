@@ -12,7 +12,7 @@ Arknights briefly disconnects for its daily refresh at 04:00, which interrupts R
 
 ## Where to start Reclamation Algorithm
 
-Reclamation Algorithm is located under **Tasks → Tools → Misc → Reclamation Algorithm**:
+Reclamation Algorithm has moved to **Tasks → Tools → Misc → Reclamation Algorithm**, so it's expected that you can't find it in its old location:
 
 1. Switch to the **Tools** tab, stay on **Misc**, and tap **Reclamation Algorithm**.
 2. Choose the theme: **Tales Within the Sand** or **Relaunch Anchor** (then pick `RA-1`, `RA-4`, or `RA-15`).

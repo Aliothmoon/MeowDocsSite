@@ -1,6 +1,6 @@
 ---
 title: "Scheduled Tasks & Screen-Off Idle: Wake-Up & Keep-Alive"
-description: "Configure scheduled Arknights runs in MaaMeow: environment health checks, trigger logs, lock-screen wake-up tests, screen-off idle, and keep-alive."
+description: "Configure scheduled Arknights runs in MaaMeow: health checks, trigger logs, three-step diagnosis, lock-screen wake-up tests, screen-off idle, and keep-alive."
 sidebar:
   label: Scheduled Tasks
   order: 5

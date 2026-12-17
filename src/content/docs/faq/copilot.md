@@ -1,6 +1,6 @@
 ---
 title: 自动战斗与抄作业：内置作业搜索与 PRTS Plus 神秘代码
-description: MaaMeow 自动抄作业教程：内置作业搜索与干员练度匹配、PRTS Plus 神秘代码导入、战斗列表批量刷关与各类关卡启动位置。
+description: MaaMeow 自动战斗抄作业教程：内置作业搜索按关键词与干员练度匹配，PRTS Plus 作业站神秘代码导入与证书报错处理，战斗列表批量刷关与正确启动顺序，以及主线、保全派驻、悖论模拟等各类关卡从哪里启动。
 sidebar:
   label: 自动战斗
   order: 8

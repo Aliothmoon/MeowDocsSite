@@ -1,6 +1,6 @@
 ---
 title: 故障排查：黑屏杀后台、截屏失败、虚拟屏异常与 Shizuku 问题
-description: MaaMeow（MAA 安卓端）高频故障一站式排查：后台模式黑屏杀后台、截屏失败与低帧率、虚拟屏漂移遮挡、触控失效、Shizuku 启动异常与游戏无声修复。
+description: MaaMeow（MAA 安卓端）高频故障一站式排查：服务状态异常、后台模式黑屏与杀后台、截图失败与帧率过低、进关卡不动、虚拟屏模式选择与 VDM 创建失败、画面漂移遮挡、触控失效、Shizuku 启动异常与游戏无声修复。
 sidebar:
   label: 故障排查
   order: 11

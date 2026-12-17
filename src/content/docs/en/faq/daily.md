@@ -1,6 +1,6 @@
 ---
 title: "Auto Farming: Recruitment, Base, Sanity & Daily Tasks"
-description: "Configure MaaMeow daily Arknights automation: Startup, Auto Recruitment, Base Management, Sanity Farming, Credit Store, and Rewards."
+description: "Set up MaaMeow daily Arknights automation: Startup, Auto Recruitment, Base Management (Normal, Queue, Custom modes), Sanity Farming, Credit Store, and Rewards."
 sidebar:
   label: Farming
   order: 4
