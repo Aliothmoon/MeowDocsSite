@@ -1,8 +1,27 @@
 // @ts-check
+import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightThemeNova from 'starlight-theme-nova';
+
+// sitemap 的 lastmod 取页面源文件最后一次 git 提交时间，帮助 Bing 等判断是否需要重新抓取。
+// 首页内容还来自落地页组件、数据和脚本，一并计入。
+function sitemapLastmod(url) {
+	const path = new URL(url).pathname.replace(/^\/|\/$/g, '');
+	const docs = 'src/content/docs';
+	const sources =
+		path === '' || path === 'en'
+			? [`${docs}/${path ? 'en/' : ''}index.mdx`, 'src/components', 'src/data', 'src/scripts', 'src/styles']
+			: [`${docs}/${path}.md`, `${docs}/${path}.mdx`];
+	try {
+		const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sources], { encoding: 'utf8' }).trim();
+		return out ? new Date(out).toISOString() : undefined;
+	} catch {
+		return undefined;
+	}
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,6 +34,14 @@ export default defineConfig({
 		'/en/faq/toolbox/': '/en/faq/tools/',
 	},
 	integrations: [
+		// 自行注册后 Starlight 不再注入默认 sitemap，i18n 配置需与 locales 保持一致
+		sitemap({
+			i18n: { defaultLocale: 'root', locales: { root: 'zh-CN', en: 'en' } },
+			serialize(item) {
+				const lastmod = sitemapLastmod(item.url);
+				return lastmod ? { ...item, lastmod } : item;
+			},
+		}),
 		starlight({
 			plugins: [
 				starlightThemeNova({
