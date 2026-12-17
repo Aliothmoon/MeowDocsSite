@@ -1,6 +1,6 @@
 ---
 title: "Background Keep-Alive: HyperOS, ColorOS, OriginOS & One UI"
-description: "Prevent Android ROMs from killing Arknights in virtual-display background mode: Game Space exclusion, battery whitelist, lock-task settings across 9 brands, and exit log diagnosis."
+description: "Stop Android ROMs from killing Arknights in background mode: Game Space exclusion, battery whitelist, and lock-task settings for 9 brands, plus exit log checks."
 sidebar:
   label: Background Keep-Alive
   order: 3

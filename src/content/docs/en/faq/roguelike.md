@@ -1,6 +1,6 @@
 ---
 title: "Auto I.S. (Integrated Strategies): Recommended Starts & Tips"
-description: "Configure MaaMeow to auto-farm Arknights Integrated Strategies (I.S.): general & advanced settings, recommended squads, Monthly Squad behavior, and theme caveats."
+description: "Auto-farm Arknights Integrated Strategies (I.S.) with MaaMeow: general and advanced settings, recommended squads, Monthly Squad behavior, and theme caveats."
 sidebar:
   label: Auto I.S.
   order: 6

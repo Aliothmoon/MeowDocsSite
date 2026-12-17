@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting: Black Screen, Background Kills & Shizuku"
-description: Fix MaaMeow service errors, virtual-display black screens and background kills, screenshot/low-FPS issues, screen drift, touch bugs, Shizuku failures, and muted Arknights audio.
+description: "Fix MaaMeow service errors, black screens, background kills, screenshot and low-FPS issues, screen drift, touch bugs, Shizuku failures, and muted game audio."
 sidebar:
   label: Troubleshooting
   order: 11

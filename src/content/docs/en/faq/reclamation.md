@@ -1,6 +1,6 @@
 ---
 title: "Reclamation Algorithm: Relaunch Anchor (RA-4 / RA-15) & Fixes"
-description: Where to launch Reclamation Algorithm in MaaMeow Tools, choosing RA-4 vs RA-15 in Relaunch Anchor, Tales Within the Sand setup, and fixes for failed base deployment.
+description: "Reclamation Algorithm moved to MaaMeow Tools: where to launch it, RA-4 vs RA-15 in Relaunch Anchor, Tales Within the Sand setup, and base deployment fixes."
 sidebar:
   label: Reclamation Algorithm
   order: 7
