@@ -1,5 +1,5 @@
 ---
-title: "Auto Combat & Copilots: Built-in Search & PRTS Plus Codes"
+title: "MAA Copilot & Auto Combat: PRTS Plus Codes on Android"
 description: "Run Arknights auto-battle copilots in MaaMeow: built-in copilot search with roster matching, PRTS Plus codes, Job List queuing, and stage entry screens."
 sidebar:
   label: Auto Combat
@@ -24,7 +24,7 @@ Configure your Yituliu OpenAPI token under **Settings â†’ Third-party services â
 
 ## Copilot Code from PRTS Plus (alternative)
 
-If you prefer browsing PRTS Plus in a web browser, tap **Open Copilot Hub** in the top right of the search page and copy a code:
+If you prefer browsing PRTS Plus in a web browser, tap **Open Copilot Hub** in the top right of the search page, or visit [PRTS Plus (prts.plus)](https://prts.plus/), and copy a code:
 
 ![PRTS Plus operations and operation sets](../../../../assets/faq/cp-prts.jpg)
 
